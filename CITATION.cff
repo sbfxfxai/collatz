@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these datasets, verifier scripts, or mathematical results, please cite this work as below."
+title: "Exact Affine Certificates and Prefix-Based Shrinkage Analysis for the Accelerated Collatz Map"
+authors:
+  - family-names: "Ohene"
+    affiliation: "Saibon LLC / Pamo Capital Partners"
+date-released: 2026-12-17
+version: "1.0.0"
+doi: "10.5281/zenodo.25333382"
+repository-code: "https://github.com/sbfxfxai/collatz"
+keywords:
+  - collatz conjecture
+  - accelerated collatz map
+  - parity vectors
+  - affine transformations
+  - integer certificates
+  - diophantine approximation

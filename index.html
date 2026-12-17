@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exact Affine Certificates for the Accelerated Collatz Map — Ohene (2026)</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --muted: #555;
+    --accent: #0f3460;
+    --line: #e3e3e8;
+    --bg: #fafafc;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 12px; color: var(--accent); }
+  .byline { color: var(--muted); font-size: 1rem; }
+  .byline strong { color: var(--ink); }
+  h2 { font-size: 1.3rem; color: var(--accent); margin-top: 40px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .abstract {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    font-style: italic;
+    color: #333;
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+  .stat {
+    flex: 1 1 200px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.6rem; font-weight: bold; color: var(--accent); display: block; }
+  .stat .lbl { font-size: 0.85rem; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; font-size: 0.95rem; }
+  th { background: #f0f0f5; }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #f0f0f5;
+    border-radius: 4px;
+  }
+  code { padding: 1px 6px; font-size: 0.9em; }
+  pre { padding: 16px 20px; overflow-x: auto; border: 1px solid var(--line); }
+  a { color: var(--accent); }
+  a:hover { text-decoration: none; }
+  .dl {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    margin: 4px 8px 4px 0;
+  }
+  .dl.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Exact Affine Certificates and Prefix-Based Shrinkage Analysis for the Accelerated Collatz Map</h1>
+  <div class="byline">
+    <strong>Ohene</strong> — Saibon LLC / Pamo Capital Partners &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; Working Paper / Preprint
+  </div>
+</header>
+
+<div class="abstract">
+  We develop an exact-arithmetic computational framework for studying residue-class
+  contraction under the accelerated Collatz map. Using parity vectors, every
+  fixed-depth iteration is represented as an affine transformation with integer
+  coefficients, and deterministic shrinkage certificates are constructed for
+  residue classes modulo powers of two. At depth <em>K</em> = 18, the
+  first-prefix tree covers 254,649 of 262,144 residue classes (97.14%) using
+  1,752 prefix-free leaf certificates, leaving an exceptional frontier of 7,495
+  classes. All results are independently reproducible through arbitrary-precision
+  integer arithmetic and a standalone, zero-dependency verifier.
+</div>
+
+<h2>Key Results at a Glance</h2>
+<div class="stats">
+  <div class="stat"><span class="num">97.14%</span><span class="lbl">residue classes covered at depth 18</span></div>
+  <div class="stat"><span class="num">1,752</span><span class="lbl">prefix-free certificates (145&times; compression)</span></div>
+  <div class="stat"><span class="num">H&#x2081;&#x2088; = 24</span><span class="lbl">verified global descent threshold</span></div>
+  <div class="stat"><span class="num">H&#x2081;&#x2080;&#x2080; = 867</span><span class="lbl">extremal threshold through depth 100</span></div>
+</div>
+
+<h2>Downloads</h2>
+<p>
+  <a class="dl" href="Collatz.pdf">Read the Report (PDF)</a>
+  <a class="dl secondary" href="WHITE_PAPER.md">White Paper (Markdown)</a>
+  <a class="dl secondary" href="paper.tex">arXiv-Ready LaTeX</a>
+</p>
+
+<h2>Independent Verification</h2>
+<p>
+  Every certificate is machine-checkable. The repository ships a standalone,
+  zero-dependency Python verifier that reconstructs all affine parameters from
+  each stored parity prefix, checks contractivity, prefix minimality, strict
+  descent, uniqueness, and — independently — re-enumerates the binary prefix
+  tree to prove dataset completeness.
+</p>
+<pre><code># Requires only Python 3 — no packages to install
+git clone &lt;this-repo&gt; &amp;&amp; cd collatz-models
+python certificate_verifier.py first_prefix_tree_k18.json</code></pre>
+<p>Expected output:</p>
+<pre><code>Auditing first_prefix_tree_k18.json (Max Depth K=18)...
+✅ Audit Successful:
+  Certificates Verified: 1752
+  Residue Classes Covered: 254649
+  Exceptional Frontier Size: 7495
+  Global First-Prefix Bound H_K: 24</code></pre>
+
+<h2>Datasets</h2>
+<table>
+  <tr><th>File</th><th>Contents</th></tr>
+  <tr><td><code>first_prefix_tree_k18.json</code></td><td>Complete depth-18 minimal first-prefix certificate tree (1,752 leaves)</td></tr>
+  <tr><td><code>extremal_M_1_to_100.csv</code></td><td>Exact extremal thresholds M(j) and cumulative maxima H&#x2c6;&#x1d62; for all 64 contracting depths through j = 100</td></tr>
+  <tr><td><code>max_threshold_witnesses.json</code></td><td>Unique depth-8 minimal first-prefix witness (11011010, H = 24)</td></tr>
+  <tr><td><code>certificate_verifier.py</code></td><td>Standalone audit-strengthened certificate verifier</td></tr>
+</table>
+<p class="note">Full-depth certificate datasets (<code>certificates_k12/15/18.json</code>) are available in the source repository; the depth-18 file exceeds GitHub Pages' practical size for web delivery.</p>
+
+<h2>Reproducibility Artifacts</h2>
+<ul>
+  <li><a href="certificate_verifier.py">certificate_verifier.py</a> — prefix-reconstructing audit verifier</li>
+  <li><a href="CITATION.cff">CITATION.cff</a> — citation metadata</li>
+  <li>Python 3.11+, zero external dependencies; arbitrary-precision integer arithmetic only</li>
+</ul>
+
+<h2>Scope &amp; Honest Limitations</h2>
+<p>
+  This framework establishes finite-depth descent for integers satisfying
+  explicit residue-class and threshold conditions. It does <strong>not</strong>
+  prove the Collatz conjecture: the 7,495 exceptional parity sequences at depth
+  18 and the relationship between coefficient contraction and actual trajectory
+  descent remain open within this approach.
+</p>
+
+<footer>
+  &copy; 2026 Ohene — Saibon LLC / Pamo Capital Partners. Working paper / preprint.
+  Cite via <a href="CITATION.cff">CITATION.cff</a>.
+</footer>
+
+</div>
+</body>
+</html>
