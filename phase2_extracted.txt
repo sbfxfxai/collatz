@@ -1,0 +1,466 @@
+The Collatz Threshold Inequality: A Verified-Region Theorem
+for Descent at the Coefficient Stopping Time
+Ohene
+Saibon LLC / Pamo Capital Partners
+December 2026
+Abstract
+We prove that the integer descent time of the accelerated Collatz map coincides with
+itscoefficient stopping timeτ(n) – the first depth at which the orbit’s parity prefix satisfies
+3wj<2j– throughout a verified region led by a depth-wise extremal analysis (conditional on
+the extremal boundH(v)≤M(|v|) from the companion preprint [7]): every non-trivial min-
+imal contractive prefix (m(v)≥2) of length|v| ≤17,087,914 satisfies the threshold inequal-
+ityH(v)< m(v), because max d≤17,087,914 M(d) = 710,220,447,737≈7.10×1011<1012,
+combined with an exhaustive orbit scan to 1012covering every prefix whose least mem-
+ber satisfiesm(v)≤1012(a case already subsumed by Rozier–Terracol’s verification to
+2.8×1019, which extends the depth cutoff to|v| ≤10,439,860,590). Non-trivial cycles of
+accelerated lengthk≤17,087,914 (totalT-iterations, i.e. including even steps) are excluded
+via Case 2 of Theorem 1 (the Phase 1M-bound [7], max j≤17,087,914 M(j)<1012), and com-
+biningn min≤max j≤LM(j) with Baˇ rina’sn min≥271extends cycle exclusion to accelerated
+length 114,208,327,603 (matching Hercher’s≈1.14×1011total accelerated steps, obtained
+by continued-fraction localization methods). We document the supporting evidence – the
+Descent–Contractive Equivalence Lemma, the terminal-zero lemma, quantitative tail decay
+matching|E D|/2D∼CρDD−3/2withρ≈0.96590655, and anti-correlation betweenH(v)
+andm(v) – and delineate the remaining open frontier precisely.
+1 Introduction
+1.1 Context
+The accelerated Collatz map isT(n) = (3n+ 1)/2 for oddnandT(n) =n/2 for evenn.
+IteratingTapplies a parity sequencev∈ {0,1}jand produces the affine representation
+T(j)(n) =3wjn+C(v j)
+2j,
+wherew jis the Hamming weight of the prefixv jandC(v j) is the integer path constant accumu-
+lated along the orbit. The prefix iscoefficient-contractive(or simplycontractive) when 3wj<2j,
+i.e. when the odd-step density of the prefix falls below log32≈0.6309297536. Every orbit that
+reaches 1 must at some point produce a contractive prefix, since a non-contractive trajectory
+hasT(j)(n)> ncoefficient-wise. The accelerated (Syracuse) formulation and its parity-vector
+encoding go back to Everett [3] and Terras [10] (who provedτ(n)<∞for natural-density-1 al-
+most alln); Tao [9] proved that almost all orbits (in logarithmic density) attain almost bounded
+values.
+The companion preprint (Phase 1 [7], unrefereed) established two facts used here: (i) for
+every contractive prefixvthere is a sharp thresholdH(v) such thatT(|v|)(n)< niffn > H(v),
+withH(v) =⌊C(v)/(2|v|−3w|v|)⌋; and (ii) the uniform boundH(v)≤M(|v|), whereM(d) is
+1
+
+attained by the extremal mechanical wordv∗
+dof slope log32 and is given in closed form by
+M(d) =C(v∗
+d)
+2d−3Wd
+, W d=⌊dlog32⌋.
+1.2 The problem this paper solves
+Even when a prefix is contractive, descent requiresn > H(v). Phase 1 showed the extremal
+boundsM(d)→ ∞, so the threshold is a genuine obstruction in principle: an orbit could in
+principle thread a sequence of prefixes that are contractive in coefficient yet fail to descend
+becausen≤H(v). Conditional on the Phase 1 extremal boundH(v)≤M(|v|) [7], this paper
+proves that this obstruction is absent throughout a verified region covering 1012consecutive
+integers and all prefixes of length up to 17,087,914.
+1.3 Main results
+1.Descent–Contractive Equivalence Lemma(Section 2): for everyn≥2,T(j)(n)> n
+for all 1≤j < τ(n), andT(τ(n))(n)< niffn > H(v τ(n)).
+2.Conjecture B(Section 3):H(v)< m(v) for every minimal contractive prefixv, where
+m(v) is the least positive integer whose orbit has parity prefixv. Verified for allvwith
+m(v)≤1012or|v| ≤17,087,914.
+3.Corollary 1(Section 3):t descent (n) =τ(n) for everyn≥2 withτ(n)≤17,087,914, and
+for everynwithm(v τ(n))≤1012.
+4.Quantitative tail(Section 4.3): atn∼2100, the empirical distribution ofτ(n) matches
+|ED|/2Dwithin Poisson error throughD= 250, withρ≈0.96590655.
+5.Cycle Elimination(Corollaries 2 and 3, conditional on Phase 1 [7]): no non-trivial
+cycle of accelerated lengthk≤17,087,914 exists from Theorem 1, and combiningn min≤
+max j≤LM(j) with Baˇ rina’sn min≥271extends this tok≤114,208,327,603.
+The paper is organized as follows. Section 2 establishes the foundational lemmas (Terminal
+Zero, Weight Rigidity, Descent–Contractive Equivalence). Section 3 establishes Theorem B
+and verifies Conjecture B on the verified region. Section 4 documents the empirical landscape.
+Section 5 delineates the open frontier. Section 6 provides reproducibility details.
+2 Definitions and Lemmas
+Definition 1(Parity prefix, weight, path constant).Forn≥2, letb j=T(j−1)(n) mod 2∈
+{0,1}be the parity bit produced at stepj≥1, and letv j=b1b2···b jbe the prefix of lengthj.
+The weightw j=Pj
+i=1bicounts odd steps among the firstjaccelerated iterations (sow jis the
+Hamming weight ofv j). The path constantC(v j)is defined recursively byC(∅) = 0and, on
+appending bitb j+1at stepj+ 1,
+C(vj+1) =(
+C(vj)ifb j+1= 0(even step)
+3C(v j) + 2jifbj+1= 1(odd step)
+with weight updatew j+1=w j+bj+1, so thatT(j)(n) = (3wjn+C(v j))/2jholds exactly.
+Definition 2(Coefficient stopping time).τ(n) = min{j≥1 : 3wj<2j}, the first contractive
+depth ofn’s parity sequence. A prefix isminimal contractiveif it is contractive and every proper
+prefix is non-contractive.
+2
+
+We distinguish two stopping times: thecoefficient stopping timeτ(n) (the first contractive
+depth) and thedescent timet descent (n) = min{j≥1 :T(j)(n)< n}. Lemma 3 below proves
+thatt descent (n) =τ(n) whenevern > H(v τ(n)); Theorem 1 verifies this condition on the region
+treated in this paper.
+Definition 3(Threshold, least member).For a minimal contractive prefixvof lengthdand
+weightw,
+H(v) =C(v)
+2d−3w
+, m(v) = min{n≥1 :vis the parity prefix of lengthdofn}.
+The residue class ofvmodulo2dis a single classrmod 2ddetermined by the prefix-free parity
+tree, andm(v)is its least positive representative.
+Lemma 1(Terminal Zero).Every minimal contractive prefix of lengthd≥2ends in0.
+Proof.Suppose the last bit is 1. Minimality gives 3wd−1≥2d−1. Thenw d=w d−1+ 1 and
+3wd= 3·3wd−1≥3·2d−1=3
+2·2d>2d,
+contradicting contractivity ofv.
+Lemma 2(Weight Rigidity and theτ-Spectrum).Letα= log32. Every minimal contractive
+prefix of lengthd≥2has weightw d=w d−1lying in[(d−1)α, dα). Since this interval has
+lengthα <1, it contains at most one integer; it is nonempty iff{(d−1)α}>1−α, in which
+case the common weight isw(d) =⌊dα⌋. Consequently:
+1. allv∈ P dshare the weightw(d), soH(v) =C(v)/(2d−3w(d))varies only throughC(v);
+2.τ(n) =dis possible only fordin the mechanical setΛ ={d≥2 :{(d−1) log32}>
+1−log32} ∪ {1}, of densitylog32≈0.6309.
+Proof.By Lemma 1 the last bit is 0, sow d=w d−1. Minimality gives 3wd−1≥2d−1, i.e.
+wd−1≥(d−1)α; contractivity givesw d< dα. The interval [(d−1)α, dα) has lengthα <1
+and,αbeing irrational, contains an integer iff{(d−1)α}>1−α; that integer is⌊dα⌋. Every
+τ(n) =dproduces a minimal contractive prefix of lengthd, proving (2); (1) is immediate from
+the definitions.
+Remark1 (Spectral boundary of record depths).Empirically, the depths at whichM(d) attains
+its record spikes satisfy{(d−1)α} ≈1−αfrom above – the extremal prefixes lie exactly on
+the spectral boundary. Verified at the record depths (d= 125,743, 301,994, 17,087,915) and
+the multiple 9,965,802 = 33·301,994, where{(d−1)α} ∈[0.3690703,0.3690736], all exceeding
+1−α≈0.3690702. This is an observation, not a consequence of the lemma.
+Lemma 3(Descent–Contractive Equivalence).For everyn≥2and every1≤j < τ(n),
+T(j)(n)> n. Atj=τ(n)the prefix is contractive,2d−3w>0, and
+T(τ(n))(n)< n⇐⇒n >C(v)
+2d−3w⇐⇒n > H(v τ(n)).
+Proof.For 1≤j < τ(n) the prefix is non-contractive: 3wj≥2j, andC(v j)>0 (a non-
+contractive prefix contains an odd step), so
+T(j)(n) =3wjn+C(v j)
+2j≥n+C(vj)
+2j> n.
+Atj=τ(n) =dwith weightw, contractivity gives 2d−3w>0 and
+T(d)(n)< n⇐⇒3wn+C(v)<2dn⇐⇒n(2d−3w)> C(v)⇐⇒n >C(v)
+2d−3w.
+Sincenis an integer, the strict inequalityn > C(v)/(2d−3w) is logically equivalent ton >
+⌊C(v)/(2d−3w)⌋=H(v).
+3
+
+Remark2.Lemma 3 also proves the impossibility direction:t descent (n)< τ(n) never occurs,
+andt descent (n) =τ(n) exactly whenn > H(v τ(n)). The quantity ∆(n) =t descent (n)−τ(n)≥0
+measures the arithmetic delay caused by threshold failures.
+Notation summary.
+Symbol Meaning Defined
+T(n) accelerated Collatz map§1.1
+vj,wj parity prefix, its weight (odd-step count) Def. 1
+C(vj) path constant of prefixv j Def. 1
+τ(n) coefficient stopping time (first contractive depth) Def. 2
+tdescent (n) first depth withT(j)(n)< n§2
+d,|v|prefix depth / length§1.1
+α= log32 contractivity barrier§1.1
+H(v) descent threshold of minimal contractivevDef. 3
+m(v) least member of prefixvDef. 3
+M(d) extremal threshold bound at depthd§1.1
+Pd,w(d), Λ minimal prefixes, spectral weight,τ-spectrum Lem. 2
+3 Conjecture B and Theorem B
+Conjecture 1(Conjecture B).For every minimal contractive prefixvwith least member
+m(v)≥2,
+H(v)< m(v).
+The conjecture is the statement that the arithmetic threshold never binds: the least integer
+producing a given contractive prefix always exceeds the threshold at which that prefix forces
+descent.
+Theorem 1(Theorem B: verified region).Letvbe a minimal contractive prefix withm(v)≥2.
+ThenH(v)< m(v)whenevereitherm(v)≤1012or|v| ≤17,087,914.
+Proof.LetM(d) denote the Phase-1 extremal bound:H(v)≤M(|v|) for everyv∈ P d, where
+Pdis the set of minimal contractive prefixes of lengthd.
+Case 1:2≤m(v)≤1012(any depthd).The orbit ofn=m(v) has first contractive prefix
+exactlyv: minimality ofvguaranteesτ(m(v)) =d, and membership in the residue class gives
+prefixv. The exhaustive scan (Section 6) verifiesn > H(v τ(n)) for everyn∈[2,1012], hence
+m(v)> H(v τ(m(v)) ) =H(v). No bound ondis required: the scan settles every prefix whose
+least member is small, at all depths simultaneously.
+Case 2:m(v)>1012and|v|=d≤17,087,914.By the Phase-1 extremal theorem,H(v)≤
+M(d). We evaluatedM(d) for every admissible depthd≤17,087,914:
+max
+1≤j≤17,087,914M(j) = 710,220,447,737≈7.1022×1011<1012,
+attained at the convergentj= 301,994 of log23 (the runner-upj= 9,965,802 = 33·301,994
+is a non-primitive multiple withM= 710,217,942,172, slightly smaller; every candidatejwas
+screened viaδ j=j−Wlog23 and evaluated in high-precision arithmetic; Section 5). The
+record thresholds are produced at upper convergents of log23 – e.g.j= 125,743,W= 79,335
+withj/Wagreeing with log23 to nine decimals and denominator gap 2j−3W≈3.66×10−6·2j
+(Section 5). Sincem(v)>1012andH(v)≤max jM(j) = 710,220,447,737<1012, we have
+m(v)> H(v).
+Both cases giveH(v)< m(v).
+4
+
+Remark3 (Summary of the verified region).Theorem 1 establishesH(v)< m(v) throughout a
+two-dimensional verified region:
+Depth dimension:all prefixes of length|v| ≤17,087,914 (regardless of least member
+m(v));
+Least-member dimension:all prefixes withm(v)≤1012(regardless of depth|v|).
+A violation of Conjecture 1 therefore requires simultaneously|v|>17,087,914,m(v)>1012,
+andH(v)≥m(v).
+Corollary 1.t descent (n) =τ(n)for everyn≥2satisfying eitherτ(n)≤17,087,914or
+m(v τ(n))≤1012.
+Proof.Suppose first thatm(v τ(n))≥2. By Theorem 1,n≥m(v τ(n))> H(v τ(n)), and Lemma 3
+converts this intoT(τ(n))(n)< n. Since descent is impossible beforeτ(n), the first descent time
+equalsτ(n).
+It remains to treatm(v τ(n)) = 1. The unique minimal contractive prefix realized byn= 1
+isv= ”10” (the orbit 1→2→1 has parity bits 1,0 and 31<22first at depth 2), with
+H(”10”) =⌊1/(4−3)⌋= 1. Everyn≥2 with this prefix is odd with (3n+ 1)/2 even, i.e.n≡1
+(mod 4), son≥5>1 =H(v); equivalentlyT(2)(n) = (3n+ 1)/4< nfor alln >1. Lemma 3
+applies verbatim.
+Corollary 2(Cycle Elimination).There is no cycle of the accelerated Collatz map of length
+k≤17,087,914other than the trivial cycle{1,2}.
+Proof.Suppose a cycle of lengthkcontains an integern≥2, and letn minbe its minimum
+element. Over one period the orbit has parity wordvof lengthkand weightw, and
+T(k)(nmin) =3wnmin+C(v)
+2k=n min =⇒n min(2k−3w) =C(v).
+SinceC(v)>0 (the cycle contains an odd step; otherwise the orbit would strictly decrease),
+necessarily 2k−3w>0: the full cycle word is contractive. If any proper prefix ofn min’s orbit
+were contractive, say at depthj < k, thenτ(n min) =j≤k≤17,087,914 and Theorem 1 would
+giveT(j)(nmin)< n min, contradicting minimality ofn minon the cycle. Hence the first contractive
+prefix ofn minis the cycle word itself,τ(n min) =k, and Theorem 1 yieldsT(k)(nmin)< n min,
+contradictingT(k)(nmin) =n min.
+The trivial cycle{1,2}has minimum element 1 and is unaffected. Note that Theorem 1
+applies here because a non-trivial cycle automatically hasm(v)≥2:m(v) = 1 would forcev=
+”10”, the unique minimal contractive prefix realized byn= 1, whose only periodic continuation
+is the trivial cycle itself (a length-kword ”10”mhas least member 1 and fixed pointn= 1).
+Corollary 3(Extended Cycle Exclusion).There is no cycle of the accelerated Collatz map of
+lengthk≤114,208,327,603other than the trivial cycle{1,2}.
+Proof.For any non-trivial cycle of accelerated lengthLand minimumn min, letj∗=τ(n min)≤L
+be its first contractive depth. By Lemma 3 and the Phase 1 extremal bound [7],n min≤
+H(v j∗)≤M(j∗)≤max j≤LM(j). By Baˇ rina [1],n min≥271≈2.36×1021. Screening all
+convergents and intermediate fractions of log23 up to the upper convergentj= 217,976,794,617
+shows that the first semiconvergent whose upper bracket reaches 271isj= 114,208,327,604
+(W= 72,057,431,991,δ≈7.95×10−12,M∈[2.18,4.36]×1021). HenceM(j)<271for all
+j≤114,208,327,603, so no non-trivial cycle can haveL≤114,208,327,603.
+5
+
+Corollary 4(Conditional Extension via Rozier–Terracol).Conditional on the Phase 1 extremal
+bound [7] and Rozier–Terracol’s verification [6, Corollary 5.4] (t(n) =τ(n)for all2≤n≤
+2.8×1019), every non-trivial minimal contractive prefixv(m(v)≥2) satisfiesH(v)< m(v)
+wheneverm(v)≤2.8×1019or|v| ≤10,439,860,590.
+Proof.By [6, Corollary 5.4] and Lemma 3,H(v)< m(v) holds for allvwith 2≤m(v)≤
+2.8×1019. Form(v)>2.8×1019and|v| ≤10,439,860,590, Remark 6 showsM(|v|)<1.3×1018<
+2.8×1019< m(v).
+Remark4 (Asymptotic vs. explicit cycle bounds).While direct evaluation ofM(j) against
+Baˇ rina’s 271bound gives the competitive explicit cutoffk≤114,208,327,603 of Corollary 3,
+the purelyasymptoticpolynomial bounds that follow formally from Baker’s theorem or Rhin’s
+irrationality measure (without evaluatingM(j) at specific convergents) are far weaker. First,
+for a non-trivial cycle of accelerated lengthLwith minimumn min, letj∗=τ(n min)≤Lbe
+the first contractive depth ofn min’s orbit (the full cycle word is contractive, soj∗exists). Its
+prefixv j∗∈ P j∗satisfiesn min≤H(v j∗)≤M(j∗)≤max j≤LM(j), sinceT(j∗)(nmin)≥n min
+on the cycle forcesn min≤H(v j∗) by Lemma 3. Combined withn min≥271(Baˇ rina [1]) and
+Proposition 1, the cycle length obeysL≥(271/C)1/(C B+1)for a constantCthat is effective in
+principle through Baker’s theorem but not evaluated here – a bound many orders of magnitude
+below Corollary 3. Second, letj∗=τ(n min)≤Lbe the first contractive depth of the cycle
+minimum. Since every iterate on the cycle is≥n min, Lemma 3 givesn min≤H(v j∗); because
+vj∗is minimal contractive, the boundC(v)< j2j−1applies and yieldsn min< j∗/(1.38δ j∗)
+withδ j∗=j∗−w j∗log23 (forδ j∗>10−2the estimate is only stronger). Weight rigidity gives
+wj∗≥(j∗−1) log32 whileK≥w j∗, hencej∗≤1.585K+ 1 =O(K). The gapδ j∗is, up
+to the factor log32, the distance|j∗log32−w j∗|– a rational approximation of log32 with
+denominatorj∗– so Rhin’s irrationality measureµ(log32)≤7.616 [5] (transferred from log23
+under inversion) givesδ j∗> c j∗−6.616, whencen min=O(j∗7.616) =O(K7.616+ε) for everyε >0,
+andK≥(271/Ceff(ε))1/(7.616+ε)with an unevaluated constant; numerically this reaches only
+K≳102, orders of magnitude below Hercher’sK >7.2×1010[4]. Neither bound improves on
+the continued-fraction localization methods of [2, 8, 4].
+Remark5 (Scope of the cycle bounds).Corollary 2 (conditional on the Phase 1 boundH(v)≤
+M(|v|) [7]) applies to every cycle whose accelerated length lies in the Theorem-B region (L≤
+17,087,914). Stronger still, sinceτ(n min)≤Lfor any cycle, Theorem 1’s first case excludes
+cycles ofarbitrarylength whenever the first contractive prefixvof the cycle minimum satisfies
+m(v)≤1012– i.e. whenever the residue class determined by that prefix has a representative
+below 1012. Existing literature bounds on non-trivial cycle length (e.g. Simons–de Weger [8],
+Eliahou [2], Hercher [4]) are obtained by continued-fraction localization methods and give larger
+numerical lower bounds.
+Remark6 (Relation to prior work).The cutoff 17,087,914 coincides with Eliahou’s 1993 lower
+bound on non-trivial cycle lengths [2]. Rozier and Terracol [6] prove (their Theorem 5.3) that
+no paradoxical sequence exists for 93≤j≤301,993 or for 4615≤n≤2.8×1019, and
+deduce (their Corollary 5.4) thatt(n) =τ(n) for all 2≤n≤2.8×1019, a starting-value
+range seven orders of magnitude beyond our exhaustive scan and subsuming them(v)≤1012
+case of Theorem B. The upper endpoint 301,993 of their paradoxical-length exclusion sits one
+step below our extremal crossingj= 301,994 (whereM(j) first exceeds 1011); the quantities
+differ, but the coincidence plausibly reflects the same Diophantine spike of log23 governing
+both. The genuinely complementary content of Theorem B is therefore thedepth-wiseregion
+|v| ≤17,087,914 for prefixes whose least member exceeds 2.8×1019– beyond the reach of any
+bounded-nverification. Moreover, inserting the Rozier–Terracol bound as the Case-1 input
+extends this depth cutoff: the first depth at whichM(j) exceeds 2.8×1019is the convergent
+numeratorj= 10,439,860,591 of log23 (withW= 6,586,818,670; remarkably, these are exactly
+Eliahou’s period and odd-element bounds), where the rigorous bracketM(j)∈[1.08,2.17]×1020
+6
+
+– fromC(v∗
+j) = 3W−1SjwithS j∈(0.5W, W] in the Phase-1 closed form [7] – already exceeds
+the threshold on its lower end, while every convergent and intermediate fraction below it has
+M(j)<1.3×1018. Firstness is certified by the same screen as Section 5:M(j)≤W j2−δj/(3·
+0.69δ j) forces any crossing to satisfyδ j≲1.14×10−10, and for everyj <10,439,860,591 one
+hasW j<6.59×109, hence 1/W j>1.5×10−10> δj, i.e.|j/W j−log23|<1/W2
+j; by the
+Fatou–Grace theorem every such fraction is a convergent or intermediate fraction of log23 (this
+criterion is weaker than Legendre’s 1/(2q2), so the enumeration is complete without further
+argument). Non-primitive candidatesj=spof such numeratorspeither preserve the fraction
+–s{plog32}<1, whenceW j=sq,δ j=sδ p, andM(j)≈M(p)e−(s−1)δ pln 2< M(p), e.g.
+M(33·301,994) = 710,217,942,172<710,220,447,737 =M(301,994) – or change it, in which
+casej/W jis itself a convergent or intermediate fraction wheneverδ jis small and is already
+enumerated; checking the 103 primitives therefore suffices. All 103 admissible convergents
+and intermediate fractions belowj= 10,439,860,591 were evaluated in exact high-precision
+arithmetic (extended depth scan.py). We therefore record the conditional extension
+H(v)< m(v) for allvwithm(v)≤2.8×1019or|v| ≤10,439,860,590,
+which follows from Theorem 1’s mechanism together with the Rozier–Terracol verification
+(Corollary 5.4 of [6]).
+Remark7 (Sharpness of the verified region).The coverage is genuinely two-dimensional: the
+scan contributes all prefixes withm(v)≤1012at every depth, while theM(d) computation
+contributes all depthsd≤17,087,914at every least member. A violation of Conjecture B
+requires simultaneously|v|>17,087,914,m(v)>1012, andH(v)≥m(v); sinceH(v)≤M(|v|),
+such a violation in particular requiresM(|v|)>1012.
+4 Empirical Landscape
+4.1 Exhaustive prefix verification
+A depth-first enumeration of the prefix tree carrying residues modulo 2jtestedall22,475,498
+minimal contractive prefixes through depth34: the sole violation of Conjecture B is the
+trivial prefixv="10"withH=m= 1 (the orbit ofn= 1). No non-trivial violation exists at
+any tested depth.
+4.2 Anti-correlation betweenH(v)andm(v)
+The mechanism protecting Conjecture B is a robust anti-correlation:
+Delay-record prefixes(smallm(v)): min vm(v) equals the delay-record curve – the
+smallestn≥2 withτ(n) =d. Values:m= 39 atd= 8 (withH= 19), 359 atd= 16
+(H= 15), 283 atd= 24 (H= 13), 991 atd= 26 (H= 3). These prefixes already exceed
+max d≤100 M(d) = 867 byd= 26.
+Extremal mechanical words(largeH(v)): the wordsv∗
+dattainingM(d) havem(v∗
+d)
+growing empirically like 2d(i.e.e0.69d):m(v∗
+8) = 123 vsH= 24;m(v∗
+27) = 96,361,467 vs
+H= 108;m(v∗
+100)≈5.4×1029vsH= 155. High-threshold prefixes have astronomically
+large least members.
+The maximum observed ratioH(v)/m(v) over all tested prefixes is 0.487, attained at
+d= 8; thereafter it remains small (0.003 byd= 26, though not strictly monotone).
+Delay-record curve to depth547.An exhaustive scan of [2,1011] recording min{n:
+τ(n) =d}for all 302 attained values ofτ≤547 confirms Lemma 2 perfectly: every
+7
+
+attainedτlies in Λ, every empty-interval depth is absent. The tail-minimumm d= min{n:
+τ(n)≥d}is provably nondecreasing and measuredm 100= 10,087,m 200= 1,126,015,
+m300= 56,924,955,m 400≈1.8×109,m547≈1.2×1010(a single noisy extremal value;
+the∼1.035d·d3/2equidistribution law predicts∼3×1011atd= 547).
+4.3 Quantitative tail
+Monte Carlo over 107random orbits atn∈[2100,2101) shows Pr[τ(n)> D] matching|E D|/2D
+atD= 100 (exact 2.387×10−4vs. empirical 2.403×10−4; atD= 250, 4.095×10−7vs.
+3.0×10−7rests on 3 counts against≈4 expected). Atn∼2100zero threshold failures are
+automatic sinceH(v)≤M(D)≪2100for all sampled depths. Overall, Theorem 1 eliminates
+the arithmetic threshold obstruction throughout the verified region; outside it, bothτ(n)<∞
+and Conjecture B remain open.
+5 The Open Frontier
+Conjecture B remains open exactly where both mechanisms fail simultaneously: prefixes with
+|v|>17,087,914,m(v)>1012, andH(v)≥m(v). SinceH(v)≤M(|v|), a necessary condition
+isM(|v|)>1012. Two independent routes close the gap:
+1.Raise the scan bound.The first depths at which the extremal threshold exceeds each
+scan bound are known. The first value above 1011isM(301,994) = 710,220,447,737 (exact
+integer arithmetic; everyj∈(300,000,301,994) was checked individually, maximum below
+the crossingM(300,940)≈1.04×109). The first value above 1012is the upper convergent
+j= 17,087,915 of log23, whereM≈2.12×1014; firstness is proved by a rigorous screen.
+WritingW j=⌊jlog32⌋andδ j=j−W jlog23>0, the Phase-1 closed form of the path
+constant on the mechanical word [7] givesC(v∗
+j) = 3Wj−1PWj−1
+t=0 2−{tlog23}≤W j3Wj−1
+(each of theW jsummands is≤1) – a sharpening, specific tov∗
+j, of the boundC(v)<
+j2j−1used for all ofP jin Proposition 1 – while 2j−3Wj= 2j(1−2−δj). Therefore
+M(j)≤Wj3Wj−1
+2j(1−2−δj)=Wj2−δj
+3 (1−2−δj)≤Wj2−δj
+3·0.69δ j(δj≤10−2),
+using 1−2−δ≥0.69δfor 0< δ≤10−2; forδ j>10−2the same display givesM(j)<
+31j, far below threshold. Onlyjwithδ j<10−3can cross 1012, and every suchj∈
+(301,994,25,000,000) was evaluated. With the completed orbit scan toN= 1012, the
+theorem covers|v| ≤17,087,914, since max j≤17,087,914 M(j) = 710,220,447,737<1012.
+Each subsequent convergent spike jumps by several orders of magnitude (7.1×1011, then
+2.1×1014, then∼1020).
+2.Provemin v∈Pdm(v)> M(d)for larged.The left side is the delay-record curve (smallest
+n≥2 withτ(n) =d); the right side grows through its Diophantine spikes but remains
+below 1012through depth 17,087,914. By Lemma 2 only depthsd∈Λ (density log32)
+are relevant, and allv∈ P dshare one weightw(d), soH(v) =C(v)/(2d−3w(d)) is
+a single-denominator family. Moreover Proposition 1 givesM(d) =O(dCB+1) (Baker’s
+theorem), so it suffices that delay records outpace a fixed polynomial – equivalently,τ(n)≤
+C′n1/(C B+1)for everynwith finiteτ(n), which remains an open stopping-time bound. A
+proof would establish Conjecture B unconditionally.
+Proposition 1(Polynomial growth of extremal thresholds).There is an effective constant
+CB>0such thatM(d) =O(dCB+1)for every depthdwithP d̸=∅.
+8
+
+Proof sketch.By Lemma 2 allv∈ P dshare the weightw(d) =⌊dlog32⌋, soM(d) = max vC(v)/(2d−
+3w(d)). Unrolling the path-constant recurrence givesC(v) =P
+j:vj=12j3wd−wj+1; every proper
+prefix is non-contractive (w j+1≥(j+ 1) log32) whilew d< dlog32, so each summand is<2d−1
+andC(v)< d2d−1. The denominator satisfies 2d−3w(d)= 2d(1−2−δd)≥0.6δ dln 2·2dwith
+δd={dlog32}log23, and Baker’s theorem on linear forms in two logarithms gives|dln 2−
+w(d) ln 3|=δ dln 2> d−CB, whenceδ d> d−CB/ln 2 andM(d) =O(dCB+1). For the extremal
+wordv∗
+dspecifically, the Phase-1 closed form [7] gives the sharperC(v∗
+d)≤W d3Wd−1used in
+Section 5; the weaker boundC(v)< d2d−1suffices here because only the polynomial order
+matters, andδ d=d−w(d) log23 is the same Diophantine gapδ jof Section 5.
+Empirically the bound is far from tight: max j≤17,087,914 M(j) = 710,220,447,737 at the
+convergentj= 301,994 (the non-primitive multiplej= 9,965,802 = 33·301,994 hasM=
+710,217,942,172, slightly smaller), since the true Diophantine exponent is governed by the actual
+approximation quality of log32 rather than Baker’s worst case.
+The dangerous set is precise: any violation at depthdrequires min v∈Pdm(v)≤M(d)
+(prefixes that are simultaneously contractive-early and threshold-heavy).
+Consequence for the failure modes of Collatz.Within the verified region, two of the
+three conceivable failure modes are eliminated: the arithmetic obstruction (Theorem 1) and
+non-trivial cycles of accelerated lengthk≤17,087,914 (Corollary 2) – ork≤114,208,327,603
+when combined with Baˇ rina’sn min≥271bound (matching Hercher’sK >7.2×1010odd-
+step bound,≈1.14×1011total accelerated steps [4]), so the cycle corollary is included for
+completeness of the framework rather than as a record. Every orbit either descends at its first
+contractive prefix or – if Conjecture B fails outside the verified region – can at worst delay
+descent pastτ(n). Unconditional divergence, if it occurs, must therefore proceed through an
+orbit that either never produces a contractive prefix or produces only prefixes withm(v)>1012
+and|v|>17,087,914 whose thresholds exceed their least members.
+Relation to future work.Addressing the remaining structural obstruction – the survival
+of parity sequences with no contractive prefix – requires analyzing the 2-adic residues along
+the mechanical Syracuse sequence (e.g. via the wrap-digit recurrence and the expanding affine
+skew-product onT1×Z 2).
+6 Reproducibility
+Orbit scan(scan n.rs, Rust,u128orbit values): verifiesn > H(v τ(n)) for all 2≤n≤
+1012; 10,202.7 seconds; zero violations and zero borderline contractive tests (minimum
+distance to thew/d= log32 boundary exceeded 10−9throughout, since maxτ(n) =
+550, attained atn= 898,696,369,947, keeps all comparisons far from the Diophantine
+boundary). Prior runs: [2,1010] in 91 s (maxτ= 447) and [2,1011] in 972.9 s (maxτ=
+547).
+Threshold evaluator(fast M.py): closed-formM(d) via the mechanical wordv∗
+d; ver-
+ified against exact integer arithmetic at all record depths and against the Phase-1 DP
+valuesM(8) = 24,M(27) = 108,M(46) = 281,M(65) = 867.
+Convergent tools(M convergents.py,M crossing scan.py,extended depth scan.py):
+80-digitDecimal/mpmathcontinued fractions of log23 (float64 CFs break nearq∼107),
+the rigorousδ j-screen for first crossings, and the convergent/semiconvergent enumeration
+underlying the conditional extension of Remark 6.
+Artifact hashes(SHA-256, first 16 hex):scan n.rs e567bcd6e88e05c9,scan tau.rs
+d66965d181448fa6,M convergents.py 646c9b5e46b27efc,M crossing scan.py b5bebd3b1cffedcc,
+extended depth scan.py e97a8b7d5a9837a1,fast M.py 5f593fdb5b44891c.
+9
+
+Threshold sweep(scan tau.rs, Rust): computes the delay-record curve min{n≥2 :
+τ(n) =d}over [2,1011], confirming every attainedτlies in the spectrum Λ of Lemma 2
+and producing them dtail-minimum data of Section 4.2.
+Prefix DFS(conjecture B.py,conjecture Btight.py,conjecture Bminm.py): ex-
+act residue-carrying enumeration through depth 34.
+Monte Carlo(tail experiment.py,threshold sweep.py): 107-sample tail and ∆(n)
+sweeps.
+All artifacts, datasets, and scripts are available in the project repository.
+References
+[1] David Baˇ rina. Improved verification limit for the convergence of the Collatz conjecture.The
+Journal of Supercomputing, 81:810, 2025. Verified all integers below 271reach 1; project
+log athttps://pcbarina.fit.vutbr.cz/collatz/.
+[2] Shalom Eliahou. The 3x+1 problem: new lower bounds on nontrivial cycle lengths.Discrete
+Mathematics, 118(1-3):45–56, 1993.
+[3] Charles J. Everett. Iteration of the number-theoretic functionf(2n) =n,f(2n+1) = 3n+2.
+Advances in Mathematics, 25(1):42–45, 1977.
+[4] Christian Hercher. There are no Collatzm-Cycles withm≤91.Journal of Integer
+Sequences, 26:Article 23.3.5, 2023.
+[5] Georges Rhin. Approximants de Pad´ e et mesures effectives d’irrationalit´ e. InS´ eminaire
+de Th´ eorie des Nombres, Paris 1985–86, volume 71 ofProgress in Mathematics, pages
+155–164. Birkh¨ auser, 1987.
+[6] Olivier Rozier and Claude Terracol. Paradoxical behavior in Collatz sequences.Discrete
+Mathematics, 349:115167, 2026. arXiv:2502.00948.
+[7] Ohene Saibon. Exact affine certificates and prefix-based shrinkage analysis for the acceler-
+ated collatz map. Preprint hal-05914367, 2026. Companion paper; establishesH(v)≤M(d)
+extremal bound and the mechanical-word maximizerv∗
+d.
+[8] John Simons and Benne de Weger. Theoretical and computational bounds for m-cycles of
+the 3n+1 problem.Acta Arithmetica, 117(1):51–70, 2005.
+[9] Terence Tao. Almost all orbits of the Collatz map attain almost bounded values.Forum
+of Mathematics, Pi, 10:e12, 2022. arXiv:1909.03562, 2019.
+[10] Riho Terras. A stopping time problem on the positive integers.Acta Arithmetica, 30(3):241–
+252, 1976.
+10
+

@@ -1,0 +1,1052 @@
+[
+  {
+    "n0": 154619,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 73,
+    "prefix": "110110110101101101"
+  },
+  {
+    "n0": 133115,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 68,
+    "prefix": "110110110111110001"
+  },
+  {
+    "n0": 15099,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 76,
+    "prefix": "110110111011011011"
+  },
+  {
+    "n0": 130299,
+    "t_contract": 3,
+    "t_descent": 50,
+    "t_one": 125,
+    "prefix": "110110111101011001"
+  },
+  {
+    "n0": 243963,
+    "t_contract": 32,
+    "t_descent": 32,
+    "t_one": 137,
+    "prefix": "110110111110101010"
+  },
+  {
+    "n0": 168187,
+    "t_contract": 29,
+    "t_descent": 29,
+    "t_one": 119,
+    "prefix": "110110111111100100"
+  },
+  {
+    "n0": 116571,
+    "t_contract": 40,
+    "t_descent": 40,
+    "t_one": 174,
+    "prefix": "110111010110111011"
+  },
+  {
+    "n0": 26203,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 72,
+    "prefix": "110111011001111001"
+  },
+  {
+    "n0": 45659,
+    "t_contract": 34,
+    "t_descent": 34,
+    "t_one": 106,
+    "prefix": "110111011011110111"
+  },
+  {
+    "n0": 29787,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 96,
+    "prefix": "110111011101110101"
+  },
+  {
+    "n0": 116827,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 71,
+    "prefix": "110111011111000101"
+  },
+  {
+    "n0": 211035,
+    "t_contract": 35,
+    "t_descent": 35,
+    "t_one": 94,
+    "prefix": "110111011111111001"
+  },
+  {
+    "n0": 133531,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 63,
+    "prefix": "110111100111101001"
+  },
+  {
+    "n0": 48283,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 65,
+    "prefix": "110111101011001110"
+  },
+  {
+    "n0": 165531,
+    "t_contract": 40,
+    "t_descent": 40,
+    "t_one": 119,
+    "prefix": "110111101100111111"
+  },
+  {
+    "n0": 199323,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 86,
+    "prefix": "110111101110011101"
+  },
+  {
+    "n0": 33435,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 61,
+    "prefix": "110111101111011100"
+  },
+  {
+    "n0": 128539,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 125,
+    "prefix": "110111110010101110"
+  },
+  {
+    "n0": 24091,
+    "t_contract": 3,
+    "t_descent": 70,
+    "t_one": 159,
+    "prefix": "110111110011111111"
+  },
+  {
+    "n0": 139291,
+    "t_contract": 3,
+    "t_descent": 51,
+    "t_one": 141,
+    "prefix": "110111110101111101"
+  },
+  {
+    "n0": 259099,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 80,
+    "prefix": "110111110111001110"
+  },
+  {
+    "n0": 71963,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 102,
+    "prefix": "110111111000101110"
+  },
+  {
+    "n0": 229659,
+    "t_contract": 3,
+    "t_descent": 105,
+    "t_one": 186,
+    "prefix": "110111111001111111"
+  },
+  {
+    "n0": 144667,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 160,
+    "prefix": "110111111011010001"
+  },
+  {
+    "n0": 152347,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 130,
+    "prefix": "110111111100010101"
+  },
+  {
+    "n0": 215835,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 102,
+    "prefix": "110111111101010101"
+  },
+  {
+    "n0": 216859,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 83,
+    "prefix": "110111111110001101"
+  },
+  {
+    "n0": 194331,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 78,
+    "prefix": "110111111111000001"
+  },
+  {
+    "n0": 231195,
+    "t_contract": 37,
+    "t_descent": 37,
+    "t_one": 91,
+    "prefix": "110111111111110010"
+  },
+  {
+    "n0": 196679,
+    "t_contract": 29,
+    "t_descent": 29,
+    "t_one": 86,
+    "prefix": "111010110111011100"
+  },
+  {
+    "n0": 215879,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 64,
+    "prefix": "111010111010111010"
+  },
+  {
+    "n0": 85319,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 126,
+    "prefix": "111010111100110111"
+  },
+  {
+    "n0": 250183,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 107,
+    "prefix": "111010111110010101"
+  },
+  {
+    "n0": 51527,
+    "t_contract": 35,
+    "t_descent": 35,
+    "t_one": 130,
+    "prefix": "111010111111010101"
+  },
+  {
+    "n0": 109479,
+    "t_contract": 31,
+    "t_descent": 31,
+    "t_one": 139,
+    "prefix": "111011010101111010"
+  },
+  {
+    "n0": 145319,
+    "t_contract": 39,
+    "t_descent": 39,
+    "t_one": 141,
+    "prefix": "111011010111111000"
+  },
+  {
+    "n0": 228007,
+    "t_contract": 35,
+    "t_descent": 35,
+    "t_one": 121,
+    "prefix": "111011011011100111"
+  },
+  {
+    "n0": 81063,
+    "t_contract": 35,
+    "t_descent": 35,
+    "t_one": 156,
+    "prefix": "111011011101100101"
+  },
+  {
+    "n0": 34983,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 131,
+    "prefix": "111011011110110010"
+  },
+  {
+    "n0": 16551,
+    "t_contract": 4,
+    "t_descent": 61,
+    "t_one": 79,
+    "prefix": "111011011111101011"
+  },
+  {
+    "n0": 197095,
+    "t_contract": 9,
+    "t_descent": 45,
+    "t_one": 81,
+    "prefix": "111011100111001111"
+  },
+  {
+    "n0": 52455,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 100,
+    "prefix": "111011101010101101"
+  },
+  {
+    "n0": 144615,
+    "t_contract": 35,
+    "t_descent": 35,
+    "t_one": 149,
+    "prefix": "111011101011111110"
+  },
+  {
+    "n0": 259815,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 99,
+    "prefix": "111011101101111100"
+  },
+  {
+    "n0": 51943,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 111,
+    "prefix": "111011101111001101"
+  },
+  {
+    "n0": 186983,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 89,
+    "prefix": "111011110001101101"
+  },
+  {
+    "n0": 165479,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 127,
+    "prefix": "111011110011110001"
+  },
+  {
+    "n0": 223335,
+    "t_contract": 4,
+    "t_descent": 46,
+    "t_one": 167,
+    "prefix": "111011110101101110"
+  },
+  {
+    "n0": 78951,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 83,
+    "prefix": "111011110110111010"
+  },
+  {
+    "n0": 85095,
+    "t_contract": 4,
+    "t_descent": 45,
+    "t_one": 80,
+    "prefix": "111011110111110011"
+  },
+  {
+    "n0": 108903,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 101,
+    "prefix": "111011111001110001"
+  },
+  {
+    "n0": 71015,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 140,
+    "prefix": "111011111010111100"
+  },
+  {
+    "n0": 77159,
+    "t_contract": 31,
+    "t_descent": 31,
+    "t_one": 91,
+    "prefix": "111011111011110101"
+  },
+  {
+    "n0": 4967,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 106,
+    "prefix": "111011111101000101"
+  },
+  {
+    "n0": 99175,
+    "t_contract": 32,
+    "t_descent": 32,
+    "t_one": 66,
+    "prefix": "111011111101111001"
+  },
+  {
+    "n0": 108391,
+    "t_contract": 4,
+    "t_descent": 56,
+    "t_one": 131,
+    "prefix": "111011111110110010"
+  },
+  {
+    "n0": 118631,
+    "t_contract": 32,
+    "t_descent": 32,
+    "t_one": 101,
+    "prefix": "111011111111100100"
+  },
+  {
+    "n0": 28111,
+    "t_contract": 29,
+    "t_descent": 29,
+    "t_one": 61,
+    "prefix": "111100110110111011"
+  },
+  {
+    "n0": 199887,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 62,
+    "prefix": "111100111001111001"
+  },
+  {
+    "n0": 219343,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 113,
+    "prefix": "111100111011110111"
+  },
+  {
+    "n0": 203471,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 151,
+    "prefix": "111100111101110101"
+  },
+  {
+    "n0": 28367,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 99,
+    "prefix": "111100111111000101"
+  },
+  {
+    "n0": 122575,
+    "t_contract": 6,
+    "t_descent": 42,
+    "t_one": 98,
+    "prefix": "111100111111111001"
+  },
+  {
+    "n0": 23855,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 83,
+    "prefix": "111101010111101001"
+  },
+  {
+    "n0": 200751,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 62,
+    "prefix": "111101011011001110"
+  },
+  {
+    "n0": 55855,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 119,
+    "prefix": "111101011100111111"
+  },
+  {
+    "n0": 89647,
+    "t_contract": 7,
+    "t_descent": 53,
+    "t_one": 88,
+    "prefix": "111101011110011101"
+  },
+  {
+    "n0": 185903,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 62,
+    "prefix": "111101011111011100"
+  },
+  {
+    "n0": 61295,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 62,
+    "prefix": "111101100110101110"
+  },
+  {
+    "n0": 218991,
+    "t_contract": 32,
+    "t_descent": 32,
+    "t_one": 159,
+    "prefix": "111101100111111111"
+  },
+  {
+    "n0": 219759,
+    "t_contract": 31,
+    "t_descent": 31,
+    "t_one": 113,
+    "prefix": "111101101011101111"
+  },
+  {
+    "n0": 203887,
+    "t_contract": 5,
+    "t_descent": 58,
+    "t_one": 113,
+    "prefix": "111101101101101101"
+  },
+  {
+    "n0": 59503,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 97,
+    "prefix": "111101101110111001"
+  },
+  {
+    "n0": 131183,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 98,
+    "prefix": "111101101111110010"
+  },
+  {
+    "n0": 154607,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 119,
+    "prefix": "111101110011011100"
+  },
+  {
+    "n0": 171503,
+    "t_contract": 34,
+    "t_descent": 34,
+    "t_one": 173,
+    "prefix": "111101110101011010"
+  },
+  {
+    "n0": 88559,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 96,
+    "prefix": "111101110110101011"
+  },
+  {
+    "n0": 12783,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 128,
+    "prefix": "111101110111100101"
+  },
+  {
+    "n0": 98031,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 123,
+    "prefix": "111101111001011100"
+  },
+  {
+    "n0": 15087,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 133,
+    "prefix": "111101111010101101"
+  },
+  {
+    "n0": 234223,
+    "t_contract": 26,
+    "t_descent": 65,
+    "t_one": 148,
+    "prefix": "111101111011100111"
+  },
+  {
+    "n0": 110831,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 93,
+    "prefix": "111101111100110010"
+  },
+  {
+    "n0": 92399,
+    "t_contract": 38,
+    "t_descent": 46,
+    "t_one": 134,
+    "prefix": "111101111101101011"
+  },
+  {
+    "n0": 36079,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 63,
+    "prefix": "111101111110100100"
+  },
+  {
+    "n0": 132335,
+    "t_contract": 34,
+    "t_descent": 34,
+    "t_one": 95,
+    "prefix": "111101111111010110"
+  },
+  {
+    "n0": 95455,
+    "t_contract": 9,
+    "t_descent": 43,
+    "t_one": 142,
+    "prefix": "111110010101111010"
+  },
+  {
+    "n0": 131295,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 60,
+    "prefix": "111110010111111000"
+  },
+  {
+    "n0": 213983,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 75,
+    "prefix": "111110011011100111"
+  },
+  {
+    "n0": 67039,
+    "t_contract": 17,
+    "t_descent": 46,
+    "t_one": 151,
+    "prefix": "111110011101100101"
+  },
+  {
+    "n0": 20959,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 86,
+    "prefix": "111110011110110010"
+  },
+  {
+    "n0": 2527,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 113,
+    "prefix": "111110011111101011"
+  },
+  {
+    "n0": 183071,
+    "t_contract": 35,
+    "t_descent": 35,
+    "t_one": 108,
+    "prefix": "111110100111001111"
+  },
+  {
+    "n0": 38431,
+    "t_contract": 39,
+    "t_descent": 39,
+    "t_one": 128,
+    "prefix": "111110101010101101"
+  },
+  {
+    "n0": 130591,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 87,
+    "prefix": "111110101011111110"
+  },
+  {
+    "n0": 245791,
+    "t_contract": 40,
+    "t_descent": 40,
+    "t_one": 126,
+    "prefix": "111110101101111100"
+  },
+  {
+    "n0": 37919,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 128,
+    "prefix": "111110101111001101"
+  },
+  {
+    "n0": 172959,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 127,
+    "prefix": "111110110001101101"
+  },
+  {
+    "n0": 151455,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 103,
+    "prefix": "111110110011110001"
+  },
+  {
+    "n0": 209311,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 75,
+    "prefix": "111110110101101110"
+  },
+  {
+    "n0": 64927,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 143,
+    "prefix": "111110110110111010"
+  },
+  {
+    "n0": 71071,
+    "t_contract": 36,
+    "t_descent": 42,
+    "t_one": 140,
+    "prefix": "111110110111110011"
+  },
+  {
+    "n0": 94879,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 104,
+    "prefix": "111110111001110001"
+  },
+  {
+    "n0": 56991,
+    "t_contract": 30,
+    "t_descent": 51,
+    "t_one": 81,
+    "prefix": "111110111010111100"
+  },
+  {
+    "n0": 63135,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 143,
+    "prefix": "111110111011110101"
+  },
+  {
+    "n0": 253087,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 140,
+    "prefix": "111110111101000101"
+  },
+  {
+    "n0": 85151,
+    "t_contract": 34,
+    "t_descent": 34,
+    "t_one": 72,
+    "prefix": "111110111101111001"
+  },
+  {
+    "n0": 94367,
+    "t_contract": 29,
+    "t_descent": 29,
+    "t_one": 134,
+    "prefix": "111110111110110010"
+  },
+  {
+    "n0": 104607,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 74,
+    "prefix": "111110111111100100"
+  },
+  {
+    "n0": 63,
+    "t_contract": 9,
+    "t_descent": 54,
+    "t_one": 68,
+    "prefix": "111111000110111011"
+  },
+  {
+    "n0": 171839,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 146,
+    "prefix": "111111001001111001"
+  },
+  {
+    "n0": 191295,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 86,
+    "prefix": "111111001011110111"
+  },
+  {
+    "n0": 175423,
+    "t_contract": 41,
+    "t_descent": 46,
+    "t_one": 127,
+    "prefix": "111111001101110101"
+  },
+  {
+    "n0": 319,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 37,
+    "prefix": "111111001111000101"
+  },
+  {
+    "n0": 94527,
+    "t_contract": 34,
+    "t_descent": 34,
+    "t_one": 115,
+    "prefix": "111111001111111001"
+  },
+  {
+    "n0": 236735,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 129,
+    "prefix": "111111010011101001"
+  },
+  {
+    "n0": 40639,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 117,
+    "prefix": "111111010101100110"
+  },
+  {
+    "n0": 60095,
+    "t_contract": 26,
+    "t_descent": 26,
+    "t_one": 108,
+    "prefix": "111111010110110011"
+  },
+  {
+    "n0": 139967,
+    "t_contract": 31,
+    "t_descent": 31,
+    "t_one": 95,
+    "prefix": "111111010111101100"
+  },
+  {
+    "n0": 180159,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 78,
+    "prefix": "111111011001101001"
+  },
+  {
+    "n0": 248767,
+    "t_contract": 39,
+    "t_descent": 39,
+    "t_one": 107,
+    "prefix": "111111011010110101"
+  },
+  {
+    "n0": 230335,
+    "t_contract": 42,
+    "t_descent": 48,
+    "t_one": 110,
+    "prefix": "111111011011101110"
+  },
+  {
+    "n0": 106943,
+    "t_contract": 23,
+    "t_descent": 23,
+    "t_one": 112,
+    "prefix": "111111011100111001"
+  },
+  {
+    "n0": 178623,
+    "t_contract": 33,
+    "t_descent": 42,
+    "t_one": 154,
+    "prefix": "111111011101110010"
+  },
+  {
+    "n0": 64959,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 59,
+    "prefix": "111111011110101011"
+  },
+  {
+    "n0": 30143,
+    "t_contract": 39,
+    "t_descent": 50,
+    "t_one": 153,
+    "prefix": "111111011111011101"
+  },
+  {
+    "n0": 40319,
+    "t_contract": 32,
+    "t_descent": 32,
+    "t_one": 155,
+    "prefix": "111111100010101110"
+  },
+  {
+    "n0": 198015,
+    "t_contract": 10,
+    "t_descent": 81,
+    "t_one": 181,
+    "prefix": "111111100011111111"
+  },
+  {
+    "n0": 51071,
+    "t_contract": 28,
+    "t_descent": 67,
+    "t_one": 138,
+    "prefix": "111111100101111101"
+  },
+  {
+    "n0": 170879,
+    "t_contract": 34,
+    "t_descent": 34,
+    "t_one": 81,
+    "prefix": "111111100111001110"
+  },
+  {
+    "n0": 245887,
+    "t_contract": 32,
+    "t_descent": 32,
+    "t_one": 80,
+    "prefix": "111111101000101110"
+  },
+  {
+    "n0": 141439,
+    "t_contract": 11,
+    "t_descent": 78,
+    "t_one": 141,
+    "prefix": "111111101001111111"
+  },
+  {
+    "n0": 56447,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 57,
+    "prefix": "111111101011010001"
+  },
+  {
+    "n0": 64127,
+    "t_contract": 24,
+    "t_descent": 24,
+    "t_one": 116,
+    "prefix": "111111101100010101"
+  },
+  {
+    "n0": 127615,
+    "t_contract": 21,
+    "t_descent": 21,
+    "t_one": 117,
+    "prefix": "111111101101010101"
+  },
+  {
+    "n0": 128639,
+    "t_contract": 29,
+    "t_descent": 29,
+    "t_one": 90,
+    "prefix": "111111101110001101"
+  },
+  {
+    "n0": 106111,
+    "t_contract": 20,
+    "t_descent": 20,
+    "t_one": 55,
+    "prefix": "111111101111000001"
+  },
+  {
+    "n0": 142975,
+    "t_contract": 42,
+    "t_descent": 45,
+    "t_one": 141,
+    "prefix": "111111101111110010"
+  },
+  {
+    "n0": 14591,
+    "t_contract": 31,
+    "t_descent": 31,
+    "t_one": 60,
+    "prefix": "111111110001101111"
+  },
+  {
+    "n0": 132351,
+    "t_contract": 12,
+    "t_descent": 54,
+    "t_one": 98,
+    "prefix": "111111110010111011"
+  },
+  {
+    "n0": 236799,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 99,
+    "prefix": "111111110011110100"
+  },
+  {
+    "n0": 6911,
+    "t_contract": 38,
+    "t_descent": 46,
+    "t_one": 97,
+    "prefix": "111111110100111111"
+  },
+  {
+    "n0": 258815,
+    "t_contract": 29,
+    "t_descent": 29,
+    "t_one": 88,
+    "prefix": "111111110101111000"
+  },
+  {
+    "n0": 202495,
+    "t_contract": 27,
+    "t_descent": 27,
+    "t_one": 75,
+    "prefix": "111111110110110001"
+  },
+  {
+    "n0": 179967,
+    "t_contract": 23,
+    "t_descent": 77,
+    "t_one": 173,
+    "prefix": "111111110111100011"
+  },
+  {
+    "n0": 50687,
+    "t_contract": 34,
+    "t_descent": 34,
+    "t_one": 130,
+    "prefix": "111111111000101101"
+  },
+  {
+    "n0": 7679,
+    "t_contract": 37,
+    "t_descent": 37,
+    "t_one": 75,
+    "prefix": "111111111001100111"
+  },
+  {
+    "n0": 4607,
+    "t_contract": 39,
+    "t_descent": 48,
+    "t_one": 98,
+    "prefix": "111111111010011111"
+  },
+  {
+    "n0": 31231,
+    "t_contract": 37,
+    "t_descent": 37,
+    "t_one": 161,
+    "prefix": "111111111011010010"
+  },
+  {
+    "n0": 238591,
+    "t_contract": 29,
+    "t_descent": 29,
+    "t_one": 137,
+    "prefix": "111111111100001001"
+  },
+  {
+    "n0": 119807,
+    "t_contract": 46,
+    "t_descent": 51,
+    "t_one": 193,
+    "prefix": "111111111100111100"
+  }
+]

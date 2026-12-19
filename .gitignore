@@ -1,0 +1,21 @@
+# Build artefacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+__pycache__/
+*.pyc
+*.pyo
+*.pdb
+
+# Windows reserved device
+nul
+
+# Compiled Rust binaries
+*.exe
+
+# Large binary datasets
+rsnap.npz
+xstar_bits_32768.pkl

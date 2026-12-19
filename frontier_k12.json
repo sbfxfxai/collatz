@@ -1,0 +1,133 @@
+{
+  "K": 12,
+  "frontier_size": 226,
+  "weight_histogram": {
+    "8": 85,
+    "9": 88,
+    "10": 42,
+    "11": 10,
+    "12": 1
+  },
+  "sample_descent": [
+    {
+      "prefix": "111111111110",
+      "n0": 2047,
+      "reaches_1": true,
+      "steps": 100
+    },
+    {
+      "prefix": "111111110101",
+      "n0": 767,
+      "reaches_1": true,
+      "steps": 40
+    },
+    {
+      "prefix": "111111101000",
+      "n0": 127,
+      "reaches_1": true,
+      "steps": 31
+    },
+    {
+      "prefix": "111111011100",
+      "n0": 447,
+      "reaches_1": true,
+      "steps": 63
+    },
+    {
+      "prefix": "111111010011",
+      "n0": 3263,
+      "reaches_1": true,
+      "steps": 50
+    },
+    {
+      "prefix": "111111000101",
+      "n0": 3135,
+      "reaches_1": true,
+      "steps": 42
+    },
+    {
+      "prefix": "111110110100",
+      "n0": 2463,
+      "reaches_1": true,
+      "steps": 132
+    },
+    {
+      "prefix": "111110101001",
+      "n0": 543,
+      "reaches_1": true,
+      "steps": 87
+    },
+    {
+      "prefix": "111110010110",
+      "n0": 2271,
+      "reaches_1": true,
+      "steps": 43
+    },
+    {
+      "prefix": "111101110110",
+      "n0": 2543,
+      "reaches_1": true,
+      "steps": 113
+    },
+    {
+      "prefix": "111101101010",
+      "n0": 623,
+      "reaches_1": true,
+      "steps": 84
+    },
+    {
+      "prefix": "111101011011",
+      "n0": 47,
+      "reaches_1": true,
+      "steps": 66
+    },
+    {
+      "prefix": "111100111001",
+      "n0": 3279,
+      "reaches_1": true,
+      "steps": 69
+    },
+    {
+      "prefix": "111011111001",
+      "n0": 2407,
+      "reaches_1": true,
+      "steps": 48
+    },
+    {
+      "prefix": "111011101101",
+      "n0": 1767,
+      "reaches_1": true,
+      "steps": 95
+    },
+    {
+      "prefix": "111011011010",
+      "n0": 679,
+      "reaches_1": true,
+      "steps": 43
+    },
+    {
+      "prefix": "111010111011",
+      "n0": 839,
+      "reaches_1": true,
+      "steps": 56
+    },
+    {
+      "prefix": "110111111000",
+      "n0": 2331,
+      "reaches_1": true,
+      "steps": 70
+    },
+    {
+      "prefix": "110111101100",
+      "n0": 1691,
+      "reaches_1": true,
+      "steps": 87
+    },
+    {
+      "prefix": "110111011101",
+      "n0": 1115,
+      "reaches_1": true,
+      "steps": 61
+    }
+  ]
+}

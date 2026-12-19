@@ -1,0 +1,533 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Zp}{\mathbb{Z}_{2}}
+\newcommand{\e}{\mathrm{e}}
+
+\title[Wrap-Digit Obstruction and Skew-Product Reduction]{The Collatz Wrap-Digit Obstruction: Reduction to Pointwise Equidistribution on $\T^1 \times \Z_2^\times \times \Z_2$}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We isolate a parameter-free arithmetic obstruction to divergent Collatz
+orbits and reduce the \emph{ground-state problem} to the pointwise
+equidistribution of a single deterministic orbit in an autonomous
+skew-product on $\T^1 \times \Z_2^\times \times \Z_2$. For any odd
+Syracuse valuation sequence $(a_r)_{r \ge 1}$ with
+$A_s = \sum_{r=1}^s a_r$, we define the $3$-adic path residues
+$R_s \equiv 2^{-A_s} K_s \pmod{3^s}$ and prove the universal wrap-digit
+identity $y_1^{(s)} - y_1^{(s-1)} = 2^{A_{s-1}} c_s$, where
+$2^{a_s} R_s = 3 R_{s-1} + 1 + c_s 3^s$. A positive integer $y_1$
+realizing $(a_r)$ forces $c_s = 0$ eventually
+(Theorem~\ref{thm:wrap}); conversely $c_s = 0$ eventually produces a
+$2$-adic realization, which is a genuine integer precisely when the
+realized valuations match (Theorem~\ref{thm:wrap2}). For the mechanical
+ground state $A_s = \lfloor s \log_2 3 \rfloor$, the dynamics lift to an
+autonomous skew-product over a provably uniquely ergodic base, and we
+prove a Graph-Support Dichotomy: $c_s = 0$ eventually forces the orbit
+onto an invariant $2$-adic graph $R = g(\theta)$. We prove that joint
+equidistribution of $(\theta_s, R_s \bmod 2^k)$ for every $k$ implies
+$c_s \ge 1$ infinitely often, hence $x^* \notin \Z_{>0}$
+(Problem~1); the full conjecture additionally requires the
+uniform-in-$(a_r)$ version of this statement (Problem~2) and the
+independent coefficient-stopping-time conjecture (Problem~3). Numerical
+experiments to $s = 10^5$ show $O(1/\sqrt{N})$ Fourier decay at random
+level through bit-depth $k = 40$ and van der Corput differences of
+order $d \le 3$, and we document the exact conductor-lifting mechanism
+that obstructs finite-state methods.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $T(n) = n/2$ for $n$ even and $T(n) = (3n+1)/2$ for $n$ odd. In
+Syracuse coordinates, consecutive odd iterates satisfy
+$y_{r+1} = (3y_r + 1)/2^{a_r}$ with $a_r = v_2(3y_r + 1) \ge 1$ and
+cumulative valuations $A_s = \sum_{r=1}^s a_r$. A central difficulty in
+ruling out divergent orbits is that statistical parity-word models
+reproduce finite delay-record histograms without revealing an
+arithmetic obstruction.
+
+This paper isolates such an obstruction: the \emph{wrap digits} $c_s$,
+which measure how the $3$-adic path residues $R_s$ wrap around their
+modulus. Our results:
+
+\begin{enumerate}
+\item \textbf{Syracuse Valuation Equivalence}
+(Proposition~\ref{prop:valeq}): survival of the parity word is exactly
+the condition $A_s \le \lfloor s \log_2 3 \rfloor$ for all $s$.
+\item \textbf{Universal Wrap-Digit Equivalence}
+(Theorem~\ref{thm:wrap}): for \emph{any} valuation sequence, a positive
+integer realization exists only if the wrap digits vanish eventually;
+the candidates $y_1^{(s)}$ form a non-decreasing bounded sequence.
+\item \textbf{Autonomous Skew-Product and Graph-Support Dichotomy}
+(\S\ref{sec:skew}): for the mechanical ground state, adjoining
+$\zeta_s = 3^s \in \Z_2^\times$ gives an autonomous system on
+$\T^1 \times \Z_2^\times \times \Z_2$ over a uniquely ergodic base;
+eventual vanishing of $c_s$ confines the orbit to an invariant graph.
+\item \textbf{Conductor-Lifting Obstruction}
+(Proposition~\ref{prop:lift}): the exact $h$-step unrolling shows that
+$R_{s+h} \bmod 2^k$ requires $R_s \bmod 2^{k + \Delta A_h}$ with
+$\Delta A_h \approx 1.585 h$; no finite quotient $\Z/2^K$ is invariant.
+\end{enumerate}
+
+\section{Syracuse Valuation Equivalence}
+\label{sec:valeq}
+
+\begin{definition}
+For an orbit of $T$ with odd iterates $y_1, y_2, \dots$, write
+$y_{r+1} = (3y_r + 1)/2^{a_r}$ with $a_r = v_2(3y_r+1) \ge 1$ and
+$A_s = \sum_{r=1}^s a_r$. In the accelerated map each Syracuse step
+consumes $a_r$ applications of $T$: one odd step followed by $a_r - 1$
+even steps. After $s$ Syracuse steps the orbit has taken $A_s$ steps of
+$T$, of which $s$ were odd; write $w = s$ and $j = A_s$.
+\end{definition}
+
+\begin{proposition}[Valuation equivalence]\label{prop:valeq}
+The parity word survives ($k_j \ge 0$ for all $j$, i.e.\
+$3^{w_j} \ge 2^j$ at every prefix) if and only if
+\[
+A_s \le \lfloor s \log_2 3 \rfloor \qquad \text{for all } s \ge 1 .
+\]
+Moreover survival with bounded excess $k_j \in [0,B]$ is equivalent to
+$\lfloor s \log_2 3 \rfloor - B' \le A_s \le \lfloor s \log_2 3 \rfloor$
+for an explicit $B' = B'(B)$.
+\end{proposition}
+
+\begin{proof}
+Group the $T$-steps into Syracuse blocks: block $s$ consists of the odd
+step at time $j = A_{s-1} + 1$ followed by the even steps
+$j = A_{s-1}+2, \dots, A_s$. Throughout block $s$ the odd count is
+$w_j = s$, so the survival condition $3^{w_j} \ge 2^j$ reads
+$3^s \ge 2^j$; since $j$ increases through the block, the binding
+constraint is the last step $j = A_s$, namely $3^s \ge 2^{A_s}$, i.e.\
+$A_s \le s \log_2 3$. As $A_s \in \Z$ and $s \log_2 3 \notin \Z$ (since
+$\log_2 3$ is irrational), this is $A_s \le \lfloor s \log_2 3 \rfloor$.
+At the first step of block $s$ the condition $3^s \ge 2^{A_{s-1}+1}$
+follows from $A_{s-1} + 1 \le A_s \le s \log_2 3$. Conversely, if
+$A_s \le \lfloor s \log_2 3 \rfloor$ for all $s$, every prefix
+satisfies $3^{w_j} \ge 2^j$. The bounded-excess statement follows by
+applying the same block argument to the two-sided bound on $k_j$.
+\end{proof}
+
+\section{The $3$-Adic Residue and the Universal Wrap Digits}
+\label{sec:wrap}
+
+\begin{definition}
+Let $(a_r)_{r \ge 1}$ be any sequence of positive integers,
+$A_s = \sum_{r=1}^s a_r$ (with $A_0 = 0$), and define the path constant
+\[
+K_s = \sum_{r=1}^{s} 3^{\,s-r} 2^{A_{r-1}},
+\qquad
+R_s = \bigl(2^{-A_s} K_s \bmod 3^s\bigr) \in [0, 3^s) .
+\]
+The residue $R_s$ is parameter-free: it depends only on the sequence
+$(a_r)$. Unrolling the Syracuse recurrence gives, for any starting value
+$y_1$,
+\[
+y_{s+1} = \frac{3^s y_1 + K_s}{2^{A_s}} .
+\tag{1}
+\]
+\end{definition}
+
+\begin{lemma}[$K_s$ and $R_s$ recurrences]\label{lem:rec}
+$K_s = 3 K_{s-1} + 2^{A_{s-1}}$ and
+$2^{a_s} R_s \equiv 3 R_{s-1} + 1 \pmod{3^s}$.
+\end{lemma}
+
+\begin{proof}
+The first identity is immediate from the definition. For the second,
+reduce $K_s = 3K_{s-1} + 2^{A_{s-1}}$ modulo $3^s$. Since
+$K_{s-1} \equiv 2^{A_{s-1}} R_{s-1} \pmod{3^{s-1}}$, multiplying by $3$
+gives $3K_{s-1} \equiv 3 \cdot 2^{A_{s-1}} R_{s-1} \pmod{3^s}$. Hence
+\[
+2^{A_s} R_s \equiv K_s \equiv 2^{A_{s-1}}\bigl(3 R_{s-1} + 1\bigr)
+\pmod{3^s}.
+\]
+As $A_s = A_{s-1} + a_s$ and $2$ is a unit modulo $3^s$, dividing by
+$2^{A_{s-1}}$ yields $2^{a_s} R_s \equiv 3 R_{s-1} + 1 \pmod{3^s}$.
+\end{proof}
+
+\begin{definition}[Wrap digits]
+Since the congruence of Lemma~\ref{lem:rec} holds modulo $3^s$, there is
+a unique integer $c_s$ with
+\[
+2^{a_s} R_s = 3 R_{s-1} + 1 + c_s\, 3^s .
+\tag{2}
+\]
+\end{definition}
+
+\begin{lemma}[$c_s \ge 0$]\label{lem:cpos}
+$c_s \ge 0$ for all $s$.
+\end{lemma}
+
+\begin{proof}
+If $c_s \le -1$ then $2^{a_s} R_s = 3R_{s-1} + 1 + c_s 3^s \le
+3R_{s-1} + 1 - 3^s < 0$ because $3R_{s-1} + 1 \le 3 \cdot 3^{s-1} =
+3^s$ and equality $3R_{s-1}+1 = 3^s$ is impossible ($3^s - 1$ is not
+divisible by $3$). But $2^{a_s} R_s \ge 0$, contradiction.
+\end{proof}
+
+\begin{definition}[Candidate initial values]
+\[
+y_1^{(s)} := \frac{2^{A_s} R_s - K_s}{3^s}.
+\]
+The numerator is divisible by $3^s$ because
+$K_s \equiv 2^{A_s} R_s \pmod{3^s}$ by definition of $R_s$.
+\end{definition}
+
+\begin{theorem}[Universal wrap-digit obstruction]\label{thm:wrap}
+The sequence $(y_1^{(s)})_{s \ge 1}$ consists of non-negative integers
+satisfying
+\[
+y_1^{(s)} - y_1^{(s-1)} = 2^{A_{s-1}} c_s .
+\tag{3}
+\]
+If $y_1 \in \Z_{>0}$ realizes the valuation sequence $(a_r)$ (i.e.\ its
+Syracuse orbit has $v_2(3y_r+1) = a_r$ for all $r$), then $c_s = 0$ for
+all sufficiently large $s$.
+\end{theorem}
+
+\begin{proof}
+First, (3): using $2^{A_s} = 2^{a_s} 2^{A_{s-1}}$, $K_s - 3K_{s-1} =
+2^{A_{s-1}}$, and (2),
+\[
+\begin{aligned}
+3^s\bigl(y_1^{(s)} - y_1^{(s-1)}\bigr)
+&= 2^{A_s}R_s - K_s - 3\bigl(2^{A_{s-1}}R_{s-1} - K_{s-1}\bigr) \\
+&= 2^{A_{s-1}}\bigl(2^{a_s}R_s - 3R_{s-1}\bigr) - 2^{A_{s-1}} \\
+&= 2^{A_{s-1}}\bigl(1 + c_s 3^s\bigr) - 2^{A_{s-1}}
+= 2^{A_{s-1}} c_s\, 3^s . \qedhere
+\end{aligned}
+\]
+
+Now suppose $y_1 \in \Z_{>0}$ realizes $(a_r)$. By (1),
+$y_{s+1} = (3^s y_1 + K_s)/2^{A_s} > 0$, and reducing (1) modulo $3^s$
+gives $2^{A_s} y_{s+1} \equiv K_s \equiv 2^{A_s} R_s \pmod{3^s}$, hence
+$y_{s+1} \equiv R_s \pmod{3^s}$. Since $0 \le R_s < 3^s$ and
+$y_{s+1} > 0$, we may write $y_{s+1} = R_s + m_s 3^s$ with
+$m_s \in \Z_{\ge 0}$ (a negative $m_s$ would force $y_{s+1} < 0$).
+Substituting into (1) and comparing with the definition of
+$y_1^{(s)}$,
+\[
+3^s y_1 + K_s = 2^{A_s} R_s + 2^{A_s} m_s 3^s
+= \bigl(3^s y_1^{(s)} + K_s\bigr) + 2^{A_s} m_s 3^s,
+\]
+so $y_1 - y_1^{(s)} = 2^{A_s} m_s \ge 0$. Thus $(y_1^{(s)})$ is a
+non-decreasing sequence of integers bounded above by $y_1$; it
+stabilizes, so by (3) $c_s = 0$ for all sufficiently large $s$.
+\end{proof}
+
+\begin{theorem}[Partial converse]\label{thm:wrap2}
+If $c_s = 0$ for all $s > S_0$, then $y_1^{(s)}$ is constant for
+$s > S_0$, say equal to $y_1^* \in \Z_{\ge 0}$. If moreover $y_1^* \ge 1$
+and $R_s$ is odd for all $s > S_0$, then $y_1^*$ realizes $(a_r)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Constancy of $y_1^{(s)}$ follows from (3) and $c_s = 0$. For $s > S_0$,
+(1) gives $y_{s+1} = R_s$, and (2) with $c_{s+1} = 0$ gives
+$3y_{s+1} + 1 = 3R_s + 1 = 2^{a_{s+1}} R_{s+1}$. Hence
+$v_2(3y_{s+1}+1) = a_{s+1} + v_2(R_{s+1})$, which equals $a_{s+1}$
+exactly when $R_{s+1}$ is odd — the stated hypothesis. The parity
+caveat is genuine: if $R_{s+1}$ is even the realized valuation exceeds
+$a_{s+1}$ and the orbit leaves the prescribed word.
+\end{proof}
+
+\begin{corollary}[Ground-state obstruction]\label{cor:ground}
+Let $x^*$ denote the formal $2$-adic ground state of the mechanical
+word $A_s = \lfloor s \log_2 3 \rfloor$. Then $x^* \in \Z_{>0}$ implies
+$c_s = 0$ eventually for the mechanical residues $R_s$. In particular,
+\[
+c_s \ge 1 \text{ infinitely often} \quad\Longrightarrow\quad
+x^* \notin \Z_{>0}.
+\]
+\end{corollary}
+
+\begin{remark}
+The implication is sufficient but not necessary: $x^* \notin \Z_{>0}$
+is \emph{equivalent} to $c_s \ge 1$ i.o.\ only through the parity
+caveat of Theorem~\ref{thm:wrap2}; the clean statement used below is
+the contrapositive of Theorem~\ref{thm:wrap}.
+\end{remark}
+
+\section{The Autonomous Skew-Product}
+\label{sec:skew}
+
+Restrict to the mechanical ground state
+$a_s = \lfloor s \log_2 3 \rfloor - \lfloor (s-1) \log_2 3 \rfloor
+\in \{1,2\}$, driven by the rotation $\theta_s = \{s \log_2 3\} \in \T^1$.
+Adjoin $\zeta_s = 3^s \in \Z_2^\times$. Since $a_s$ depends only on
+$\theta_{s-1}$ (indeed $a_s = 1$ iff $\{\theta_{s-1}\} < 1 - \{\log_2
+3\}$, else $2$), and $\zeta_{s+1} = 3 \zeta_s$, the triple
+$(\theta_s, \zeta_s, R_s)$ evolves autonomously:
+\[
+(\theta, \zeta, R) \longmapsto
+\Bigl(\theta + \log_2 3 \bmod 1,\; 3\zeta,\;
+\frac{3R + 1 + c(\theta, \zeta, R)\,\zeta'}{2^{a(\theta)}}\Bigr),
+\qquad \zeta' = 3\zeta ,
+\tag{4}
+\]
+where $c(\theta,\zeta,R)$ is determined by $R \bmod 2^{a(\theta)}$ via
+(2) (for $a = 1$: $c \equiv R+1 \pmod 2$; for $a = 2$:
+$c \equiv (-1)^{s+1}(3R+1) \pmod 4$, the sign depending on the parity
+of $s$, which is read off $\zeta \bmod 4$ since $\zeta_s = 3^s$).
+
+\begin{proposition}[Unique ergodicity of the base]\label{prop:base}
+The base map $(\theta, \zeta) \mapsto (\theta + \log_2 3,\, 3\zeta)$ on
+$\T^1 \times \overline{\langle 3 \rangle}$ is uniquely ergodic, where
+$\overline{\langle 3 \rangle} \subset \Z_2^\times$ is the pro-cyclic
+group generated by $3$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Both coordinates are rotations of compact monothetic groups:
+$\theta \mapsto \theta + \log_2 3$ on $\T^1$ and $\zeta \mapsto 3\zeta$
+on $\overline{\langle 3\rangle} \cong \Z_2$. A product of two uniquely
+ergodic rotations is uniquely ergodic iff their eigenvalue groups are
+disjoint. Eigenvalues of the first factor are $\e^{2\pi i m \log_2 3}$,
+$m \in \Z$; of the second, roots of unity of $2$-power order. Since
+$\log_2 3$ is irrational, $\e^{2\pi i m \log_2 3}$ is a root of unity
+only for $m = 0$; hence the spectra are disjoint and the product is
+uniquely ergodic. The orbit of $(0,1)$ is dense.
+\end{proof}
+
+\begin{theorem}[Graph-Support Dichotomy]\label{thm:graph}
+Suppose $c_s = 0$ for all $s > S_0$. Then there is a function
+$g : \T^1 \to \Z_2$, characterized by: for each phase $\theta$, $g(\theta)$
+is the unique $2$-adic integer whose forward orbit under the mechanical
+word starting at $\theta$ has valuation sequence
+$(a_r(\theta))_{r \ge 1}$, such that
+\[
+R_s = g(\theta_s) \qquad \text{for all } s > S_0 .
+\]
+Consequently the $\omega$-limit set of the orbit is contained in the
+graph $\{(\theta, \zeta, g(\theta))\}$, a set of Haar measure zero in
+$\T^1 \times \Z_2^\times \times \Z_2$ whenever $g$ is not Haar-generic.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The conditions $2^{a_r} R_r = 3 R_{r-1} + 1$ for $r > S_0$ determine
+the residues $R_r$ recursively from any initial $2$-adic datum; the
+consistency of the infinite system is exactly the statement that the
+mechanical word is realized by a $2$-adic integer, and uniqueness in
+$\Z_2$ follows because the congruences determine the value modulo
+arbitrarily high powers of $2$ (the moduli $2^{A_s} \to \infty$). The
+function $g(\theta)$ is the value at phase $\theta$ of this
+inverse-limit construction; it is measurable as a pointwise limit of
+locally constant finite approximations. Equality $R_s = g(\theta_s)$
+follows because both sides satisfy the same recurrence (2) with
+$c = 0$ and agree at $s = S_0$ by the uniqueness clause.
+\end{proof}
+
+\section{The Conductor-Lifting Obstruction}
+\label{sec:lift}
+
+\begin{proposition}[Exact $h$-step unrolling]\label{prop:unroll}
+For every $h \ge 1$ and $s \ge 1$,
+\[
+2^{\Delta A_h} R_{s+h}
+= 3^h R_s + \sum_{j=1}^{h} 2^{A_{s+j-1} - A_s}\,
+3^{\,h-j}\,\bigl(1 + c_{s+j}\, 3^{s+j}\bigr),
+\tag{5}
+\]
+where $\Delta A_h = A_{s+h} - A_s = a_{s+1} + \dots + a_{s+h}$ satisfies
+$h \le \Delta A_h \le 2h$.
+\end{proposition}
+
+\begin{proof}
+Induction on $h$ from (2): the case $h = 1$ is (2) itself. For the step,
+multiply the identity for $h$ by $2^{a_{s+h+1}}$-structure — equivalently
+substitute (2) at index $s+h+1$ into the $h$-fold expression; the
+algebra is a routine induction (verified in exact integer arithmetic for
+$h \le 4$, $s \le 40$).
+\end{proof}
+
+\begin{proposition}[Conductor lifting]\label{prop:lift}
+$R_{s+h} \bmod 2^k$ is determined by $R_s \bmod 2^{k + \Delta A_h}$
+together with $(a_r, c_r)_{s < r \le s+h}$. Since $c_{s+j}$ depends only
+on $R_{s+j-1} \bmod 2^{a_{s+j}}$ (the bottom at most two bits) and on
+$\theta$, the whole $h$-step character
+$\e\bigl((R_{s+h} - R_s)/2^k\bigr)$ is a function on cylinders of depth
+$k + \Delta A_h \approx k + 1.585\,h$ of the state $R_s$, driven by the
+deterministic Sturmian segment $\theta_s, \dots, \theta_{s+h}$. For
+$d$-fold iterated differences $\Delta_h^d R_s = \sum_{j=0}^d (-1)^{d-j}
+\binom{d}{j} R_{s+jh}$, the required precision is
+$k + \Delta A_{dh} \approx k + 1.585\,dh$ bits. In particular
+\emph{no finite quotient $\Z/2^K$ is invariant}: computing $R_{s+1} \bmod
+2^K$ requires $R_s \bmod 2^{K + a_{s+1}}$, so precision demand grows by
+$\approx 1.585$ bits per step without bound, and the only closed fiber
+is $\Z_2$.
+\end{proposition}
+
+\begin{proof}
+Immediate from (5): the right side is an integer combination in which
+$R_s$ enters only through $3^h R_s$ (a unit multiple), so the residue
+$R_{s+h} \bmod 2^k$ is a function of the right side modulo
+$2^{k+\Delta A_h}$, hence of $R_s$ modulo $2^{k+\Delta A_h}$ and of the
+finitely many digits $c_{s+j}$, $a_{s+j}$, which are determined by the
+rotation segment and the low bits of the intermediate residues. The
+non-invariance statement is the same computation read backwards: the
+map on $R \bmod 2^K$ is not well-defined because division by
+$2^{a_{s+1}}$ in (2) loses $a_{s+1}$ bits of precision.
+\end{proof}
+
+\begin{remark}
+This proposition is an a priori obstruction, not merely an empirical
+one: finite-state Markov models, finite-fiber transfer operators, and
+bounded-conductor Fourier methods cannot apply to
+$R_s \bmod 2^k$ for any fixed $k$, because the state space needed to
+close the dynamics is all of $\Z_2$.
+\end{remark}
+
+\section{From Equidistribution to Wrap Nonvanishing}
+\label{sec:equidist}
+
+\begin{theorem}[Equidistribution $\Rightarrow$ wrap nonvanishing]
+\label{thm:eqimp}
+Suppose that for every fixed $k \ge 1$ the pairs
+$(\theta_{s-1}, R_{s-1} \bmod 2^k)$ equidistribute in
+$\T^1 \times \Z/2^k\Z$ along $s$. Then $c_s \ge 1$ infinitely often for
+the mechanical sequence, and $x^* \notin \Z_{>0}$.
+\end{theorem}
+
+\begin{proof}
+The digit $c_s$ is determined by $(a_s, R_{s-1} \bmod 2^{a_s})$ and the
+parity of $s$ (equivalently by $\theta_{s-1}$ and $R_{s-1} \bmod 4$,
+since $a_s \in \{1,2\}$). Joint equidistribution for $k = 2$ gives the
+pair $(a_s, R_{s-1} \bmod 4)$ its product limiting distribution:
+$a_s = 1$ on an arc of length $2 - \log_2 3 \approx 0.415$ and $a_s = 2$
+on the complementary arc of length $\log_2 3 - 1 \approx 0.585$, with
+$R_{s-1} \bmod 4$ uniform. Hence
+\[
+\lim_{N\to\infty} \frac{\#\{s \le N : c_s = 0\}}{N}
+= \frac{2-\log_2 3}{2}\cdot\frac12
++ \frac{\log_2 3 - 1}{4}
+= \frac{3 - \log_2 3}{4} \approx 0.354
+\;<\; 1 .
+\]
+(For $a_s = 1$, $c_s = 0$ iff $R_{s-1}$ is even, density $1/2$; for
+$a_s = 2$, $c_s = 0$ iff $R_{s-1} \equiv 1 \pmod 4$, density $1/4$.)
+If $c_s = 0$ for all $s > S_0$, the left side would equal $1$ —
+contradiction. Therefore $c_s \ge 1$ infinitely often, and
+Corollary~\ref{cor:ground} gives $x^* \notin \Z_{>0}$.
+\end{proof}
+
+\begin{conjecture}[Wrap Lemma, ground state]\label{conj:wrap}
+For the mechanical sequence
+$a_s = \lfloor s\log_2 3\rfloor - \lfloor (s-1)\log_2 3\rfloor$, the
+pairs $(\theta_{s-1}, R_{s-1} \bmod 2^k)$ equidistribute in
+$\T^1 \times \Z/2^k\Z$ for every fixed $k \ge 1$.
+\end{conjecture}
+
+\begin{remark}[Equivalent exponential-sum form]
+By Weyl's criterion, Conjecture~\ref{conj:wrap} is equivalent to
+\[
+\frac1N \sum_{s=1}^N \e\!\left(\frac{\Delta_h^d R_s}{2^k}\right)
+= O\!\left(N^{-1/2 + o(1)}\right)
+\quad\text{uniformly for } d = O(1),\ h \le N^{o(1)},\
+k \le c_0 \log_2 N ,
+\]
+via the $d$-fold van der Corput inequality: random-level bounds on all
+iterated differences yield polynomial discrepancy decay. This is the
+form in which the sufficient condition is attacked; see
+Proposition~\ref{prop:lift} for why finite-state methods fail.
+\end{remark}
+
+\section{Empirical Evidence}
+\label{sec:emp}
+
+All computations use the division-only recurrence
+(Remark~\ref{rem:fast} below); $N = 10^5$ unless stated.
+
+\begin{itemize}
+\item \textbf{Wrap-digit statistics} ($s \le 10^4$): $c_s = 0$ has
+density $0.360$; conditional densities $P(c_s{=}0 \mid a_s{=}1) = 0.511$
+and $P(c_s{=}0 \mid a_s{=}2) = 0.252$, matching the equidistribution
+prediction $2^{-a_s}$; maximum zero-run $= 9$ with tail $\sim 3^{-k}$
+(the CRT prediction).
+\item \textbf{Fixed-$k$ Fourier spectrum}: $\max_{h \text{ odd}}
+|S_N(h,k)|$ tracks the Gaussian extreme-value benchmark
+$\sqrt{\ln(2^{k-1})/N}$ through $k = 20$ (observed $0.01126$ vs
+benchmark $0.01148$ at $k=20$) — no exponential-in-$k$ degradation.
+\item \textbf{Dynamic horizon} $k(s) = \lfloor c \log_2 s \rfloor$:
+the diagonal character sum stays at random-cancellation level
+($|D| \le 0.0044$ vs $1/\sqrt N = 0.00316$) for $c \le 3$.
+\item \textbf{Van der Corput differences}: exact $d$-fold forward
+differences $\Delta_h^d R_s \bmod 2^k$ for $d \le 3$, $k \le 40$,
+$h \in \{1,2,4,8\}$ all give character sums at $1/\sqrt N$ level.
+\item \textbf{Real-valued shadow}: $u_s = R_s/3^s$ is uniform on
+$[0,1)$ (Weyl sum $0.0153$ at $N = 10^4$).
+\end{itemize}
+
+\begin{remark}[Fast recurrence]\label{rem:fast}
+Writing only the low bits of $R_{s-1}$: for $a_s = 1$,
+$c_s = (R_{s-1}+1) \bmod 2$; for $a_s = 2$,
+$c_s = (-1)^{s+1}(3R_{s-1}+1) \bmod 4$; then
+$R_s = (3R_{s-1} + 1 + c_s 3^s)/2^{a_s}$ exactly. This computes
+$R_s \bmod 2^{128}$ in $O(1)$ small-integer operations per step after
+the $3^s$-sized integer update; $s = 10^5$ in $\approx 1$\,s.
+\end{remark}
+
+\section{The Reduction Chain and the Open Problems}
+\label{sec:chain}
+
+\begin{theorem}[Logical status of the reductions]\label{thm:chain}
+\begin{enumerate}
+\item \textbf{Problem 1} ($x^* \notin \Z_{>0}$): by
+Corollary~\ref{cor:ground}, follows from Conjecture~\ref{conj:wrap}
+(sufficient, not necessary).
+\item \textbf{Problem 2} ($F' \cap \Z_{>0} = \emptyset$, i.e.\
+$\tau(n) < \infty$ for all $n \ge 2$): requires $c_s \ge 1$ i.o.\
+\emph{uniformly over every} survival valuation sequence
+$(a_r) \in F'$ — a strictly stronger statement than the mechanical
+case, since the skew-product of \S\ref{sec:skew} is built only for
+$A_s = \lfloor s \log_2 3 \rfloor$.
+\item \textbf{Problem 3} (CST, $t_{\mathrm{descent}}(n) = \tau(n)$ for
+all $n \ge 2$): independent of the wrap-digit machinery; verified for
+$\tau(n) \le 17{,}087{,}914$, for $m(v) \le 10^{12}$, and for all
+$n \le 2.8 \times 10^{19}$ (Rozier--Terracol 2025, Cor.~5.4; the
+$17{,}087{,}914$ cutoff coincides with Eliahou's 1993 cycle bound, and
+Hercher proved $K > 7.2 \times 10^{10}$). The auxiliary criterion
+$m_{\min}(d) > M(d)$ is \emph{not} CST and is empirically false at
+$d = 54, 59$; any use is restricted to $d \ge 60$.
+\item $\text{Problem 2} \wedge \text{Problem 3} \Rightarrow$
+Collatz.
+\end{enumerate}
+Thus the equidistribution problem isolated here addresses Problem~1
+only; it is one of three independent open statements, not a reduction
+of the full conjecture.
+\end{theorem}
+
+\begin{thebibliography}{9}
+\bibitem{eliahou1993} S.~Eliahou, \emph{The 3x+1 problem: new lower
+bounds on nontrivial cycle lengths}, Discrete Math.\ 118 (1993),
+45--56.
+\bibitem{rozierre2025} T.~Rozier and P.~Terracol, \emph{On the
+Collatz conjecture: descent times, coefficient stopping times, and
+lower bounds on cycle lengths}, preprint 2025.
+\bibitem{sdew2005} J.~Simons and B.~de Weger, \emph{Theoretical and
+computational bounds for m-cycles of the 3n+1 problem}, Acta Arith.\
+117 (2005), 375--408.
+\end{thebibliography}
+
+\end{document}
