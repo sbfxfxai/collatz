@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality ΓÇö Ohene (2027)</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --muted: #555;
+    --accent: #0f3460;
+    --line: #e3e3e8;
+    --bg: #fafafc;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 12px; color: var(--accent); }
+  .byline { color: var(--muted); font-size: 1rem; }
+  .byline strong { color: var(--ink); }
+  h2 { font-size: 1.3rem; color: var(--accent); margin-top: 40px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .abstract {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    font-style: italic;
+    color: #333;
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+  .stat {
+    flex: 1 1 200px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.6rem; font-weight: bold; color: var(--accent); display: block; }
+  .stat .lbl { font-size: 0.85rem; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; font-size: 0.95rem; }
+  th { background: #f0f0f5; }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #f0f0f5;
+    border-radius: 4px;
+  }
+  code { padding: 1px 6px; font-size: 0.9em; }
+  pre { padding: 16px 20px; overflow-x: auto; border: 1px solid var(--line); }
+  a { color: var(--accent); }
+  a:hover { text-decoration: none; }
+  .dl {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    margin: 4px 8px 4px 0;
+  }
+  .dl.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  .phase-tag {
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .phase2 { background: #0f3460; color: #fff; }
+  .phase1 { background: #e3e3e8; color: #555; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p style="font-family:sans-serif;font-size:0.9rem;margin-bottom:24px;">
+  <a href="index.html" style="color:#0f3460;">&larr; Phase 1: Exact Affine Certificates (December 2026)</a>
+</p>
+
+<header>
+  <h1>A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality</h1>
+  <div class="byline">
+    <strong>Ohene</strong> ΓÇö Saibon LLC / Pamo Capital Partners &nbsp;┬╖&nbsp; January 2027 &nbsp;┬╖&nbsp; Working Paper / Preprint
+  </div>
+</header>
+
+<div class="abstract">
+  We study when the integer descent time of the accelerated Collatz map coincides with
+  its <em>coefficient stopping time</em> &tau;(<em>n</em>) ΓÇö the first depth at which the
+  orbit's parity prefix satisfies 3<sup><em>w</em></sup> &lt; 2<sup><em>d</em></sup>.
+  The central result (Theorem&nbsp;B + Corollary&nbsp;1) proves that
+  <em>H</em>(<em>v</em>) &lt; <em>m</em>(<em>v</em>) ΓÇö and therefore
+  <em>t</em><sub>descent</sub>(<em>n</em>) = &tau;(<em>n</em>) ΓÇö holds for every <em>n</em> &ge; 2
+  whose first contractive depth satisfies &tau;(<em>n</em>) &le; 10,439,860,590,
+  regardless of the size of <em>n</em>.
+  The proof combines an exact lattice enumeration over continued-fraction convergents of
+  log<sub>3</sub>&thinsp;2 (unimodular basis, Cram&eacute;r's rule, 90-digit arithmetic)
+  with the computational verification of Rozier&ndash;Terracol (2026) and
+  Ba&#345;ina (2025).
+</div>
+
+<h2>Key Results at a Glance</h2>
+<div class="stats">
+  <div class="stat">
+    <span class="num">&tau;(<em>n</em>) &le; 10.4&thinsp;B</span>
+    <span class="lbl">depth range where t<sub>descent</sub> = &tau; is proved</span>
+  </div>
+  <div class="stat">
+    <span class="num">k &le; 1.14 &times; 10<sup>11</sup></span>
+    <span class="lbl">cycle lengths excluded (Corollary&nbsp;2, given Ba&#345;ina)</span>
+  </div>
+  <div class="stat">
+    <span class="num">&lt; 5</span>
+    <span class="lbl">candidate pairs per convergent interval in the lattice search</span>
+  </div>
+  <div class="stat">
+    <span class="num">0</span>
+    <span class="lbl">violations of H(v) &le; M(|v|) through depth 30</span>
+  </div>
+</div>
+
+<h2>Downloads</h2>
+<p>
+  <a class="dl" href="phase2.pdf">Read the Paper (PDF)</a>
+  <a class="dl secondary" href="https://github.com/sbfxfxai/collatz">GitHub Repository</a>
+  <a class="dl secondary" href="CITATION.cff">Cite (CITATION.cff)</a>
+</p>
+<p class="note">
+  <span class="phase1 phase-tag">Phase 1</span>
+  Earlier working paper (December 2026):
+  <a href="Collatz_Proof_Report.pdf">Collatz_Proof_Report.pdf</a> &nbsp;&middot;&nbsp;
+  <a href="WHITE_PAPER.md">WHITE_PAPER.md</a>
+</p>
+
+<h2>Independent Verification</h2>
+<p>
+  The core certificate runs in under 2 seconds and requires only
+  <code>pip install mpmath</code>:
+</p>
+<pre><code>git clone https://github.com/sbfxfxai/collatz && cd collatz
+
+# Lattice certificate ΓÇö certifies Theorem B Case 2 and Corollary 2
+python lattice_prop1_check.py
+
+# H(v) Γëñ M(|v|) for all minimal contractive prefixes through depth 30
+python verify_H_M_bound.py</code></pre>
+
+<p>Expected output from <code>lattice_prop1_check.py</code>:</p>
+<pre><code>CERTIFIED: no admissible d &lt;= 10,439,860,590 has bound &gt;= 2.80e+19
+=> Theorem B Case 2 is rigorous (given Prop 1 + Rozier-Terracol)
+
+First failure: d=10,439,860,591, bound=5.1564e+20
+=> confirms depth cutoff D_MAX = 10,439,860,590
+
+First j with bound &gt;= 2^71: j=114,208,327,604
+=> Corollary 2 cutoff: k &lt;= 114,208,327,603</code></pre>
+
+<h2>Certificate Scripts</h2>
+<table>
+  <tr><th>Script</th><th>What it certifies</th></tr>
+  <tr>
+    <td><code>lattice_prop1_check.py</code></td>
+    <td>
+      <span class="phase2 phase-tag">Phase 2</span>
+      Exhaustive lattice enumeration: M(d) &lt; d/(2&delta;<sub>d</sub> ln 3) &lt; 2.8&times;10<sup>19</sup>
+      for all admissible d &le; 10,439,860,590; and &lt; 2<sup>71</sup> for d &le; 114,208,327,603
+    </td>
+  </tr>
+  <tr>
+    <td><code>verify_H_M_bound.py</code></td>
+    <td>
+      <span class="phase2 phase-tag">Phase 2</span>
+      DFS over all minimal contractive prefixes through depth 30 ΓÇö zero violations of H(v) &le; M(|v|)
+    </td>
+  </tr>
+  <tr>
+    <td><code>verify_M_d.py</code></td>
+    <td>
+      <span class="phase2 phase-tag">Phase 2</span>
+      Exact M(d) by dynamic programming for small depths
+    </td>
+  </tr>
+  <tr>
+    <td><code>conjecture_B.py</code></td>
+    <td>
+      <span class="phase2 phase-tag">Phase 2</span>
+      Exhaustive Conjecture&nbsp;B check through depth 34 (22,475,498 prefixes; sole violation is trivial)
+    </td>
+  </tr>
+  <tr>
+    <td><code>certificate_verifier.py</code></td>
+    <td>
+      <span class="phase1 phase-tag">Phase 1</span>
+      Standalone verifier for the depth-18 first-prefix tree (1,752 leaves, zero external dependencies)
+    </td>
+  </tr>
+</table>
+
+<h2>Datasets</h2>
+<table>
+  <tr><th>File</th><th>Contents</th></tr>
+  <tr><td><code>lattice_prop1_output.txt</code></td><td>Saved output of the lattice certificate (all three parts)</td></tr>
+  <tr><td><code>first_prefix_tree_k18.json</code></td><td>Complete depth-18 minimal first-prefix certificate tree (1,752 leaves)</td></tr>
+  <tr><td><code>extremal_M_1_to_100.csv</code></td><td>Exact M(j) for all 64 contracting depths through j = 100</td></tr>
+  <tr><td><code>scan_tau_1e11.txt</code></td><td>Delay-record scan results to 10<sup>11</sup></td></tr>
+  <tr><td><code>tail_k100.csv</code></td><td>Empirical tail-decay data (Section 4)</td></tr>
+</table>
+
+<h2>Scope &amp; Honest Limitations</h2>
+<p>
+  The verified region covers &tau;(<em>n</em>) &le; 10,439,860,590. The range
+  &tau;(<em>n</em>) &gt; 10,439,860,590 with <em>m</em>(<em>v</em>) &gt; 2.8&times;10<sup>19</sup>
+  remains open: a violation of Conjecture&nbsp;B there would require M(|<em>v</em>|) &gt; 2.8&times;10<sup>19</sup>,
+  which the analytic bound first permits at depth 10,439,860,591.
+  The cycle-exclusion bound (<em>k</em> &le; 1.14&times;10<sup>11</sup>) is strictly weaker than
+  Hercher's <em>K</em> &ge; 1.375&times;10<sup>11</sup> odd-step bound; it is included because it
+  falls out of the descent-threshold framework as an immediate corollary.
+  Neither result proves the Collatz conjecture.
+</p>
+
+<footer>
+  &copy; 2027 Ohene ΓÇö Saibon LLC / Pamo Capital Partners. Working paper / preprint.
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/sbfxfxai/collatz">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  Cite via <a href="CITATION.cff">CITATION.cff</a>.
+</footer>
+
+</div>
+</body>
+</html>
