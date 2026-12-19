@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these datasets, verifier scripts, or mathematical results, please cite this work as below."
+title: "A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality"
+authors:
+  - family-names: "Ohene"
+    affiliation: "Saibon LLC / Pamo Capital Partners"
+date-released: 2027-01-01
+version: "2.0.0"
+doi: "10.5281/zenodo.25333382"
+repository-code: "https://github.com/sbfxfxai/collatz"
+keywords:
+  - collatz conjecture
+  - accelerated collatz map
+  - parity vectors
+  - descent time
+  - coefficient stopping time
+  - lattice enumeration
+  - continued fractions
+  - diophantine approximation
+  - cycle exclusion
+preferred-citation:
+  type: report
+  title: "A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality"
+  authors:
+    - family-names: "Ohene"
+      affiliation: "Saibon LLC / Pamo Capital Partners"
+  year: 2027
+  url: "https://github.com/sbfxfxai/collatz"
+  notes: "Phase 2 working paper. Phase 1 (Exact Affine Certificates) DOI: 10.5281/zenodo.25333382"

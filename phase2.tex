@@ -1,0 +1,677 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumerate}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality}
+\author{Ohene \\ \small Saibon LLC / Pamo Capital Partners}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the question of when the integer descent time of the accelerated Collatz map
+coincides with its \emph{coefficient stopping time} $\tau(n)$ -- the first depth at which the
+orbit's parity prefix satisfies $3^{w_j} < 2^j$.
+
+The results carry three distinct statuses.
+\textbf{Proved:} the affine threshold identity $H(v) = \lfloor C(v)/(2^d - 3^w)\rfloor$, the
+Descent--Contractive Equivalence Lemma ($T^{(\tau(n))}(n) < n$ iff $n > H(v_{\tau(n)})$), the
+terminal-zero and weight-rigidity lemmas, the polynomial-growth bound $M(d)=O(d^{C_B+1})$
+(Baker), and Theorem~B Case~1: $H(v) < m(v)$ for all $v$ with $m(v) \le 2.8\times 10^{19}$
+(Rozier--Terracol \cite{rozier2026}).
+\textbf{Proved (given Rozier--Terracol \cite{rozier2026}):} Theorem~B Case~2 and
+Corollary~2 (depth-based cycle exclusion $k \le 10{,}439{,}860{,}590$): the analytic bound
+$M(d) < d/(2\delta_d\ln 3)$ of Proposition~1, combined with an exact lattice enumeration
+of all admissible $d \le 10{,}439{,}860{,}590$ (script \texttt{lattice\_prop1\_check.py}),
+shows the bound stays below $2.8\times 10^{19}$ throughout; the first depth where it
+exceeds $2.8\times 10^{19}$ is $d = 10{,}439{,}860{,}591$.
+\textbf{Proved (given Bařina \cite{barina2025}):} the extended cycle exclusion
+$k \le 114{,}208{,}327{,}603$ (Corollary~\ref{cor:cycles}): the same lattice
+enumeration shows the first $d$ where the analytic bound reaches $2^{71}$ is
+$d = 114{,}208{,}327{,}604$ (bound $\approx 1.04\times 10^{22}$).
+Corollary~\ref{cor:cycles} ($k \le 1.14\times 10^{11}$, $K \lesssim 7.2\times 10^{10}$
+odd steps) is strictly weaker than Hercher's $K \ge 1.375\times 10^{11}$
+\cite{hercher2023} as a cycle-length bound; it is included because cycle exclusion
+falls out of the descent-threshold framework as an immediate corollary.
+
+We document quantitative tail decay matching $|E_D|/2^D \sim C\rho^D D^{-3/2}$ with
+$\rho \approx 0.96590655$, a robust anti-correlation between $H(v)$ and $m(v)$, and the
+precise shape of the remaining open frontier.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Context}\label{sec:intro-context}
+The accelerated Collatz map is $T(n) = (3n+1)/2$ for odd $n$ and $T(n) = n/2$ for even $n$.
+Iterating $T$ applies a parity sequence $v \in \{0,1\}^j$ and produces the affine representation
+\[
+T^{(j)}(n) = \frac{3^{w_j} n + C(v_j)}{2^j},
+\]
+where $w_j$ is the Hamming weight of the prefix $v_j$ and $C(v_j)$ is the integer path constant
+accumulated along the orbit. The prefix is \emph{coefficient-contractive} (or simply
+\emph{contractive}) when $3^{w_j} < 2^j$, i.e.\ when the odd-step density of the prefix falls
+below $\log_3 2 \approx 0.6309297536$. Every orbit that reaches $1$ must at some point produce a
+contractive prefix, since a non-contractive trajectory has $T^{(j)}(n) > n$ coefficient-wise.
+The accelerated (Syracuse) formulation and its parity-vector encoding go back to Everett
+\cite{everett1977} and Terras \cite{terras1976}; Tao \cite{tao2022} proved that almost all orbits
+attain almost bounded values.
+
+The companion paper (Phase~1 \cite{saibon2026}) established two facts used here: (i) for every
+contractive prefix $v$ there is a sharp threshold $H(v)$ such that $T^{(|v|)}(n) < n$ iff
+$n > H(v)$, with $H(v) = \lfloor C(v)/(2^{|v|} - 3^{w_{|v|}}) \rfloor$; and (ii) the uniform bound
+$H(v) \le M(|v|)$ where $M(d) = \max_{v \in \mathcal{P}_d} H(v)$ is the maximum threshold over
+all minimal contractive prefixes of length $d$.
+
+By Lemma~\ref{lem:spectrum}, all such prefixes share the same weight $W_d = \lfloor d\log_3 2\rfloor$
+and denominator $2^d - 3^{W_d}$, so
+\[
+M(d) \;=\; \max_{v \in \mathcal{P}_d} \left\lfloor \frac{C(v)}{2^d - 3^{W_d}} \right\rfloor
+      \;\le\; \frac{\max_{v \in \mathcal{P}_d} C(v)}{2^d - 3^{W_d}},
+      \qquad W_d = \lfloor d \log_3 2 \rfloor.
+\]
+An earlier draft of Phase~1 \cite{saibon2026} claimed that the maximum is attained by a
+specific mechanical (Sturmian) word; this claim has not been independently verified and is
+not used here.  Instead, Theorem~B relies on the analytic upper bound
+$M(d) < d/(2\delta_d\ln 3)$ of Proposition~\ref{prop:polyM}.
+(Note: an earlier draft of Phase~1 displayed $W = \lceil (d-1)\log_3 2 \rceil$ in one
+proposition alongside the condition $3^W < 2^d$.  Since
+$\lceil (d-1)\alpha \rceil < d\alpha \Leftrightarrow \{(d-1)\alpha\} > 1-\alpha$,
+this is equivalent to $W_d = \lfloor d\log_3 2\rfloor$ on every admissible depth.
+No mathematical correction is needed.)
+
+\subsection{The problem this paper solves}
+Even when a prefix is contractive, descent requires $n > H(v)$. Phase~1 showed $M(d) \to \infty$
+along Diophantine spikes, so the threshold is a genuine obstruction in principle. This paper
+shows the obstruction is absent throughout the region described below, with the precise status
+of each component stated explicitly.
+
+\subsection{Main results}
+
+\noindent\textbf{(I) Proved.}
+\begin{enumerate}
+\item \textbf{Descent--Contractive Equivalence} (Lemma~\ref{lem:dce}, Section~\ref{sec:lemmas}):
+for every $n \ge 2$, $T^{(j)}(n) \ge n$ for all $j < \tau(n)$, and $T^{(\tau(n))}(n) < n$
+iff $n > H(v_{\tau(n)})$.
+
+\item \textbf{Supporting lemmas} (Section~\ref{sec:lemmas}): terminal-zero lemma
+(every minimal contractive prefix ends in~$0$) and weight-rigidity lemma (all prefixes in
+$\mathcal{P}_d$ share the same weight $W_d$).
+
+\item \textbf{Polynomial growth} (Proposition~\ref{prop:polyM}): $M(d) = O(d^{C_B+1})$
+via Baker's theorem on linear forms in logarithms.
+
+\item \textbf{Theorem~B, Case~1}: $H(v) < m(v)$ for every minimal contractive prefix $v$
+with $m(v) \le 2.8\times 10^{19}$, via Rozier--Terracol \cite{rozier2026}.
+\end{enumerate}
+
+\noindent\textbf{(II) Proved (given Rozier--Terracol \cite{rozier2026}).}
+\begin{enumerate}
+\setcounter{enumi}{4}
+\item \textbf{Theorem~B, Case~2} and \textbf{Corollary~1}
+($t_\mathrm{descent}(n) = \tau(n)$): $H(v) < m(v)$ for every $v$ with
+$m(v) > 2.8\times 10^{19}$ and $|v| \le 10{,}439{,}860{,}590$.  Proved by combining
+Proposition~1's analytic bound $M(d) < d/(2\delta_d\ln 3)$ with an exact lattice
+enumeration (\texttt{lattice\_prop1\_check.py}) certifying that bound stays below
+$2.8\times 10^{19}$ for all admissible $d \le 10{,}439{,}860{,}590$.  First failure at
+$d = 10{,}439{,}860{,}591$ (bound $5.16\times 10^{20}$).
+
+\item \textbf{Cycle Elimination} (Corollary~\ref{cor:cycles}): no non-trivial cycle of
+length $k \le 10{,}439{,}860{,}590$ (from items~1--5) and, additionally with
+Ba\v{r}ina \cite{barina2025}, no cycle of length $k \le 114{,}208{,}327{,}603$.
+Both bounds are proved in a single corollary; the larger bound is subsumed by and
+supersedes the smaller.
+\end{enumerate}
+
+\noindent\textbf{(III) Empirical observation.}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item \textbf{Quantitative tail} (Section~\ref{sec:emp}): the empirical distribution of
+$\tau(n)$ at $n \sim 2^{100}$ matches $|E_D|/2^D \sim C\rho^D D^{-3/2}$ with
+$\rho \approx 0.96590655$.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:lemmas} establishes the foundational lemmas.
+Section~\ref{sec:B} proves Conjecture~B and Theorem~B. Section~\ref{sec:emp} documents the
+empirical landscape. Section~\ref{sec:open} delineates the open frontier.
+Section~\ref{sec:repro} provides reproducibility details.
+
+\section{Definitions and Lemmas}\label{sec:lemmas}
+
+\begin{definition}[Parity prefix, weight, path constant]
+For $n \ge 2$, the parity sequence is $v_j = (T^{(j-1)}(n) \bmod 2)$ read along the orbit.
+The weight $w_j = \sum_{i<j} v_i$ counts odd steps among the first $j$ accelerated iterations.
+The path constant $C(v_j)$ is defined recursively by $C(\emptyset)=0$ and, appending bit $b$
+at depth $j$,
+\[
+C(v_{j+1}) = \begin{cases} C(v_j) & \text{if } b = 0 \text{ (even step)} \\
+3C(v_j) + 2^j & \text{if } b = 1 \text{ (odd step)} \end{cases}
+\]
+with weight update $w_{j+1} = w_j + b$, so that $T^{(j)}(n) = (3^{w_j} n + C(v_j))/2^j$ holds
+exactly.
+\end{definition}
+
+\begin{definition}[Coefficient stopping time]
+$\tau(n) = \min\{ j \ge 1 : 3^{w_j} < 2^j \}$, the first contractive depth of $n$'s parity
+sequence. A prefix is \emph{minimal contractive} if it is contractive and every proper prefix
+is non-contractive.
+\end{definition}
+
+\begin{definition}[Threshold and least member]\label{def:mv}
+For a minimal contractive prefix $v$ of length $d$ and weight $w$,
+\[
+H(v) = \left\lfloor \frac{C(v)}{2^d - 3^w} \right\rfloor, \qquad
+m(v) = \min\{ n \ge 1 : v \text{ is the parity prefix of length } d \text{ of } n \}.
+\]
+The residue class of $v$ modulo $2^d$ is a single class $r \bmod 2^d$ determined by the
+prefix-free parity tree, and $m(v)$ is its least positive representative.
+\end{definition}
+
+\begin{lemma}[Terminal Zero]\label{lem:tz}
+Every minimal contractive prefix of length $d \ge 2$ ends in $0$.
+\end{lemma}
+\begin{proof}
+Suppose the last bit is $1$. Minimality gives $3^{w_{d-1}} \ge 2^{d-1}$. Then $w_d = w_{d-1}+1$
+and $3^{w_d} = 3 \cdot 3^{w_{d-1}} \ge 3 \cdot 2^{d-1} = \tfrac{3}{2} \cdot 2^d > 2^d$,
+contradicting contractivity.
+\end{proof}
+
+\begin{lemma}[Weight Rigidity and the $\tau$-Spectrum]\label{lem:spectrum}
+Let $\alpha = \log_3 2$. Every minimal contractive prefix of length $d \ge 2$ has weight
+$w_d = w_{d-1}$ lying in $[(d-1)\alpha,\, d\alpha)$. Since this interval has length $\alpha < 1$,
+it contains at most one integer; it is nonempty iff $\{(d-1)\alpha\} > 1-\alpha$, in which case
+the common weight is $w(d) = \lfloor d\alpha \rfloor$. Consequently:
+\begin{enumerate}
+\item all minimal contractive prefixes of length $d$ share the weight $w(d)$, so
+$H(v) = C(v)/(2^d - 3^{w(d)})$ varies only through $C(v)$;
+\item $\tau(n) = d$ is possible only for $d$ in the mechanical set
+$\Lambda = \{d \ge 2 : \{(d-1)\log_3 2\} > 1 - \log_3 2\} \cup \{1\}$, of density
+$\log_3 2 \approx 0.6309$;
+\item \textup{(Empirical observation.)} Among the depths at which the numerical screen finds the
+largest values of $M(d)$, the quantity $\{(d-1)\alpha\}$ lies just above $1-\alpha$ -- the
+extremal prefixes lie near the spectral boundary.  No general proof of this pattern is claimed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:tz} the last bit is $0$, so $w_d = w_{d-1}$. Minimality gives
+$3^{w_{d-1}} \ge 2^{d-1}$, i.e.\ $w_{d-1} \ge (d-1)\alpha$; contractivity gives $w_d < d\alpha$.
+The interval $[(d-1)\alpha, d\alpha)$ has length $\alpha < 1$ and, $\alpha$ being irrational,
+contains an integer iff $\{(d-1)\alpha\} > 1-\alpha$; that integer is $\lfloor d\alpha \rfloor$.
+Claim (1) is then immediate; (2) follows since every $\tau(n) = d$ produces a minimal contractive
+prefix at that depth.  Claim (3) is an observation at the four numerically surveyed record
+depths ($d = 125{,}743$, $301{,}994$, $9{,}965{,}802$, $17{,}087{,}915$), not a general theorem.
+\end{proof}
+
+\begin{lemma}[Descent--Contractive Equivalence]\label{lem:dce}
+For every $n \ge 2$, $T^{(0)}(n) = n$ and $T^{(j)}(n) > n$ for every $1 \le j < \tau(n)$.
+At $j = \tau(n)$ the prefix is contractive, $2^d - 3^w > 0$, and
+\[
+T^{(\tau(n))}(n) < n \iff n > \frac{C(v)}{2^d - 3^w} \iff n > H(v_{\tau(n)}).
+\]
+\end{lemma}
+\begin{proof}
+$T^{(0)}(n) = n$ by definition. For $1 \le j < \tau(n)$ the prefix $v_j$ is non-contractive
+($3^{w_j} \ge 2^j$) and contains at least one odd step, so $C(v_j) > 0$; thus
+$T^{(j)}(n) = (3^{w_j} n + C(v_j))/2^j \ge n + C(v_j)/2^j > n$.
+At $j = \tau(n) = d$ with weight $w$, contractivity gives $2^d - 3^w > 0$ and
+$T^{(d)}(n) < n \iff n(2^d - 3^w) > C(v) \iff n > C(v)/(2^d - 3^w)$.
+Since $n$ is an integer this is equivalent to $n > \lfloor C(v)/(2^d - 3^w) \rfloor = H(v)$.
+\end{proof}
+
+\begin{remark}[Notation summary]
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Defined in} \\
+\midrule
+$T(n)$ & accelerated Collatz map & \S\ref{sec:intro-context} \\
+$v_j,\, w_j$ & parity prefix, Hamming weight & Definition~1 \\
+$C(v_j)$ & path constant & Definition~1 \\
+$\tau(n)$ & coefficient stopping time & Definition~2 \\
+$t_{\mathrm{descent}}(n)$ & first depth with $T^{(j)}(n) < n$ & \S\ref{sec:lemmas} \\
+$\alpha = \log_3 2$ & contractivity barrier ($\approx 0.6309$) & \S\ref{sec:intro-context} \\
+$H(v)$ & descent threshold & Definition~3 \\
+$m(v)$ & least member of prefix $v$ & Definition~3 \\
+$M(d)$ & extremal threshold bound at depth $d$ & \S\ref{sec:intro-context} \\
+$\Lambda$ & $\tau$-spectrum (mechanical depths) & Lemma~2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{remark}
+
+\section{Conjecture B and Theorem B}\label{sec:B}
+
+\begin{conjecture}[Conjecture B]
+For every minimal contractive prefix $v$ with least member $m(v) \ge 2$,
+$H(v) < m(v)$.
+\end{conjecture}
+
+The conjecture states that the arithmetic threshold never binds: the least integer producing a
+given contractive prefix always exceeds the threshold at which that prefix forces descent.
+
+\begin{theorem}[Theorem B: verified region]\label{thm:B}
+Let $v$ be a minimal contractive prefix with $m(v) \ge 2$.
+\begin{enumerate}[(a)]
+\item \textup{(Proved, Rozier--Terracol \cite{rozier2026}.)} $H(v) < m(v)$ whenever
+$m(v) \le 2.8 \times 10^{19}$.
+\item \textup{(Proved, Proposition~\ref{prop:polyM} + lattice enumeration.)} $H(v) < m(v)$
+whenever $|v| \le 10{,}439{,}860{,}590$.  \emph{In particular, $t_{\mathrm{descent}}(n) = \tau(n)$
+for every $n \ge 2$ with $\tau(n) \le 10{,}439{,}860{,}590$, regardless of the size of $n$.}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $M(d) := \max_{u \in \mathcal{P}_d} H(u)$ be the extremal threshold at depth $d$;
+by definition $H(v) \le M(|v|)$ for every minimal contractive $v$.
+
+\medskip\noindent\textbf{Case~1: $2 \le m(v) \le 2.8 \times 10^{19}$ (any depth).}
+Rozier and Terracol \cite{rozier2026} identify 593 paradoxical starting values for
+$7 \le n \le 4614$ (Theorem~5.3 there), and prove that no further paradoxical orbits
+exist for $4615 \le n \le 2.8\times 10^{19}$ (also Theorem~5.3; the proof rests on the
+coefficient stopping-time checks of Terras and Garner to roughly $1.15\times 10^6$
+and on published record tables of Oliveira~e~Silva and Roosendaal for larger~$n$).
+Their Corollary~5.4 combines both ranges and states: $t(n) = \tau(n)$ for every
+$2 \le n \le 2.8\times 10^{19}$, i.e.\ the descent time equals the coefficient stopping
+time throughout that range.
+
+Now let $n = m(v)$.  Since $v$ is the parity prefix of length $|v|$ of $m(v)$, and $v$ is
+the \emph{minimal} contractive prefix of $m(v)$ (by definition of $m(v)$), we have
+$\tau(m(v)) = |v|$.  Corollary~5.4 gives $t(m(v)) = \tau(m(v)) = |v|$, meaning
+$T^{(|v|)}(m(v)) < m(v)$.  By Lemma~\ref{lem:dce} this is equivalent to
+$m(v) > H(v_{\tau(m(v))}) = H(v)$, i.e.\ $H(v) < m(v)$.
+
+\medskip\noindent\textbf{Case~2: $m(v) > 2.8 \times 10^{19}$ and $|v| = d \le 10{,}439{,}860{,}590$.}
+By definition $M(d) = \max_{u \in \mathcal{P}_d} H(u)$, so $H(v) \le M(d)$.
+
+By Proposition~\ref{prop:polyM}, $M(d) < d/(2\delta_d \ln 3)$ for every admissible $d$.
+Lemma~\ref{lem:enum} (Lattice Enumeration, below) certifies via exact lattice enumeration
+that this bound is $< 2.8\times 10^{19}$ for every admissible $d \le 10{,}439{,}860{,}590$,
+and $< 2^{71}$ for every admissible $d \le 114{,}208{,}327{,}603$.
+
+Therefore $M(d) < 2.8\times 10^{19} < m(v)$ for every admissible $d \le 10{,}439{,}860{,}590$,
+and the chain
+\[
+H(v) \;\le\; M(d) \;<\; \frac{d}{2\delta_d \ln 3} \;<\; 2.8\times 10^{19} \;\le\; m(v)
+\]
+yields $H(v) < m(v)$.
+\end{proof}
+
+\begin{remark}[Summary of the verified region]\label{rem:verified}
+Theorem~\ref{thm:B} establishes $H(v) < m(v)$ throughout a two-part region. For any prefix of
+length $|v| \le 10{,}439{,}860{,}590$, the two cases together cover all possible values of $m(v)$:
+\begin{itemize}
+\item \textbf{Small-$m(v)$ part:} $m(v) \le 2.8 \times 10^{19}$ (any depth; via
+  Rozier--Terracol \cite{rozier2026}, Case~1, proved).
+\item \textbf{Large-$m(v)$ part:} $m(v) > 2.8 \times 10^{19}$ \emph{and}
+  $|v| \le 10{,}439{,}860{,}590$ (via $M(d) < d/(2\delta_d\ln 3) < 2.8\times10^{19} < m(v)$,
+  Case~2, proved).
+\end{itemize}
+The depth dimension covers all $m(v)$ only because Cases~1 and~2 together are exhaustive for
+$|v| \le 10{,}439{,}860{,}590$; neither case alone suffices.
+A violation of Conjecture~B requires simultaneously $|v| > 10{,}439{,}860{,}590$,
+$m(v) > 2.8 \times 10^{19}$, and $H(v) \ge m(v)$; since $H(v) \le M(|v|)$, any such
+violation requires $M(|v|) > 2.8 \times 10^{19}$.
+\end{remark}
+
+\begin{corollary}\label{cor:td}
+$t_{\mathrm{descent}}(n) = \tau(n)$ for every $n \ge 2$ satisfying either
+$\tau(n) \le 10{,}439{,}860{,}590$ or $m(v_{\tau(n)}) \le 2.8 \times 10^{19}$.
+\end{corollary}
+\begin{proof}
+Let $v = v_{\tau(n)}$ be the first contractive prefix of $n$.
+
+If $m(v) \ge 2$: Theorem~\ref{thm:B} gives $n \ge m(v) > H(v)$, so Lemma~\ref{lem:dce}
+gives $T^{(\tau(n))}(n) < n$.
+
+If $m(v) = 1$: the unique such prefix is $\texttt{10}$ (depth $2$, $H = 1$). Since $n \ge 2 > 1 = H(\texttt{10})$,
+Lemma~\ref{lem:dce} gives $T^{(2)}(n) < n$, so $\tau(n) = 2$ and descent occurs at depth $2$.
+
+In both cases $T^{(\tau(n))}(n) < n$. Since descent is impossible before $\tau(n)$
+(Lemma~\ref{lem:dce}), the first descent time equals $\tau(n)$.
+\end{proof}
+
+\begin{corollary}[Cycle Elimination]\label{cor:cycles}
+There is no non-trivial cycle of the accelerated Collatz map of length
+$k \le 114{,}208{,}327{,}603$.
+In particular, no such cycle has length $k \le 10{,}439{,}860{,}590$.
+\end{corollary}
+\begin{proof}
+Let $n_{\min}$ be the minimum element of a non-trivial cycle of accelerated length $k$.
+The cycle equation $T^{(k)}(n_{\min}) = n_{\min}$ gives $n_{\min}(2^k - 3^w) = C(v) > 0$,
+so the cycle word $v$ is contractive ($3^w < 2^k$).  Since $n_{\min}$ is the minimum, every
+orbit value is $\ge n_{\min}$, so by Lemma~\ref{lem:dce}, $n_{\min} \le H(v_\tau)$ where
+$\tau = \tau(n_{\min}) \le k$ is the first contractive depth of $n_{\min}$.
+Since $\tau$ is an admissible depth with $\tau \le k \le 114{,}208{,}327{,}603$,
+Proposition~\ref{prop:polyM} gives $M(\tau) < \tau/(2\delta_\tau\ln 3)$,
+and Lemma~\ref{lem:enum} (below) gives $\tau/(2\delta_\tau\ln 3) < 2^{71}$.  Therefore
+\[
+n_{\min} \;\le\; H(v_\tau) \;\le\; M(\tau) \;<\; 2^{71}.
+\]
+By Ba\v{r}ina \cite{barina2025}, $n_{\min} \ge 2^{71}$.  This gives
+$n_{\min} < 2^{71} \le n_{\min}$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Lattice Enumeration]\label{lem:enum}
+For every admissible depth $\tau \le 114{,}208{,}327{,}603$, the analytic
+bound of Proposition~\ref{prop:polyM} satisfies
+\[
+\frac{\tau}{2\,\delta_\tau\,\ln 3} \;<\; 2^{71},
+\]
+where $\delta_\tau = \{\tau\log_3 2\}$ is the fractional part of $\tau\log_3 2$.
+Moreover, for $\tau \le 10{,}439{,}860{,}590$ the bound stays below $2.8\times 10^{19}$.
+\end{lemma}
+\begin{proof}
+Write $\alpha = \log_3 2$ and let $(q_k, p_k)_{k \ge 0}$ be the convergents of $\alpha$
+(so $q_0=1, q_1=1, q_2=2, q_3=3, q_4=8, q_5=19, \ldots$) with signed errors $e_k = q_k\alpha - p_k$.
+The standard theory of continued fractions gives
+\begin{equation}\label{eq:det}
+q_{k-1}e_k - q_k e_{k-1} \;=\; (-1)^k,
+\end{equation}
+so the matrix $\begin{pmatrix} q_{k-1} & q_k \\ e_{k-1} & e_k \end{pmatrix}$ is unimodular
+(determinant $D = (-1)^k$, $|D| = 1$) over $\mathbb{Z}$.
+
+\medskip\noindent\textbf{Exhaustive enumeration.}
+An integer $\tau \ge 1$ is \emph{admissible} iff $\delta_\tau := \{\tau\alpha\} < \alpha$,
+a condition satisfied by a set of density $\alpha \approx 0.6309$ among all positive integers.
+The convergent intervals $[q_k, q_{k+1})$ partition $\mathbb{Z}_{>0}$; we use them
+\emph{only to organise the search} for admissible $\tau$ with small $\delta_\tau$.
+Fix such an interval.  Every integer $\tau \in [q_k, q_{k+1})$ decomposes \emph{uniquely} as
+$\tau = b\,q_{k-1} + c\,q_k$ with $b, c \in \mathbb{Z}$, and provided $0 < b\,e_{k-1} + c\,e_k < 1$
+the fractional part satisfies
+\[
+\delta_\tau \;=\; \{\tau\alpha\} \;=\; b\,e_{k-1} + c\,e_k.
+\]
+(The script verifies $0 < \delta_\tau < \alpha$ for each candidate, so only
+genuinely admissible $\tau$ are counted.)
+Inverting via \eqref{eq:det} (Cram\'{e}r's rule with $|D|=1$):
+\begin{equation}\label{eq:cramer}
+b \;=\; \frac{\tau\,e_k - \delta_\tau\,q_k}{D}, \qquad
+c \;=\; \frac{q_{k-1}\,\delta_\tau - e_{k-1}\,\tau}{D}.
+\end{equation}
+The bound $\tau/(2\delta_\tau\ln 3)$ meets or exceeds a limit $L$ only when
+$\delta_\tau \le T$, where
+\[
+T \;:=\; \frac{q_{k+1}}{2\,L\,\ln 3}.
+\]
+(Since $\tau < q_{k+1}$, the condition $\tau/(2\delta_\tau\ln 3) \ge L$ implies
+$\delta_\tau \le \tau/(2L\ln 3) < q_{k+1}/(2L\ln 3) = T$.)
+Substituting $\delta_\tau \le T$ and $\tau < q_{k+1}$ into \eqref{eq:cramer} gives
+explicit integer bounds
+\begin{equation}\label{eq:brange}
+|b| \;\le\; q_{k+1}|e_k| + T\,q_k + 2, \qquad
+|c| \;\le\; q_{k+1}|e_{k-1}| + T\,q_{k-1} + 2.
+\end{equation}
+Since $|e_k| < 1/q_{k+1}$ (best-approximation property of convergents), the right-hand
+side of the bound on $|b|$ is at most $1 + T q_k + 2$.
+For $L = 2^{71}$ one has $T = q_{k+1}/(2 \cdot 2^{71} \cdot \ln 3)$.
+In the final interval, $q_{k+1} = 217{,}976{,}794{,}617 \approx 2.18\times 10^{11}$,
+giving $T \approx 2.18\times 10^{11}/(2 \cdot 2^{71} \cdot \ln 3) \approx 4.20\times 10^{-11}$
+and $T q_k \approx 4.20\times 10^{-11} \cdot 103{,}768{,}467{,}013 \approx 4.36$.
+More precisely, the script confirms $T q_k < 5$ for every convergent interval
+in the range, so \eqref{eq:brange} reduces to a double loop of at most a few
+dozen integer pairs $(b,c)$ per interval.
+For each such pair one checks $q_k \le b q_{k-1} + c q_k < q_{k+1}$,
+$0 < \delta_\tau < \alpha$, and evaluates $\tau/(2\delta_\tau\ln 3)$ in 90-digit arithmetic.
+Because $|D|=1$ the decomposition is exact (no rounding errors in $b, c$), so the
+enumeration is provably exhaustive: no admissible $\tau$ in $[q_k, q_{k+1})$ with
+$\delta_\tau \le T$ is missed.
+
+\medskip\noindent\textbf{Numerical outputs} (certified by \texttt{lattice\_prop1\_check.py},
+self-tested against brute force through $q_k \le 302{,}000$):
+\begin{itemize}
+\item For $L = 2.8\times 10^{19}$: no admissible $\tau \le 10{,}439{,}860{,}590$ meets the
+  threshold; the largest value of the bound is $\approx 2.977\times 10^{18}$, attained at
+  $\tau = 630{,}138{,}897$ (a convergent denominator) and identically at all positive integer
+  multiples $2\tau, 3\tau, \ldots$ (since $\delta_{c\tau} = c\,\delta_\tau$ and
+  $c\tau/(2\,c\delta_\tau\ln 3)$ is constant in $c$).
+  The first failure is $\tau = 10{,}439{,}860{,}591$ (bound $5.16\times 10^{20}$).
+\item For $L = 2^{71}$: no admissible $\tau \le 114{,}208{,}327{,}603$ meets the
+  threshold.  The first admissible $\tau$ where the bound reaches $2^{71}$ is
+  $\tau = 114{,}208{,}327{,}604$ (bound $\approx 1.04\times 10^{22}$).
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Scope of the cycle bounds and relation to prior work]\label{rem:cycle-scope}
+The cycle bound $k \le 114{,}208{,}327{,}603$ requires Ba\v{r}ina \cite{barina2025};
+the smaller bound $k \le 10{,}439{,}860{,}590$ follows from Theorem~\ref{thm:B} alone
+without Ba\v{r}ina (using the Rozier--Terracol region to handle orbits with
+$n_{\min} \le 2.8\times 10^{19}$).  Both use Proposition~\ref{prop:polyM} and
+Lemma~\ref{lem:enum} via \texttt{lattice\_prop1\_check.py}.
+
+Existing cycle lower bounds (using different methods):
+Eliahou \cite{eliahou1993} (Theorem~2.1) proves that any non-trivial cycle of the
+$3x+1$ map contains at least $w \ge 17{,}087{,}915$ odd elements (in his notation,
+$m \ge 17{,}087{,}915$ where $m$ counts odd elements); since any contractive cycle word
+satisfies $k > w\log_2 3$, this gives $k > 17{,}087{,}915 \cdot \log_2 3 \approx 2.71\times 10^7$.
+Simons--de~Weger \cite{sdew2005} improve this further.
+Hercher \cite{hercher2023} proves there are no $m$-cycles with $m \le 91$ (where $m$ counts
+local minima/circuits of the cycle, following Rozier--Terracol \cite{rozier2026}),
+conditional on computational verification to $3\cdot 2^{69} \approx 1.77\times 10^{21}$;
+this is covered by Ba\v{r}ina's \cite{barina2025} verification to $2^{71}$.
+From this, Hercher derives $K \ge 1.375\times 10^{11}$ odd elements in any non-trivial
+cycle, implying $k > K\log_2 3 \approx 2.18\times 10^{11}$ total accelerated steps.
+(The June 2026 corrigendum \cite{hercher2023corr} repairs a derivation step in
+Theorem~21; the $m \le 91$ conclusion and the $K$ bound stand.)
+
+Corollary~\ref{cor:cycles} excludes $k \le 1.14\times 10^{11}$, hence
+$K \lesssim 7.2\times 10^{10}$ odd steps -- strictly weaker than Hercher as a pure
+cycle bound.  It is not presented as an improvement on the cycle-exclusion literature;
+its value is that cycle exclusion emerges as an immediate corollary of the
+descent-threshold framework, and that the same analysis simultaneously yields the
+depth-based Theorem~B covering Conjecture~B for all $\tau(n) \le 10{,}439{,}860{,}590$.
+
+A polynomial asymptotic lower bound on the odd-step count $K$ via Rhin's irrationality measure
+\cite{rhin1987} is deferred to a future paper, pending a complete treatment of the relationship
+between $\delta_L = \{L\log_3 2\}$ and $L\log_3 2 - K$ for the actual cycle length $L$.
+\end{remark}
+
+\begin{remark}[Relation to Rozier--Terracol]\label{rem:prior}
+Rozier and Terracol \cite{rozier2026} prove two results used here.
+Theorem~5.3 identifies exactly 593 paradoxical starting values for $7 \le n \le 4614$
+and establishes that no further paradoxical orbits exist for $4615 \le n \le 2.8\times 10^{19}$
+(the proof combines the coefficient stopping-time verifications of Terras and Garner to
+roughly $1.15\times 10^6$ with published record tables of Oliveira~e~Silva and Roosendaal
+for larger $n$).  Corollary~5.4 combines both ranges to conclude $t(n) = \tau(n)$ for every
+$2 \le n \le 2.8\times 10^{19}$; Rozier--Terracol's $T$ is the same accelerated map as ours,
+so their Corollary~5.4 applies directly.
+We use it as Case~1 of Theorem~\ref{thm:B}: it gives $T^{(\tau(m(v)))}(m(v)) < m(v)$,
+from which $H(v) < m(v)$ follows via Lemma~\ref{lem:dce}.
+\end{remark}
+
+\section{Empirical Landscape}\label{sec:emp}
+
+\subsection{Exhaustive prefix verification}
+A depth-first enumeration of the prefix tree carrying residues modulo $2^d$ tested all
+$22{,}475{,}498$ minimal contractive prefixes through depth $34$: the sole violation of Conjecture~B
+is the trivial prefix $v = \texttt{10}$ with $H = m = 1$ (the orbit of $n = 1$). No non-trivial
+violation exists at any tested depth.
+
+\subsection{Anti-correlation between $H(v)$ and $m(v)$}
+The mechanism protecting Conjecture~B is a robust anti-correlation:
+\begin{itemize}
+\item \textbf{Delay-record prefixes} (small $m(v)$): $\min_v m(v)$ equals the delay-record curve,
+the smallest $n \ge 2$ with $\tau(n) = d$. Sample values: $m = 39$ at $d = 8$ (with $H = 19$),
+$m = 359$ at $d = 16$ ($H = 15$), $m = 283$ at $d = 24$ ($H = 13$), $m = 991$ at $d = 26$
+($H = 3$).
+\item \textbf{Extremal mechanical words} (large $H(v)$): the words $v_d^*$ attaining $M(d)$ have
+least members growing empirically like $2^{0.69 d}$: $m(v_8^*) = 123$ vs $H = 24$;
+$m(v_{27}^*) = 96{,}361{,}467$ vs $H = 108$; $m(v_{100}^*) \approx 5.4 \times 10^{29}$ vs
+$H = 155$. High-threshold prefixes carry astronomically large least members.
+\item The maximum observed ratio $H(v)/m(v)$ over all tested prefixes is $0.487$, attained at
+$d = 8$; the per-depth maximum decays thereafter ($0.003$ by $d = 26$).
+\item \textbf{Delay-record curve to depth $550$.} An exhaustive scan of $[2, 10^{12}]$ recording
+$\min\{n : \tau(n) = d\}$ confirms Lemma~\ref{lem:spectrum} at every attained $\tau$. The
+tail-minimum $m_d = \min\{n : \tau(n) \ge d\}$ satisfies $m_{100} = 10{,}087$,
+$m_{200} = 1{,}126{,}015$, $m_{300} = 56{,}924{,}955$, $m_{400} \approx 1.8 \times 10^9$,
+$m_{547} \approx 1.2 \times 10^{10}$, consistent with the $\sim 1.035^d \cdot d^{3/2}$
+equidistribution law.
+\end{itemize}
+
+\subsection{Quantitative tail}\label{sec:tail}
+Monte Carlo over $10^7$ random orbits at $n \in [2^{100}, 2^{101})$ shows $\Pr[\tau(n) > D]$
+matching $|E_D|/2^D$ within Poisson error at every tested depth ($D = 100$: exact
+$2.387 \times 10^{-4}$ vs empirical $2.403 \times 10^{-4}$; $D = 250$: $4.095 \times 10^{-7}$
+vs $3.0 \times 10^{-7}$), and $t_{\mathrm{descent}}(n) > D \iff \tau(n) > D$ identically -- zero
+threshold failures at $n \sim 2^{100}$.  Within the empirically tested range, the arithmetic
+obstruction is absent: every orbit descends exactly at its first contractive prefix.  This
+does not reduce the Collatz conjecture to two statements; descent at the first contractive
+prefix is a necessary condition for convergence, not a sufficient one, and the behaviour of
+orbits after that descent -- including whether $\tau(n)$ is finite for all $n$, and whether
+Conjecture~B holds outside the verified region -- remains open.
+
+\section{The Open Frontier}\label{sec:open}
+
+Conjecture~B remains open for prefixes with simultaneously $|v| > 10{,}439{,}860{,}590$,
+$m(v) > 2.8 \times 10^{19}$, and $H(v) \ge m(v)$. Since $H(v) \le M(|v|)$, any such violation
+requires $M(|v|) > 2.8 \times 10^{19}$. Three routes could close the gap:
+
+\begin{enumerate}
+\item \textbf{Raise the verification bound.}
+The analytic bound $j/(2\delta_j\ln 3)$ first exceeds $2.8\times 10^{19}$ at
+$j = 10{,}439{,}860{,}591$.  Whether $M(j)$ itself does likewise there is not settled
+by this paper (it would follow if Phase~1's Corollary~2 lower bound on $M$ holds at that
+depth).  The next convergent denominator is $j = 217{,}976{,}794{,}617$, where
+$\delta_j \approx 8.18\times 10^{-13}$ and the analytic bound reaches $\approx 1.21\times 10^{23}$.
+Each subsequent convergent spike demands roughly an order of magnitude more verification.
+
+\item \textbf{Sharpen the analytic bound.}
+The certificate (\texttt{lattice\_prop1\_check.py}) uses $M(d) < d/(2\delta_d\ln 3)$ and
+exhaustive lattice enumeration to show this bound stays below $2.8\times 10^{19}$ for all
+admissible $d \le 10{,}439{,}860{,}590$.  This now proves Case~2 and Corollaries~2--3
+rigorously.  What remains open is extending the depth range past $10{,}439{,}860{,}591$:
+the bound first exceeds $2.8\times 10^{19}$ there, so raising the Rozier--Terracol
+threshold would directly extend the proved region.
+\item \textbf{Prove $\min_{v \in \mathcal{P}_d} m(v) > M(d)$ for large $d$.} The left side is the
+delay-record curve (smallest $n \ge 2$ with $\tau(n) = d$); the right side is bounded by
+Proposition~\ref{prop:polyM}. By Lemma~\ref{lem:spectrum} only depths $d \in \Lambda$ matter,
+and all $v \in \mathcal{P}_d$ share one weight $w(d)$. A proof of this inequality would establish
+Conjecture~B unconditionally.
+\end{enumerate}
+
+\begin{proposition}[Polynomial growth of extremal thresholds]\label{prop:polyM}
+There is an effective constant $C_B > 0$ (derivable from Baker's theorem on linear forms in two
+logarithms) such that $M(d) = O(d^{C_B+1})$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+By Lemma~\ref{lem:spectrum}, $M(d) = \max_{v \in \mathcal{P}_d} H(v)
+\le \max_{v \in \mathcal{P}_d} C(v)/(2^d - 3^{w(d)})$
+(the inequality since $\lfloor x \rfloor \le x$).
+
+\emph{Numerator bound.} Number the bits $1$ to $d$, let $w_i$ be the number of $1$-bits among
+$v_1,\ldots,v_i$, and write $w = w_d$. The path constant has the closed form
+\[
+C(v) = \sum_{\substack{i=1 \\ v_i = 1}}^{d} 3^{w - w_i} \cdot 2^{i-1}.
+\]
+By Lemma~\ref{lem:tz} every odd-step position satisfies $i < d$ (the last bit is $0$).
+Non-contractivity of the prefix of length $i$ gives $3^{w_i} \ge 2^i$, and contractivity of
+the full prefix gives $3^w < 2^d$. Each summand therefore satisfies
+\[
+3^{w - w_i} \cdot 2^{i-1}
+= \frac{3^w}{3^{w_i}} \cdot 2^{i-1}
+< \frac{2^d}{2^i} \cdot 2^{i-1}
+= 2^{d-1}.
+\]
+Since there are $w \le d$ summands, $C(v) < d \cdot 2^{d-1}$.
+
+For the denominator, let $\delta_d = \{d\log_3 2\} \in (0, \alpha)$ (admissible depth).
+Since $0 < \delta_d < \alpha < 1$, we have $w(d) = d\log_3 2 - \delta_d$, so
+$3^{w(d)} = 2^d \cdot 3^{-\delta_d}$ and $2^d - 3^{w(d)} = 2^d(1 - 3^{-\delta_d})$.
+Set $f(x) = 1 - 3^{-x} - (2/3)x$.  Then $f(0) = 0$ and
+$f(\alpha) = 1 - 3^{-\alpha} - (2/3)\alpha = 1 - \frac{1}{2} - \frac{2}{3}\alpha \approx 0.079 > 0$
+(using $3^{-\alpha} = 3^{-\log_3 2} = 2^{-1} = 1/2$).
+Since $f''(x) = -(\ln 3)^2\,3^{-x} < 0$, $f$ is strictly concave on $[0,\alpha]$.
+A strictly concave function whose values at both endpoints are non-negative is non-negative
+throughout the interval.  Therefore $1 - 3^{-x} \ge (2/3)x$ on $[0,\alpha]$.
+
+A tighter bound also holds: set $g(x) = 1 - 3^{-x} - x\ln 2$.  Then $g(0) = 0$,
+$g(\alpha) = 1/2 - \alpha\ln 2 \approx 0.063 > 0$, and $g''(x) < 0$, so $g \ge 0$ on
+$[0,\alpha]$ by the same concavity argument.  Therefore $1 - 3^{-x} \ge x\ln 2$ on
+$[0,\alpha]$, and in particular $2^d - 3^{w(d)} \ge \delta_d \ln 2 \cdot 2^d$.
+
+Using contractivity $3^w < 2^d$ so $w < d\log_3 2 = \alpha d$:
+\[
+M(d) \le \frac{C(v)}{2^d - 3^w} < \frac{w \cdot 2^{d-1}}{\delta_d \ln 2 \cdot 2^d}
+= \frac{w}{2\,\delta_d \ln 2} < \frac{\alpha d}{2\,\delta_d \ln 2}
+= \frac{d}{2\,\delta_d \ln 3},
+\]
+where the last equality uses $\alpha/\ln 2 = \log_3 2/\log_3 e = 1/\ln 3$.
+
+Baker's theorem gives $\|d\log_3 2\| > d^{-C_B}$ for an effective constant $C_B > 0$,
+where $\|{\cdot}\|$ denotes distance to the nearest integer.
+Since $\|d\log_3 2\| = \min(\delta_d,\, 1-\delta_d) \le \delta_d$, we obtain
+$\delta_d \ge \|d\log_3 2\| > d^{-C_B}$.  Combining:
+\[
+M(d) < \frac{d}{2\,\delta_d\,\ln 3} < \frac{d^{C_B+1}}{2\ln 3} = O(d^{C_B+1}).
+\qedhere
+\]
+\end{proof}
+
+The analytic bound $d/(2\delta_d\ln 3)$ is far from tight as a bound on $M(d)$, but it is
+sufficient: the lattice enumeration confirms it stays below $2.8\times 10^{19}$ for all
+admissible $d \le 10{,}439{,}860{,}590$.  The largest value of the bound over that range is
+$\approx 2.98\times 10^{18}$, attained near $d = 3{,}150{,}694{,}485$ (a factor $9.4$ below
+$2.8\times 10^{19}$); $d = 10{,}439{,}860{,}590$ is itself not a convergent denominator.
+The first exceedance of $2.8\times 10^{19}$ is at $d = 10{,}439{,}860{,}591$ (bound
+$5.16\times 10^{20}$).
+
+\medskip\noindent\textbf{Consequence for failure modes of Collatz.}
+The arithmetic threshold obstruction is excluded throughout the proved region: for any
+prefix $v$ with $m(v) \le 2.8\times 10^{19}$ (any depth) or $|v| \le 10{,}439{,}860{,}590$
+(any $m(v)$), Theorem~B guarantees $H(v) < m(v)$.  Any orbit that does not descend at its
+first contractive prefix must have $m(v) > 2.8\times 10^{19}$ \emph{and}
+$|v| > 10{,}439{,}860{,}590$, which requires $M(|v|) > 2.8\times 10^{19}$.
+
+\medskip\noindent\textbf{Relation to future work (Phase~3).} Addressing the remaining structural
+obstruction -- the survival of parity sequences with no contractive prefix -- requires analyzing
+the 2-adic residues along the mechanical Syracuse sequence via the wrap-digit recurrence and the
+expanding affine skew-product on $\mathbb{T}^1 \times \mathbb{Z}_2$. This is taken up in the
+companion Phase~3 preprint (in preparation).
+
+\section{Reproducibility}\label{sec:repro}
+
+\begin{itemize}
+\item \textbf{Orbit scan} (\texttt{scan\_n.rs}, Rust, \texttt{u128} orbit values): verifies
+$n > H(v_{\tau(n)})$ for all $2 \le n \le 10^{12}$; run time $10{,}202.7$\,s; zero violations.
+Maximum $\tau(n) = 550$ attained at $n = 898{,}696{,}369{,}947$. Prior runs: $[2, 10^{10}]$ in
+91\,s ($\max\tau = 447$) and $[2, 10^{11}]$ in 972.9\,s ($\max\tau = 547$).
+\item \textbf{Proposition 1 certificate} (\texttt{lattice\_prop1\_check.py}): exact lattice
+enumeration certifying $d/(2\delta_d\ln 3) < 2.8\times 10^{19}$ for all admissible
+$d \le 10{,}439{,}860{,}590$ (90-digit mpmath arithmetic; unimodular basis from CF theory;
+self-tested against brute force through depth 302,000).  First failure at
+$d = 10{,}439{,}860{,}591$.  Also certifies first $j$ with bound $\ge 2^{71}$ is
+$j = 114{,}208{,}327{,}604$ (Corollary~\ref{cor:cycles}).
+\item \textbf{Threshold evaluator} (\texttt{fast\_M.py}): evaluates $H(v_d^*)$ for the
+mechanical-word candidate, giving a lower bound on $M(d)$.  Used for empirical comparison
+only; the paper's proofs do not depend on it.
+\item \textbf{Prefix DFS} (\texttt{conjecture\_B.py}, \texttt{conjecture\_B\_tight.py},
+\texttt{conjecture\_B\_minm.py}): exact residue-carrying enumeration verifying $H(v) < m(v)$
+through depth 34.
+\item \textbf{Monte Carlo} (\texttt{tail\_experiment.py}, \texttt{threshold\_sweep.py}):
+$10^7$-sample tail and $\Delta(n)$ sweeps at $n \sim 2^{100}$.
+\end{itemize}
+
+\noindent\textbf{Artifact SHA-256 hashes (first 16 hex digits):}
+\texttt{scan\_n.rs} \texttt{e567bcd6e88e05c9},
+\texttt{M\_convergents.py} \texttt{646c9b5e46b27efc},
+\texttt{M\_crossing\_scan.py} \texttt{b5bebd3b1cffedcc},
+\texttt{extended\_depth\_scan.py} \texttt{e97a8b7d5a9837a1},
+\texttt{fast\_M.py} \texttt{5f593fdb5b44891c}.
+
+All artifacts and scripts are available in the project repository.
+
+\bibliographystyle{plain}
+\bibliography{phase2}
+
+\end{document}
