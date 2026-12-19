@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality ΓÇö Ohene (2027)</title>
+<title>A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality &mdash; Ohene (2027)</title>
 <style>
   :root {
     --ink: #1a1a2e;
@@ -98,17 +98,17 @@
 <header>
   <h1>A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality</h1>
   <div class="byline">
-    <strong>Ohene</strong> ΓÇö Saibon LLC / Pamo Capital Partners &nbsp;┬╖&nbsp; January 2027 &nbsp;┬╖&nbsp; Working Paper / Preprint
+    <strong>Ohene</strong> &mdash; Saibon LLC / Pamo Capital Partners &nbsp;&middot;&nbsp; January 2027 &nbsp;&middot;&nbsp; Working Paper / Preprint
   </div>
 </header>
 
 <div class="abstract">
   We study when the integer descent time of the accelerated Collatz map coincides with
-  its <em>coefficient stopping time</em> &tau;(<em>n</em>) ΓÇö the first depth at which the
+  its <em>coefficient stopping time</em> &tau;(<em>n</em>) &mdash; the first depth at which the
   orbit's parity prefix satisfies 3<sup><em>w</em></sup> &lt; 2<sup><em>d</em></sup>.
   The central result (Theorem&nbsp;B + Corollary&nbsp;1) proves that
-  <em>H</em>(<em>v</em>) &lt; <em>m</em>(<em>v</em>) ΓÇö and therefore
-  <em>t</em><sub>descent</sub>(<em>n</em>) = &tau;(<em>n</em>) ΓÇö holds for every <em>n</em> &ge; 2
+  <em>H</em>(<em>v</em>) &lt; <em>m</em>(<em>v</em>) &mdash; and therefore
+  <em>t</em><sub>descent</sub>(<em>n</em>) = &tau;(<em>n</em>) &mdash; holds for every <em>n</em> &ge; 2
   whose first contractive depth satisfies &tau;(<em>n</em>) &le; 10,439,860,590,
   regardless of the size of <em>n</em>.
   The proof combines an exact lattice enumeration over continued-fraction convergents of
@@ -146,7 +146,7 @@
 <p class="note">
   <span class="phase1 phase-tag">Phase 1</span>
   Earlier working paper (December 2026):
-  <a href="Collatz_Proof_Report.pdf">Collatz_Proof_Report.pdf</a> &nbsp;&middot;&nbsp;
+  <a href="Collatz.pdf">Collatz.pdf</a> &nbsp;&middot;&nbsp;
   <a href="WHITE_PAPER.md">WHITE_PAPER.md</a>
 </p>
 
@@ -157,10 +157,10 @@
 </p>
 <pre><code>git clone https://github.com/sbfxfxai/collatz && cd collatz
 
-# Lattice certificate ΓÇö certifies Theorem B Case 2 and Corollary 2
+# Lattice certificate &mdash; certifies Theorem B Case 2 and Corollary 2
 python lattice_prop1_check.py
 
-# H(v) Γëñ M(|v|) for all minimal contractive prefixes through depth 30
+# H(v) &le; M(|v|) for all minimal contractive prefixes through depth 30
 python verify_H_M_bound.py</code></pre>
 
 <p>Expected output from <code>lattice_prop1_check.py</code>:</p>
@@ -188,7 +188,7 @@ First j with bound &gt;= 2^71: j=114,208,327,604
     <td><code>verify_H_M_bound.py</code></td>
     <td>
       <span class="phase2 phase-tag">Phase 2</span>
-      DFS over all minimal contractive prefixes through depth 30 ΓÇö zero violations of H(v) &le; M(|v|)
+      DFS over all minimal contractive prefixes through depth 30 &mdash; zero violations of H(v) &le; M(|v|)
     </td>
   </tr>
   <tr>
@@ -237,7 +237,7 @@ First j with bound &gt;= 2^71: j=114,208,327,604
 </p>
 
 <footer>
-  &copy; 2027 Ohene ΓÇö Saibon LLC / Pamo Capital Partners. Working paper / preprint.
+  &copy; 2027 Ohene &mdash; Saibon LLC / Pamo Capital Partners. Working paper / preprint.
   &nbsp;&middot;&nbsp;
   <a href="https://github.com/sbfxfxai/collatz">GitHub</a>
   &nbsp;&middot;&nbsp;
@@ -247,3 +247,4 @@ First j with bound &gt;= 2^71: j=114,208,327,604
 </div>
 </body>
 </html>
+
