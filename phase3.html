@@ -3,232 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Collatz Wrap-Digit Obstruction — Ohene (2027)</title>
+<meta http-equiv="refresh" content="8; url=paper3.html">
+<title>Paper 3 has moved — Ohene (2026)</title>
 <style>
-  :root {
-    --ink: #1a1a2e;
-    --muted: #555;
-    --accent: #0f3460;
-    --line: #e3e3e8;
-    --bg: #fafafc;
-    --card: #ffffff;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: Georgia, 'Times New Roman', serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.65;
-  }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
-  header { border-bottom: 2px solid var(--accent); padding-bottom: 24px; margin-bottom: 32px; }
-  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 12px; color: var(--accent); }
-  .byline { color: var(--muted); font-size: 1rem; }
-  .byline strong { color: var(--ink); }
-  h2 { font-size: 1.3rem; color: var(--accent); margin-top: 40px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-  .abstract {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
-    padding: 20px 24px;
-    font-style: italic;
-    color: #333;
-  }
-  .stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
-  .stat {
-    flex: 1 1 200px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 16px 20px;
-    text-align: center;
-  }
-  .stat .num { font-size: 1.5rem; font-weight: bold; color: var(--accent); display: block; }
-  .stat .lbl { font-size: 0.85rem; color: var(--muted); }
-  table { border-collapse: collapse; width: 100%; margin: 16px 0; background: var(--card); }
-  th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; font-size: 0.95rem; }
-  th { background: #f0f0f5; }
-  code, pre {
-    font-family: 'Consolas', 'Courier New', monospace;
-    background: #f0f0f5;
-    border-radius: 4px;
-  }
-  code { padding: 1px 6px; font-size: 0.9em; }
-  pre { padding: 16px 20px; overflow-x: auto; border: 1px solid var(--line); font-size: 0.9em; }
-  a { color: var(--accent); }
-  .dl {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    padding: 10px 22px;
-    border-radius: 6px;
-    font-family: sans-serif;
-    font-size: 0.95rem;
-    margin: 4px 8px 4px 0;
-  }
-  .dl.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
-  .note { color: var(--muted); font-size: 0.9rem; }
-  .series-nav { font-family: sans-serif; font-size: 0.9rem; margin-bottom: 24px; color: var(--muted); }
-  .series-nav a { color: var(--accent); }
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #1a1a2e; background: #fafafc; line-height: 1.65; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+  h1 { font-size: 1.6rem; color: #0f3460; }
+  a { color: #0f3460; }
+  .note { color: #555; font-size: 0.95rem; }
 </style>
 </head>
 <body>
 <div class="wrap">
-
-<div class="series-nav">
-  <a href="index.html">&larr; Phase 1: Exact Affine Certificates (Dec 2026)</a>
-  &nbsp;&middot;&nbsp;
-  <a href="phase2.html">&larr; Phase 2: Verified-Region Theorem (Jan 2027)</a>
-</div>
-
-<header>
-  <h1>The Collatz Wrap-Digit Obstruction:<br>
-  Reduction to Pointwise Equidistribution on
-  &#x1D54B;&sup1; &times; &#x2124;&sub2;&times; &times; &#x2124;&sub2;</h1>
-  <div class="byline">
-    <strong>Ohene</strong> &mdash; Saibon LLC / Pamo Capital Partners &middot; January 2027 &middot; Working Paper / Preprint
-  </div>
-</header>
-
-<div class="abstract">
-  This is the third paper in the series. Phase&nbsp;1 established exact affine certificates
-  and the descent-threshold identity. Phase&nbsp;2 proved the arithmetic obstruction
-  H(v) &ge; m(v) is absent within a large verified region.
-  This paper attacks the remaining open problem: proving every orbit eventually reaches
-  a coefficient-contractive prefix.
-  <br><br>
-  We introduce <em>wrap digits</em> c<sub>s</sub>, parameter-free integers measuring how
-  3-adic path residues R<sub>s</sub> wrap around their modulus. We prove that any positive
-  integer realizing a valuation sequence forces c<sub>s</sub> = 0 eventually
-  (Universal Wrap-Digit Obstruction). For the mechanical ground state, we lift the dynamics
-  to an autonomous skew-product over a provably uniquely ergodic base, prove a
-  Graph-Support Dichotomy, and show that joint equidistribution of
-  (&theta;<sub>s</sub>, R<sub>s</sub> mod 2<sup>k</sup>) implies c<sub>s</sub> &ge; 1
-  infinitely often &mdash; ruling out the ground-state integer. The conductor-lifting
-  obstruction explains why finite-state methods cannot close this problem.
-</div>
-
-<h2>Key Results at a Glance</h2>
-<div class="stats">
-  <div class="stat">
-    <span class="num">c<sub>s</sub> &ge; 0</span>
-    <span class="lbl">wrap digits are non-negative (Lemma 3.3)</span>
-  </div>
-  <div class="stat">
-    <span class="num">c<sub>s</sub> &rarr; 0</span>
-    <span class="lbl">must vanish for genuine integer orbits (Theorem 3.5)</span>
-  </div>
-  <div class="stat">
-    <span class="num">density 0.354</span>
-    <span class="lbl">c<sub>s</sub> = 0 under equidistribution (predicted); observed 0.360</span>
-  </div>
-  <div class="stat">
-    <span class="num">1/&radic;N</span>
-    <span class="lbl">Fourier decay at random level through k = 40, d = 3</span>
-  </div>
-</div>
-
-<h2>Downloads</h2>
-<p>
-  <a class="dl" href="phase3.pdf">Read the Paper (PDF)</a>
-  <a class="dl secondary" href="https://github.com/sbfxfxai/collatz">GitHub Repository</a>
-</p>
-
-<h2>The Three-Problem Reduction Chain</h2>
-<table>
-  <tr>
-    <th>Problem</th><th>Statement</th><th>Status</th><th>Tool</th>
-  </tr>
-  <tr>
-    <td>3</td>
-    <td>H(v) &lt; m(v) in verified region</td>
-    <td><strong>Proved</strong> (Phase&nbsp;2)</td>
-    <td>Lattice enumeration</td>
-  </tr>
-  <tr>
-    <td>1</td>
-    <td>Ground state x* &notin; &#x2124;<sub>&gt;0</sub></td>
-    <td>Conditional on Conjecture 6.2</td>
-    <td>Skew-product + equidistribution</td>
-  </tr>
-  <tr>
-    <td>2</td>
-    <td>&tau;(n) &lt; &infin; for all n (eventual contractivity)</td>
-    <td><strong>Open</strong></td>
-    <td>Uniform wrap-digit nonvanishing</td>
-  </tr>
-  <tr style="background:#f0f4ff;">
-    <td colspan="2"><strong>Collatz conjecture</strong></td>
-    <td><strong>Open</strong></td>
-    <td>Problems 2 + 3 together</td>
-  </tr>
-</table>
-
-<h2>Main Theorems</h2>
-<table>
-  <tr><th>Result</th><th>What it says</th></tr>
-  <tr>
-    <td>Theorem 3.5 (Universal Wrap-Digit Obstruction)</td>
-    <td>Any y<sub>1</sub> &isin; &#x2124;<sub>&gt;0</sub> realizing a valuation sequence forces
-        c<sub>s</sub> = 0 for all large s. The sequence y<sub>1</sub><sup>(s)</sup> is
-        non-decreasing and bounded, with increments 2<sup>A<sub>s&minus;1</sub></sup> c<sub>s</sub>.</td>
-  </tr>
-  <tr>
-    <td>Proposition 5.1 (Unique Ergodicity)</td>
-    <td>The base map (&theta;, &zeta;) &rarr; (&theta; + log<sub>2</sub>3, 3&zeta;) on
-        &#x1D54B;&sup1; &times; &#x2124;<sub>2</sub> is uniquely ergodic.</td>
-  </tr>
-  <tr>
-    <td>Theorem 5.2 (Graph-Support Dichotomy)</td>
-    <td>If c<sub>s</sub> = 0 eventually, the orbit lies on an invariant graph
-        R = g(&theta;) of Haar measure zero.</td>
-  </tr>
-  <tr>
-    <td>Proposition 5.3 (Conductor Lifting)</td>
-    <td>Computing R<sub>s+1</sub> mod 2<sup>K</sup> requires R<sub>s</sub> mod
-        2<sup>K + a<sub>s+1</sub></sup>; precision grows by ~1.585 bits per step.
-        No finite quotient &#x2124;/2<sup>K</sup>&#x2124; is invariant.</td>
-  </tr>
-  <tr>
-    <td>Theorem 6.1 (Equidistribution &rArr; Wrap Nonvanishing)</td>
-    <td>If (&theta;<sub>s</sub>, R<sub>s</sub> mod 2<sup>k</sup>) equidistributes for every k,
-        then c<sub>s</sub> &ge; 1 infinitely often and x* &notin; &#x2124;<sub>&gt;0</sub>.</td>
-  </tr>
-</table>
-
-<h2>Empirical Evidence</h2>
-<p>All experiments use the fast recurrence (Remark 7.1; runs at 10<sup>5</sup> steps/sec):</p>
-<pre><code># For a_s = 1:  c_s = (R_{s-1} + 1) mod 2
-# For a_s = 2:  c_s = (-1)^(s+1) * (3*R_{s-1} + 1) mod 4
-# Then: R_s = (3*R_{s-1} + 1 + c_s * 3^s) / 2^{a_s}</code></pre>
-<ul>
-  <li>Wrap-digit density c<sub>s</sub> = 0: observed <strong>0.360</strong> vs predicted 0.354 under equidistribution</li>
-  <li>Max Fourier peak |S<sub>N</sub>(h,k)| at k = 20: <strong>0.01126</strong> vs benchmark &radic;(ln(2<sup>19</sup>)/N) = 0.01148</li>
-  <li>van der Corput differences d &le; 3, k &le; 40: all character sums at 1/&radic;N level</li>
-  <li>Real-valued shadow u<sub>s</sub> = R<sub>s</sub>/3<sup>s</sup>: Weyl sum 0.0153 at N = 10<sup>4</sup> (consistent with uniform)</li>
-</ul>
-
-<h2>What This Paper Does Not Prove</h2>
-<p>
-  Theorem 6.1 rules out the ground-state integer (Problem&nbsp;1) conditional on
-  Conjecture&nbsp;6.2 (equidistribution). Problem&nbsp;2 (every orbit eventually contracts)
-  requires the uniform-over-all-sequences version, which is strictly stronger.
-  Neither result proves the Collatz conjecture.
-  The verified-region result of Phase&nbsp;2 (Problem&nbsp;3) is an independent prerequisite;
-  it covers &tau;(n) &le; 10,439,860,590 but not the full range.
-</p>
-
-<footer>
-  &copy; 2027 Ohene &mdash; Saibon LLC / Pamo Capital Partners. Working paper / preprint.
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/sbfxfxai/collatz">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="CITATION.cff">CITATION.cff</a>
-</footer>
-
+  <h1>This page has been replaced</h1>
+  <p>
+    The earlier Phase 3 draft has been superseded by Version 2 of Paper 3,
+    <a href="paper3.html">The Collatz Wrap-Digit Obstruction and the Ground-State Problem</a>
+    (you will be redirected in a few seconds).
+  </p>
+  <p class="note">
+    What changed: the claim that the ground-state exclusion is conditional on an equidistribution conjecture is replaced by an
+    unconditional proof via Paper 4 (Theorems A and B); the &ldquo;graph-support dichotomy&rdquo;, which was not proved, is no longer
+    claimed; and a misstated parity rule for the wrap digit when a<sub>s</sub> = 1 is corrected. See the changelog in
+    <a href="paper3.pdf">the paper</a>. Neither version proves the Collatz conjecture.
+  </p>
+  <p class="note">Series: <a href="index.html">Paper 1</a> &middot; <a href="phase2.html">Paper 2</a> &middot; <a href="paper3.html">Paper 3</a> &middot; <a href="paper4.html">Paper 4</a></p>
 </div>
 </body>
 </html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bounded Discrepancy, the Window Lemma and the Surviving Frontier of the Collatz Problem — Ohene (2026)</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --muted: #555;
+    --accent: #0f3460;
+    --line: #e3e3e8;
+    --bg: #fafafc;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 12px; color: var(--accent); }
+  .byline { color: var(--muted); font-size: 1rem; }
+  .byline strong { color: var(--ink); }
+  h2 { font-size: 1.3rem; color: var(--accent); margin-top: 40px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .abstract {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    font-style: italic;
+    color: #333;
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+  .stat {
+    flex: 1 1 200px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.4rem; font-weight: bold; color: var(--accent); display: block; }
+  .stat .lbl { font-size: 0.85rem; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; font-size: 0.95rem; vertical-align: top; }
+  th { background: #f0f0f5; }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #f0f0f5;
+    border-radius: 4px;
+  }
+  code { padding: 1px 6px; font-size: 0.9em; }
+  pre { padding: 16px 20px; overflow-x: auto; border: 1px solid var(--line); }
+  a { color: var(--accent); }
+  a:hover { text-decoration: none; }
+  .dl {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    margin: 4px 8px 4px 0;
+  }
+  .dl.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Bounded Discrepancy, the Window Lemma and the Surviving Frontier of the Collatz Problem</h1>
+  <div class="byline">
+    <strong>Ohene</strong> — Pamo Capital Partners &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; Paper 4 of 4 &nbsp;·&nbsp; Working Paper / Preprint
+  </div>
+</header>
+
+<div class="abstract">
+  For an odd <em>N</em> let <em>a<sub>s</sub></em> = v<sub>2</sub>(3<em>n<sub>s</sub></em>+1) be the Syracuse
+  valuations of its orbit, <em>A</em>(<em>s</em>) = <em>a</em><sub>0</sub>+&hellip;+<em>a</em><sub><em>s</em>&minus;1</sub>,
+  &mu; = log<sub>2</sub>3 and <em>D</em>(<em>s</em>) = <em>A</em>(<em>s</em>) &minus; <em>s</em>&mu;.
+  Proved: no positive integer has |<em>D</em>(<em>s</em>)| &le; <em>W</em> for all <em>s</em>
+  (a 3-adic window-counting argument whose exponential gap is ln 3 &minus; &phi;(&mu;) = 0.0549794728,
+  a relative entropy); consequently no positive integer realises the Beatty word
+  <em>A</em>(<em>s</em>) = &lfloor;<em>s</em>&mu;&rfloor;. A descent criterion is also proved. As a consequence of it and
+  Ba&rcaron;ina&rsquo;s verification of all <em>n</em> &lt; 2<sup>71</sup>, the paper re-derives a size bound for a nontrivial
+  cycle; this is a reproof of a weaker known bound (Hercher&rsquo;s is stronger), not a new result. Two statements remain open
+  (Targets 1 and 2), and so does &tau;(<em>n</em>) &lt; &infin; for every <em>n</em>. The Collatz conjecture is not proved here.
+</div>
+
+<h2>Key Results at a Glance</h2>
+<div class="stats">
+  <div class="stat"><span class="num">0.0549794728</span><span class="lbl">entropy gap ln 3 &minus; &phi;(&mu;), nats per step (a relative entropy)</span></div>
+  <div class="stat"><span class="num">|D(s)| &le; W</span><span class="lbl">impossible for every positive integer (Theorem A)</span></div>
+  <div class="stat"><span class="num">c* = 0.0105889557</span><span class="lbl">slow-growth constant; adds nothing at computable sizes (vacuous below <em>s</em> &approx; 2<sup>94</sup>)</span></div>
+  <div class="stat"><span class="num">Beatty word</span><span class="lbl">not realised by any positive integer (Theorem B)</span></div>
+</div>
+
+<h2>Downloads</h2>
+<p>
+  <a class="dl" href="paper4.pdf">Read the Paper (PDF)</a>
+  <a class="dl secondary" href="paper3.html">Paper 3: Wrap Digits</a>
+  <a class="dl secondary" href="phase2.html">Paper 2</a>
+  <a class="dl secondary" href="index.html">Paper 1</a>
+  <a class="dl secondary" href="https://github.com/sbfxfxai/collatz">GitHub Repository</a>
+</p>
+
+<h2>What Is Proved</h2>
+<table>
+  <tr><th>Result</th><th>Status</th></tr>
+  <tr><td>Exact formula and window lemma: the last <em>i</em> valuations of an orbit determine <em>n<sub>s</sub></em> mod 3<sup><em>i</em></sup></td><td>Proved</td></tr>
+  <tr><td>Theorem A: no positive integer has |<em>D</em>(<em>s</em>)| &le; <em>W</em> for all <em>s</em></td><td>Proved</td></tr>
+  <tr><td>Theorem B: no positive integer realises the Beatty word <em>A</em>(<em>s</em>) = &lfloor;<em>s</em>&mu;&rfloor;</td><td>Proved</td></tr>
+  <tr><td>Entropy gap is a relative entropy (Prop. 3.4)</td><td>Proved; constant computational</td></tr>
+  <tr><td>Slow growth: |<em>D</em>(<em>s</em>)| &le; <em>c</em> log<sub>2</sub> <em>s</em> + <em>B</em> for <em>c</em> &lt; <em>c</em>* = 0.0105889557; one-sided, <em>c</em> &lt; 2<em>c</em>* = 0.0211779</td><td>Proved; constants computational; vacuous below <em>s</em> &approx; 2<sup>94</sup></td></tr>
+  <tr><td>Return times: orbits with <em>D</em> &le; 0 returning to a fixed band with upper density above 1/2, or with short gaps, are excluded</td><td>Proved</td></tr>
+  <tr><td>If the parity word of a positive integer is eventually periodic, the orbit is eventually a cycle and 2<sup><em>k</em></sup> &gt; 3<sup><em>m</em></sup></td><td>Proved</td></tr>
+  <tr><td>Descent criterion: <em>n</em><sub>&sigma;</sub> &lt; <em>N</em> for <em>N</em> &ge; &sigma;/(3(2<sup><em>d</em>(&sigma;)</sup>&minus;1))</td><td>Proved</td></tr>
+  <tr><td>Cycle criterion: a nontrivial cycle exists iff <em>D</em> = 2<sup><em>k</em></sup> &minus; 3<sup><em>m</em></sup> &gt; 0 and <em>D</em> divides <em>K<sub>m</sub></em>(<em>w</em>) with quotient &gt; 1</td><td>Proved</td></tr>
+  <tr><td>Cycle-size consequence (below)</td><td>Proved given Ba&rcaron;ina&rsquo;s 2<sup>71</sup>; a reproof of a weaker known bound, not a new result</td></tr>
+  <tr><td>Cycle identities, cofactor system, two-visit identity</td><td>Proved; exact reformulations only</td></tr>
+  <tr><td>Target 1, Target 2</td><td><strong>Open</strong></td></tr>
+</table>
+
+<h2>The Counting Idea, and Its Limit</h2>
+<p>
+  The number of parity windows of length <em>i</em> compatible with bounded discrepancy grows like
+  e<sup><em>i</em>&phi;(&mu;)</sup>, while an orbit of bounded discrepancy would supply about 3<sup><em>i</em></sup> pairwise
+  distinct windows (its values below 3<sup><em>i</em></sup> are distinct, and each window fixes the value mod 3<sup><em>i</em></sup>).
+  The per-step gap ln 3 &minus; &phi;(&mu;) equals the Kullback&ndash;Leibler divergence between the
+  halving-count distribution forced by average &mu; &approx; 1.585 and the fair-coin geometric one
+  (average 2). This describes ensembles and says nothing about the word of a fixed integer. In the proof, the
+  count of distinct windows eventually exceeds the number of windows that fit, which is the contradiction.
+</p>
+<p>
+  The logarithmic extension (<em>c</em> &lt; <em>c</em>*) adds nothing at any computable size, because
+  <em>c</em> log<sub>2</sub> <em>s</em> stays below 1 until <em>s</em> &approx; 2<sup>94</sup>. The paper says so itself (Remark 3.6).
+</p>
+
+<h2>A Cycle-Size Consequence (a Reproof of a Weaker Known Bound)</h2>
+<table>
+  <tr><th>Verified range <em>N</em><sub>0</sub></th><th>Halvings <em>k</em> &ge;</th><th>Odd steps <em>m</em> &ge;</th><th>Status</th></tr>
+  <tr><td>2<sup>71</sup> (Ba&rcaron;ina)</td><td>114,208,327,604</td><td>72,057,431,991</td><td><strong>Unconditional</strong> given the verified range</td></tr>
+</table>
+<p class="note">
+  This follows from the descent criterion and a verified range; it is included as a consistency check.
+  Larger verified ranges would give larger values (the paper tabulates them), but those rows are
+  hypothetical and are not claimed. It is <strong>a reproof of a weaker bound, not a new result</strong>: Hercher
+  (J. Integer Sequences 26, 2023, Cor. 29) proves that if every integer up to 3&middot;2<sup>69</sup> reaches the trivial cycle, then every
+  nontrivial cycle has more than 1.375&times;10<sup>11</sup> odd elements. Ba&rcaron;ina&rsquo;s range covers 3&middot;2<sup>69</sup>, so this is stronger than the
+  7.2&times;10<sup>10</sup> odd steps above, which is the size of the unconditional bound listed in his Table 1. Hercher&rsquo;s <em>m</em> &le; 91
+  counts circuits, not odd steps; the three counts (circuits, odd elements, halvings) differ.
+  The numbers come from an interval-arithmetic enumeration (<code>cutoff_certified.py</code>) and are trusted
+  modulo the <code>mpmath</code> interval library; the certificate is not a formally verified proof.
+</p>
+
+<h2>Verification</h2>
+<ul>
+  <li><code>cutoff_certified.py</code> &mdash; interval-arithmetic cycle-cutoff enumeration (160 digits, outward rounding)</li>
+  <li><code>lattice_lemma_check.py</code> &mdash; compares the search with a direct scan of every depth in every interval with <em>q<sub>k</sub></em> &le; 2&middot;10<sup>4</sup></li>
+  <li><code>cycle_criterion_check.py</code> &mdash; cycle criterion on all words with <em>k</em> &le; 20, <em>m</em> &le; 12</li>
+  <li>Python 3, exact integer arithmetic; scripts in the source repository.</li>
+</ul>
+
+<h2>What Remains Open</h2>
+<p>
+  <strong>Target 1 (cycles).</strong> (2<sup><em>k</em></sup> &minus; 3<sup><em>m</em></sup>) &nmid; <em>K<sub>m</sub></em>(<em>w</em>)
+  for every admissible word <em>w</em> and every <em>k</em> &ge; 114,208,327,604. The size bound is the one derived in the
+  paper; the separate fact that a cycle must have at least 92 circuits is Hercher&rsquo;s theorem, not a result of this paper.
+</p>
+<p>
+  <strong>Target 2 (descent bound).</strong> Show that &sigma;<sub><em>T</em></sub>(<em>N</em>) &le; <em>S</em>*(<em>N</em>) for every odd
+  <em>N</em> &ge; 2<sup>71</sup>. This is a sufficient condition for descent, stated as a quantitative bound and not as finiteness of the
+  stopping time. Its failure means &sigma;<sub><em>T</em></sub>(<em>N</em>) &gt; <em>S</em>*(<em>N</em>), finite or infinite. In the infinite case
+  <em>D</em>(<em>s</em>) &le; 0 for all <em>s</em> and the orbit must leave every band |<em>D</em>| &le; <em>c</em> log<sub>2</sub> <em>s</em> + <em>B</em>
+  (<em>c</em> &lt; 2<em>c</em>*) with sparse returns to every fixed band. A typical random walk would sit far outside the
+  proved range.
+</p>
+<p>
+  About twenty approaches to these two statements are recorded in the paper with the point where each stops.
+  No route is known. This paper does not exclude every nontrivial cycle and does not prove finite stopping time
+  for every positive integer. <strong>The Collatz conjecture is not proved here.</strong>
+</p>
+
+<footer>
+  &copy; 2026 Ohene &mdash; Pamo Capital Partners. Working paper / preprint.
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/sbfxfxai/collatz">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="CITATION.cff">CITATION.cff</a>
+</footer>
+
+</div>
+</body>
+</html>

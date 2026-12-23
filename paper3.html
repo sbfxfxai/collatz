@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Collatz Wrap-Digit Obstruction and the Ground-State Problem — Ohene (2026)</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --muted: #555;
+    --accent: #0f3460;
+    --line: #e3e3e8;
+    --bg: #fafafc;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 12px; color: var(--accent); }
+  .byline { color: var(--muted); font-size: 1rem; }
+  .byline strong { color: var(--ink); }
+  h2 { font-size: 1.3rem; color: var(--accent); margin-top: 40px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .abstract {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    font-style: italic;
+    color: #333;
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+  .stat {
+    flex: 1 1 200px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.4rem; font-weight: bold; color: var(--accent); display: block; }
+  .stat .lbl { font-size: 0.85rem; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; font-size: 0.95rem; vertical-align: top; }
+  th { background: #f0f0f5; }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #f0f0f5;
+    border-radius: 4px;
+  }
+  code { padding: 1px 6px; font-size: 0.9em; }
+  pre { padding: 16px 20px; overflow-x: auto; border: 1px solid var(--line); }
+  a { color: var(--accent); }
+  a:hover { text-decoration: none; }
+  .dl {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    margin: 4px 8px 4px 0;
+  }
+  .dl.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>The Collatz Wrap-Digit Obstruction and the Ground-State Problem</h1>
+  <div class="byline">
+    <strong>Ohene</strong> — Pamo Capital Partners &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; Paper 3 of 4, Version 2 &nbsp;·&nbsp; Working Paper / Preprint
+  </div>
+</header>
+
+<div class="abstract">
+  For an odd orbit with Syracuse valuations <em>a<sub>r</sub></em> = v<sub>2</sub>(3<em>y<sub>r</sub></em>+1), partial sums
+  <em>A<sub>s</sub></em> and &mu; = log<sub>2</sub>3, we study the integer <em>wrap digits</em> <em>c<sub>s</sub></em> &ge; 0, defined from the
+  3-adic residues <em>R<sub>s</sub></em> &equiv; 2<sup>&minus;<em>A<sub>s</sub></em></sup><em>K<sub>s</sub></em> (mod 3<sup><em>s</em></sup>).
+  A word is realised by a positive integer exactly when its wrap digits are eventually zero, so the
+  question of whether an orbit exists becomes a question about the 2-adic ground state <em>x</em>* of the word.
+  Using Theorems A and B of Paper 4, the extremal mechanical (Beatty) word is shown not to be realised.
+  The general statement, finite stopping time for every <em>n</em> (Level 2), is shown to be equivalent to
+  &ldquo;<em>c<sub>s</sub></em> &ge; 1 infinitely often for every survival word&rdquo;, a reformulation and not progress.
+  The Collatz conjecture is not proved here.
+</div>
+
+<h2>Key Results at a Glance</h2>
+<div class="stats">
+  <div class="stat"><span class="num">c<sub>s</sub> = 0 eventually</span><span class="lbl">&hArr; <em>x</em>* &isin; &#x2124;<sub>&gt;0</sub> &hArr; a positive integer realises the word</span></div>
+  <div class="stat"><span class="num">Beatty word</span><span class="lbl"><em>x</em>* &notin; &#x2124;<sub>&gt;0</sub>, and <em>c<sub>s</sub></em> &ge; 1 infinitely often (via Paper 4)</span></div>
+  <div class="stat"><span class="num">0.360</span><span class="lbl">observed density of {c<sub>s</sub> = 0}, <em>s</em> &le; 10<sup>4</sup>; equidistribution would give (3 &minus; &mu;)/4 &approx; 0.354</span></div>
+  <div class="stat"><span class="num">Level 2</span><span class="lbl">equivalent to <em>c<sub>s</sub></em> &ge; 1 i.o. for every survival word (reformulation)</span></div>
+</div>
+
+<h2>Downloads</h2>
+<p>
+  <a class="dl" href="paper3.pdf">Read the Paper (PDF)</a>
+  <a class="dl secondary" href="paper4.html">Paper 4: Bounded Discrepancy</a>
+  <a class="dl secondary" href="phase2.html">Paper 2</a>
+  <a class="dl secondary" href="index.html">Paper 1</a>
+  <a class="dl secondary" href="https://github.com/sbfxfxai/collatz">GitHub Repository</a>
+</p>
+<p class="note">
+  Version 2 replaces the earlier Phase 3 draft (formerly <code>phase3.html</code>). Statements in that draft that are not
+  proved, for example the graph-support dichotomy, are not made in this version; the paper&rsquo;s changelog lists every change.
+</p>
+
+<h2>Wrap Digits</h2>
+<p>
+  With <em>K<sub>s</sub></em> = &Sigma;<sub><em>r</em>=1</sub><sup><em>s</em></sup> 3<sup><em>s</em>&minus;<em>r</em></sup>2<sup><em>A</em><sub><em>r</em>&minus;1</sub></sup>
+  and <em>R<sub>s</sub></em> = (2<sup>&minus;<em>A<sub>s</sub></em></sup><em>K<sub>s</sub></em> mod 3<sup><em>s</em></sup>) in [0, 3<sup><em>s</em></sup>), the wrap digit <em>c<sub>s</sub></em> is the integer with
+</p>
+<pre><code>2^{a_s} R_s = 3 R_{s-1} + 1 + c_s 3^s,    0 &lt;= c_s &lt; 2^{a_s}</code></pre>
+<p>
+  It is the carry that appears when the 3-adic residue is lifted from one scale to the next. It is also exactly the
+  <em>a<sub>s</sub></em>-bit block of the binary expansion of the 2-adic ground state <em>x</em>* at bit positions
+  [<em>A</em><sub><em>s</em>&minus;1</sub>, <em>A<sub>s</sub></em>). This follows from <em>y</em><sup>(<em>s</em>)</sup> = <em>x</em>* mod 2<sup><em>A<sub>s</sub></em></sup>
+  and <em>y</em><sup>(<em>s</em>)</sup> &minus; <em>y</em><sup>(<em>s</em>&minus;1)</sup> = 2<sup><em>A</em><sub><em>s</em>&minus;1</sub></sup><em>c<sub>s</sub></em>
+  with 0 &le; <em>c<sub>s</sub></em> &lt; 2<sup><em>a<sub>s</sub></em></sup>.
+</p>
+<p>
+  Read this way, &ldquo;<em>c<sub>s</sub></em> = 0 eventually &hArr; <em>x</em>* is a positive integer&rdquo; says that <em>x</em>* is a non-negative integer
+  exactly when its binary expansion terminates. The statement that a positive integer realises the word is the known
+  Bernstein&ndash;Lagarias conjugacy, and the series for <em>x</em>* is the Terras series. Paper 3 cites Terras (1976), Bernstein (1994),
+  Bernstein&ndash;Lagarias (1996) and Lagarias (1985); the new content is the integer bookkeeping and the use of Paper 4 for the mechanical word.
+</p>
+
+<h2>What Is Proved</h2>
+<table>
+  <tr><th>Result</th><th>Status</th></tr>
+  <tr><td>&tau;(<em>n</em>) = &lceil;&sigma;(<em>n</em>)&mu;&rceil;; survival &hArr; <em>A<sub>s</sub></em> &le; &lfloor;<em>s</em>&mu;&rfloor;</td><td>Proved</td></tr>
+  <tr><td><em>y</em><sup>(<em>s</em>)</sup> = <em>x</em>* mod 2<sup><em>A<sub>s</sub></em></sup>; the wrap identity</td><td>Proved</td></tr>
+  <tr><td><em>c<sub>s</sub></em> = 0 eventually &hArr; <em>x</em>* &isin; &#x2124;<sub>&gt;0</sub> &hArr; a realiser exists</td><td>Proved; the realiser statement is the known Bernstein&ndash;Lagarias conjugacy</td></tr>
+  <tr><td>Level 2 &hArr; <em>c<sub>s</sub></em> &ge; 1 infinitely often for every survival word</td><td>Proved; a reformulation</td></tr>
+  <tr><td>Mechanical (Beatty) word: <em>x</em>* &notin; &#x2124;<sub>&gt;0</sub>, <em>c<sub>s</sub></em> &ge; 1 i.o.</td><td><strong>Proved</strong>, via Paper 4 Theorems A and B</td></tr>
+  <tr><td>Exact 2-adic formula; <em>h</em>-step unrolling; conductor lifting obstruction to finite-state methods</td><td>Proved</td></tr>
+  <tr><td>Unique ergodicity of the base map</td><td>Proved</td></tr>
+  <tr><td>Level 2 and Conjecture B of Paper 2 together imply the Collatz conjecture</td><td>Proved</td></tr>
+  <tr><td>Equidistribution of (&theta;<sub>s</sub>, <em>R<sub>s</sub></em> mod 2<sup><em>k</em></sup>) &rArr; density (3 &minus; &mu;)/4 for {<em>c<sub>s</sub></em> = 0}</td><td>Proved, conditional on equidistribution</td></tr>
+  <tr><td>Wrap Lemma (conjecture)</td><td>Open; empirical support</td></tr>
+  <tr><td>Level 2 for survival words other than the mechanical one</td><td><strong>Open</strong></td></tr>
+</table>
+
+<h2>The Series</h2>
+<table>
+  <tr><th>Paper</th><th>Contribution</th><th>Level</th></tr>
+  <tr><td><a href="index.html">1</a></td><td>Exact affine certificates, thresholds, finite-depth descent</td><td>none (tool)</td></tr>
+  <tr><td><a href="phase2.html">2</a></td><td>H(v) &lt; m(v) on an explicit region</td><td>Level 1 (partial)</td></tr>
+  <tr><td>3</td><td>Level 2 as a wrap-digit statement; mechanical word closed</td><td>Level 2 (reformulation)</td></tr>
+  <tr><td><a href="paper4.html">4</a></td><td>Bounded and slowly growing discrepancy excluded; descent criterion (and, given Ba&rcaron;ina&rsquo;s verification to 2<sup>71</sup>, a reproof of a weaker known cycle-size bound, <em>k</em> &ge; 114,208,327,604)</td><td>Level 2 (partial)</td></tr>
+</table>
+<p class="note">All four papers leave Level 2, and hence Level 3 (universal convergence to 1), open.</p>
+
+<h2>Empirical Evidence</h2>
+<ul>
+  <li>Density of {<em>c<sub>s</sub></em> = 0}: 0.360 observed for <em>s</em> &le; 10<sup>4</sup>, against (3 &minus; &mu;)/4 &approx; 0.354 predicted under equidistribution.</li>
+  <li>This evidence is empirical. The prediction depends on an equidistribution statement that is not proved.</li>
+</ul>
+
+<h2>What This Paper Does Not Prove</h2>
+<p>
+  It does not prove finite stopping time for every positive integer. Level 2 is open for every survival word other than
+  the mechanical one, and the equivalence with &ldquo;<em>c<sub>s</sub></em> &ge; 1 infinitely often&rdquo; restates the problem in new
+  coordinates without new leverage. The conductor-lifting obstruction explains why finite-state methods cannot close it.
+  <strong>The Collatz conjecture is not proved here.</strong>
+</p>
+
+<footer>
+  &copy; 2026 Ohene &mdash; Pamo Capital Partners. Working paper / preprint.
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/sbfxfxai/collatz">GitHub</a>
+  &nbsp;&middot;&nbsp;
+  <a href="CITATION.cff">CITATION.cff</a>
+</footer>
+
+</div>
+</body>
+</html>
