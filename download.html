@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Collatz orbit stays in balance forever &mdash; free PDF</title>
+<meta name="description" content="Paper 4 of a four-paper series: no positive integer has bounded discrepancy, with an exact entropy gap of 0.0549794728. Free PDF, no sign-up. Not a proof of the Collatz conjecture.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="No Collatz orbit stays in balance forever">
+<meta property="og:description" content="Bounded discrepancy is impossible for every positive integer, with an exact entropy gap of 0.0549794728. Free PDF, open code.">
+<meta property="og:url" content="https://sbfxfxai.github.io/collatz/download.html">
+<style>
+  :root {
+    --navy: #0b1730;
+    --navy-2: #12254a;
+    --ink: #1a1a2e;
+    --muted: #55586a;
+    --amber: #ffb020;
+    --amber-dark: #e89a00;
+    --line: #e3e3e8;
+    --bg: #fafafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  .hero {
+    background: radial-gradient(1200px 500px at 80% -10%, #1d3b78 0%, transparent 60%), var(--navy);
+    color: #fff;
+    padding: 72px 24px 80px;
+    text-align: center;
+  }
+  .hero .inner { max-width: 760px; margin: 0 auto; }
+  .eyebrow {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .78rem;
+    color: #9fb4e6;
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    line-height: 1.12;
+    margin: 0 0 20px;
+    font-weight: 700;
+  }
+  .sub {
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    color: #dbe4fb;
+    margin: 0 auto 36px;
+    max-width: 640px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--amber);
+    color: #1b1300;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    padding: 18px 38px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(255, 176, 32, .35);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .cta:hover { background: var(--amber-dark); transform: translateY(-1px); }
+  .cta:focus-visible, .alt:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .meta {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: .9rem;
+    color: #b7c5ee;
+    margin-top: 16px;
+  }
+  .alt-row { margin-top: 28px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: .95rem; }
+  .alt-row a { color: #fff; margin: 0 10px; }
+  main { max-width: 820px; margin: 0 auto; padding: 56px 24px 24px; }
+  h2 { font-size: 1.5rem; color: var(--navy-2); margin: 0 0 20px; }
+  .points { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 16px; }
+  .points li {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--amber);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+  .points strong { color: var(--navy-2); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 0 0 40px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; text-align: center; }
+  .stat .num { display: block; font-size: 1.5rem; font-weight: 700; color: var(--navy-2); }
+  .stat .lbl { font-size: .88rem; color: var(--muted); }
+  .honest {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 22px;
+    color: var(--muted);
+    font-size: .98rem;
+  }
+  .bottom { text-align: center; padding: 40px 24px 8px; }
+  footer { max-width: 820px; margin: 0 auto; padding: 24px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); text-align: center; }
+  footer a { color: var(--navy-2); }
+  @media (prefers-reduced-motion: reduce) { .cta { transition: none; } .cta:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="inner">
+    <p class="eyebrow">Paper 4 of 4 &middot; Free PDF &middot; No sign-up</p>
+    <h1>No integer&rsquo;s Collatz orbit can stay in balance forever.</h1>
+    <p class="sub">
+      For every positive integer, the gap between its halving count and <em>s</em>&middot;log<sub>2</sub>3 is unbounded.
+      The counting gap behind it is exact, 0.0549794728, and the paper pins down what still stands between this and the full conjecture.
+    </p>
+    <a class="cta" href="paper4.pdf" download>Download the paper (PDF)</a>
+    <div class="meta">12 pages &middot; 0.4 MB &middot; Ohene, Pamo Capital Partners &middot; December 2026</div>
+    <div class="alt-row">
+      <a href="paper3.pdf" download>Also: Paper 3, wrap digits (PDF)</a> &middot;
+      <a href="paper4.html">Read online</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <h2>What you get</h2>
+  <ul class="points">
+    <li><strong>A theorem for every integer.</strong> No positive integer has bounded discrepancy <em>D</em>(<em>s</em>) = <em>A</em>(<em>s</em>) &minus; <em>s</em>&middot;log<sub>2</sub>3, and the extremal Beatty orbit is excluded.</li>
+    <li><strong>An exact gap, not an estimate.</strong> The window count behind it has exponential gap ln&nbsp;3 &minus; &phi;(&mu;) = 0.0549794728, which equals a relative entropy.</li>
+    <li><strong>A cycle-size consequence.</strong> Given Ba&rcaron;ina&rsquo;s verification to 2<sup>71</sup>, any nontrivial cycle has at least 114,208,327,604 halvings. The paper labels this a reproof of a weaker known bound.</li>
+    <li><strong>A map of what is left.</strong> Two precisely stated open targets, and about twenty routes that fail, each with the reason.</li>
+  </ul>
+
+  <div class="stats">
+    <div class="stat"><span class="num">0.0549794728</span><span class="lbl">exact entropy gap, ln 3 &minus; &phi;(&mu;)</span></div>
+    <div class="stat"><span class="num">114,208,327,604</span><span class="lbl">halvings, cycle-length bound given Ba&rcaron;ina</span></div>
+    <div class="stat"><span class="num">~20</span><span class="lbl">routes tested and documented as failing</span></div>
+  </div>
+
+  <h2>Why trust it</h2>
+  <p class="honest">
+    Every number in the paper is checked by open code (exact integer arithmetic and interval arithmetic), and every result is labelled proved,
+    given an external verification, conditional or open. This is a preprint. It does not prove the Collatz conjecture, and it says so on page one.
+  </p>
+
+  <div class="bottom">
+    <a class="cta" href="paper4.pdf" download>Download the paper (PDF)</a>
+    <div class="meta" style="color:#55586a">Free. No email required.</div>
+  </div>
+</main>
+
+<footer>
+  Series: <a href="index.html">Paper 1</a> &middot; <a href="phase2.html">Paper 2</a> &middot; <a href="paper3.html">Paper 3</a> &middot; <a href="paper4.html">Paper 4</a>
+  &middot; <a href="results.pdf">All results at a glance (PDF)</a> &middot; <a href="https://github.com/sbfxfxai/collatz">Code and verifiers</a>
+</footer>
+
+</body>
+</html>
