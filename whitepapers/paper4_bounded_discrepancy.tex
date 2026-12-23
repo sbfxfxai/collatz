@@ -1,0 +1,344 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\emergencystretch=4em
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Zp}{\mathbb{Z}_{2}}
+
+\title[Bounded discrepancy and the surviving frontier]{%
+  Bounded Discrepancy, the Window Lemma and the Surviving Frontier\\ of the Collatz Problem}
+\author{Ohene}
+\address{Pamo Capital Partners}
+\date{Paper~4 of 4. December 2026}
+
+\begin{document}
+
+\begin{abstract}
+This is the fourth paper in a series on the arithmetic of the accelerated Collatz map.
+For an odd $N$ let $a_s=v_2(3n_s+1)$ be the Syracuse valuations of its orbit, $A(s)=a_0+\dots+a_{s-1}$, $\mu=\log_23$ and $D(s)=A(s)-s\mu$.
+\textbf{Proved:} (A) no positive integer has $|D(s)|\le W$ for all $s$ (a $3$-adic window-counting argument whose exponential gap is $\ln3-\phi(\mu)=0.0549794728$, which equals a relative entropy);
+(B) consequently no positive integer realises the Beatty word $A(s)=\lfloor s\mu\rfloor$;
+the same conclusion for $|D(s)|\le c\log_2s+B$ whenever $c<c^*=0.0105889557$, and for one-sided $-c\log_2s-B\le D\le0$ whenever $c<2c^*=0.0211779$ (\emph{these slow-growth statements are vacuous below $s\approx2^{94}$ and add nothing to Theorem~A at any computable size}: Rem.~\ref{rem:slowvac});
+exclusion of orbits with $D\le0$ that return to a fixed band with upper density above $1/2$ or with short gaps;
+and a descent criterion $n_\sigma<N$ for $N\ge\sigma/(3(2^{d(\sigma)}-1))$.
+As a consequence of that criterion and Ba\v{r}ina's verification of all $n<2^{71}$ we re-derive a size bound for a nontrivial cycle: $k\ge114{,}208{,}327{,}604$ halvings and $m\ge72{,}057{,}431{,}991$ odd steps (two different quantities; interval-arithmetic enumeration, Lem.~\ref{lem:enum}, \texttt{cutoff\_certified.py}, trusted modulo the \texttt{mpmath} interval library). \emph{This is a reproof of a weaker bound, not a new result:} Hercher's published bound is stronger (Rem.~\ref{rem:cutoff}).
+\textbf{Closed:} about twenty approaches to the two statements that remain open are recorded with their failure points.
+\textbf{Open:} Target~1 ($(2^k-3^m)\nmid K_m(w)$ for $k\ge114{,}208{,}327{,}604$) and Target~2 ($\sigma_T(N)\le S^*(N)$ for $N\ge2^{71}$).
+Level~2 of Paper~3 ($\tau(n)<\infty$ for every $n$) also remains open, as it does in all four papers. Notation: $n_s$ here is $y_{s+1}$ of Paper~3 (the Syracuse iterate after $s$ odd steps), $\mu=\log_23=1/\alpha$ with $\alpha=\log_32$ of Papers~1--2. This paper does not exclude every nontrivial cycle (only those with $k<114{,}208{,}327{,}604$) and does not prove finite stopping time for every positive integer. The Collatz conjecture is not proved here.
+\end{abstract}
+
+\maketitle
+
+\section{Overview and status}
+
+Table~\ref{tab:status} lists each result of this paper with its status. The paper proves that no orbit has bounded or slowly growing discrepancy, deduces the Beatty-word case, and records a descent criterion; it isolates two open targets (Sec.~\ref{sec:frontier}) and does not prove the Collatz conjecture.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{0.56\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Result & Status\\
+\midrule
+Exact formula, Window lemma (Sec.~\ref{sec:setup}) & Proved\\
+Thm.~A: bounded discrepancy (Thm.~\ref{thm:bounded}) & Proved\\
+Thm.~B: Beatty word closure (Thm.~\ref{thm:beatty}) & Proved\\
+KL identity (Prop.~\ref{prop:kl}) & Proved; constant Computational\\
+Slow growth, $c^*=0.0105889557$; one-sided $2c^*$ (Thm.~\ref{thm:slow}, Rem.~\ref{rem:onesided}) & Proved; constants Computational; \emph{vacuous below $s\approx2^{94}$}\\
+Return times (Thm.~\ref{thm:return}) & Proved\\
+Eventually periodic parity word (Prop.~\ref{prop:ratail}) & Proved\\
+Descent criterion (Prop.~\ref{prop:descent}) & Proved\\
+Cycle-size consequence: $k\ge114{,}208{,}327{,}604$, $m\ge72{,}057{,}431{,}991$ (Prop.~\ref{prop:cutoff}) & Proved given Ba\v{r}ina $2^{71}$; \emph{reproof of a weaker known bound} (Hercher is stronger); $d^*$ is an interval-arithmetic computation (Lem.~\ref{lem:enum})\\
+Cycle criterion: cycle $\iff D>0$, $D\mid K_m(w)$ (Prop.~\ref{prop:cyclecrit}) & Proved\\
+Cycle identities, cofactor system, two-visit identity (Sec.~\ref{sec:cycle}) & Proved; exact reformulations only\\
+Target~1, Target~2 (Sec.~\ref{sec:frontier}) & \textbf{Open}\\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:status}Status of the results of this paper.}
+\end{table}
+
+\section{Setup}\label{sec:setup}
+
+For odd $N$ put $n_0=N$, $n_{s+1}=(3n_s+1)/2^{a_s}$, $a_s=v_2(3n_s+1)\ge1$, $A(s)=a_0+\dots+a_{s-1}$, $\mu=\log_23$, $D(s)=A(s)-s\mu$ and
+$K_s=\sum_{j<s}3^{s-1-j}2^{A(j)}$ (so $K_{s+1}=3K_s+2^{A(s)}$). Then exactly
+\begin{equation}\label{eq:basic}
+ 3^sN+K_s=2^{A(s)}n_s .
+\end{equation}
+(Paper~3 indexes the same objects from $r=1$; here the orbit starts at $n_0=N$.)
+
+\begin{lemma}[Exact formula]\label{lem:exact}
+$n_s=N2^{-D(s)}+\tfrac13\sum_{j<s}2^{D(j)-D(s)}$.
+\end{lemma}
+\begin{proof}
+Divide \eqref{eq:basic} by $2^{A(s)}$ and use $3^s=2^{s\mu}$, $3^{s-j}2^{A(j)-A(s)}=2^{D(j)-D(s)}$.
+\end{proof}
+
+\begin{lemma}[Window lemma]\label{lem:window}
+For $t\ge i$ let $w=(a_{t-i},\dots,a_{t-1})$ and $S=a_{t-i}+\dots+a_{t-1}$. Then
+\[2^Sn_t=3^in_{t-i}+K'(w),\qquad K'(w)=\sum_{u<i}3^{i-1-u}2^{a_{t-i}+\dots+a_{t-i+u-1}}.\]
+Hence $n_t\bmod3^i$ is a function of $w$ alone; if $n_t<3^i$, $w$ determines $n_t$.
+\end{lemma}
+\begin{proof}
+\eqref{eq:basic} applied to the orbit started at $n_{t-i}$.
+\end{proof}
+
+\section{Bounded discrepancy and the Beatty word}\label{sec:bounded}
+
+\begin{theorem}[A: bounded discrepancy]\label{thm:bounded}
+Let $W\ge0$ and $N$ a positive odd integer. Then $|D(s)|\le W$ cannot hold for all $s\ge0$.
+\end{theorem}
+\begin{proof}
+Suppose it does. By Lemma~\ref{lem:exact}, $\tfrac s3 4^{-W}\le n_s\le 2^WN+\tfrac s3 4^{W}$, so $n_s\to\infty$; a repeated value would make the orbit periodic hence bounded, so the $n_s$ are pairwise distinct.
+Fix $i$ and let $T_i=\lfloor3(3^i-1-2^WN)/4^W\rfloor$; then $n_t<3^i$ for $t\le T_i$.
+By Lemma~\ref{lem:window} the $T_i-i+1$ values $t\in[i,T_i]$ have pairwise distinct windows (distinct $n_t<3^i$).
+A window is an $i$-tuple of positive integers with sum $S=i\mu+D(t)-D(t-i)\in[i\mu-2W,i\mu+2W]$. The number of such tuples with sum $S$ is
+$\binom{S-1}{i-1}\le\binom Si\le\exp(i\phi(S/i))$, where $\phi(x)=x\ln x-(x-1)\ln(x-1)$ is increasing and concave on $(1,\infty)$ ($\phi'=\ln\frac{x}{x-1}>0$, $\phi''=-\frac1{x(x-1)}<0$).
+With $g=\phi(\mu)=1.043633\ldots$, $g'=\phi'(\mu)=0.996768\ldots$ and the tangent line $\phi(x)\le g+g'(x-\mu)$, $x\le\mu+2W/i$, the number of windows is at most
+$(4W+1)e^{2Wg'}e^{gi}$.
+Since $T_i\sim3^{i+1}/4^W$ and $g<\ln3=1.098612\ldots$ (difference $0.054979$), $T_i-i+1$ exceeds this bound for all large $i$: contradiction.
+\end{proof}
+
+\begin{theorem}[B: Beatty closure]\label{thm:beatty}
+No positive integer $N$ satisfies $2^{A(s)}\mid3^sN+K_s$ for all $s\ge1$, where $A(s)=\lfloor s\mu\rfloor$ and $K_s$ is as above.
+\end{theorem}
+\begin{proof}
+Let $m_s=(3^sN+K_s)/2^{A(s)}\in\Z$ and $a_s=A(s+1)-A(s)\ge1$. From $K_{s+1}=3K_s+2^{A(s)}$,
+$3m_s+1=2^{a_s}m_{s+1}$. As $a_s\ge1$ the left side is even, so $m_s$ is odd for every $s\ge0$ (including $m_0=N$),
+hence $v_2(3m_s+1)=a_s$ exactly: $(m_s)$ is the genuine Collatz orbit of $N$ with the Beatty word. Now $-1<D(s)\le0$, so Theorem~\ref{thm:bounded} applies with $W=1$.
+\end{proof}
+\begin{remark}\label{rem:beatty}
+The oddness of $m_s$ is forced by the divisibility hypothesis, not assumed: $3m_s+1=2^{a_s}m_{s+1}$ with $a_s\ge1$ makes $3m_s+1$ even. In particular a hypothetical integer that was not odd is excluded before Theorem~\ref{thm:bounded} is applied.
+Theorem~\ref{thm:beatty} uses only the window count; the $2$-adic near-periodicity machinery of the full manuscript is not needed for it.
+\end{remark}
+
+\begin{proposition}[Entropy gap is a relative entropy]\label{prop:kl}
+With $q=1-1/\mu$, $P_q(a=k)=(1-q)q^{k-1}$ has mean $\mu$ and
+$\mathrm{KL}(P_q\|P_{1/2})=\ln3-\phi(\mu)=0.0549794728\ldots$, where $P_{1/2}(a=k)=2^{-k}$.
+\end{proposition}
+\begin{proof}
+$\mathrm{KL}=\ln(1-q)+(\mu-1)\ln q+\mu\ln2=-\mu\ln\mu+(\mu-1)\ln(\mu-1)+\mu\ln2=\mu\ln2-\phi(\mu)=\ln3-\phi(\mu)$.
+\end{proof}
+\noindent This explains the constant: $P_{1/2}$ is the law of the valuations of a random $2$-adic integer; the number of windows with sum $\approx i\mu$ is $e^{i\phi(\mu)}$ against $3^i$ residues, ratio $e^{-i\,\mathrm{KL}}$. It describes ensembles and says nothing about the word of a fixed integer.
+
+\begin{theorem}[Slow growth; vacuous below $s\approx2^{94}$, see Rem.~\ref{rem:slowvac}]\label{thm:slow}
+Let $F(c)=\dfrac{\ln3}{1+2c}-\phi\!\Bigl(\mu+\dfrac{2c\mu}{1+2c}\Bigr)$. $F$ is strictly decreasing with $F(0)=\ln3-g>0$ and has a unique zero $c^*=0.0105889557\ldots$ (computed to $40$ digits, \texttt{constants\_check.py}).
+For $0\le c<c^*$ and $B\ge0$ no positive integer satisfies $|D(s)|\le c\log_2s+B$ for all $s\ge1$. The elementary condition $c<c_T:=\frac{\ln3-g}{2(g+\mu g')}=0.0104784\ldots$ already gives $F(c)>0$.
+\end{theorem}
+\begin{proof}
+Put $W(s)=c\log_2s+B$. By Lemma~\ref{lem:exact}, $n_s\ge\frac s3 2^{-2W(s)}=\frac{4^{-B}}3s^{1-2c}\to\infty$ (as $c^*<\tfrac12$), so the $n_s$ are distinct; also $n_s\le U(s):=2^{W(s)}N+\frac s32^{2W(s)}$ with $U$ increasing.
+Let $T_i=\max\{t:U(t)<3^i\}$. By Lemma~\ref{lem:window} the $T_i-i+1$ windows are distinct, so with $W=W(T_i)$ and $\phi$ increasing,
+$T_i-i+1\le(4W+1)\exp(i\,\phi(\mu+2W/i))$. With $C_1=2^BN+4^B/3$, $(T_i+1)\ge(3^i/C_1)^{1/(1+2c)}$ and $W\le c'(i+1)+B$ where $c'=c\mu/(1+2c)$.
+Taking logarithms the left side is $\frac{i\ln3}{1+2c}-O(1)$ and the right side is $i\phi(\mu+2c')+o(i)$; since $F(c)>0$ this fails for large $i$.
+The closed form follows from the tangent-line bound $F(c)\ge[\ln3-g-2c(g+\mu g')]/(1+2c)$.
+\end{proof}
+\begin{remark}\label{rem:slowvac}
+$c\log_2s<1$ until $s\approx2^{94}$ ($1/c^*=94.438$), so the theorem adds nothing at any computable size.
+\end{remark}
+
+\begin{remark}[One-sided version; recurrences do not help]\label{rem:onesided}
+If $D(s)\le0$ for all $s$, the proof runs with $2W$ replaced by $W$ in both places, giving exponent $F_1(c)=F(c/2)$:
+\emph{no positive integer satisfies $-c\log_2s-B\le D(s)\le0$ for all $s$ when $c<2c^*=0.0211779\ldots$.}
+Allowing a window to recur $r\le1+U(T)/3^i$ times (distinct integers in one class mod $3^i$ differ by $\ge3^i$) shifts the optimum to the kink $\tau=\ln3/(1+2c)$, which is exactly $F(c)>0$: recurrences do not enlarge the range of $c$.
+For $|D|\approx c\sqrt s$ no choice of $i$ makes the number of windows smaller than $T$.
+\end{remark}
+
+\begin{proposition}[Eventually periodic parity word]\label{prop:ratail}
+If the parity word $(a_s)$ of a positive integer is eventually periodic, $a_{s+m}=a_s$ for $s\ge s_0$ with period sum $k$, then the orbit is eventually a cycle and $2^k>3^m$.
+\end{proposition}
+\begin{proof}
+With $x_j=n_{s_0+jm}$ the Window lemma gives $2^kx_{j+1}=3^mx_j+K'$, $K'>0$ fixed. If $2^k<3^m$, put $\rho=3^m/2^k>1$, $x^*=K'/(2^k-3^m)<0$; $x_j-x^*=\rho^j(x_0-x^*)$.
+Since $x^*\in\Z_{(2)}$, $2^{jk}(x_j-x^*)=3^{jm}(x_0-x^*)$ gives $v_2(x_j-x^*)=v_2(x_0-x^*)-jk\ge0$ for all $j$, forcing $x_0=x^*<0$, a contradiction. ($k\ne$ equality since $\mu$ is irrational.) If $2^k>3^m$ the affine map contracts and the integers $x_j$ are bounded.
+\end{proof}
+
+\begin{theorem}[Return times]\label{thm:return}
+Let $N$ be odd with $D(s)\le0$ for all $s$ (equivalently $\sigma_T(N)=\infty$). Fix $W_0\ge0$, $T_i=\max\{T:2^{W_0}(N+T/3)<3^i\}$ and $R_i=\{0\le t\le T_i:D(t)\ge-W_0\}$. This is impossible if either
+(a) $|R_i|\ge(\tfrac12+\delta)T_i$ for some $\delta>0$ and infinitely many $i$; or
+(b) for some $0<\eta<\ln3/\phi(\mu)-1=0.0527\ldots$ (more precisely $0.052681\ldots$) and infinitely many $i$ with $\lfloor\eta i\rfloor\ge1$, every block of $\lfloor\eta i\rfloor$ consecutive integers in $[0,T_i]$ meets $R_i$.
+\end{theorem}
+\begin{proof}
+\emph{Distinctness.} If $n_t=n_{t'}$, $t<t'$, put $p=t'-t$, $k=A(t')-A(t)$: $(2^k-3^p)n_t=K>0$ so $k>p\mu$ and $D(t+rp)=D(t)+r(k-p\mu)\to\infty$, contradicting $D\le0$.
+\emph{Height.} For $t\in R_i$, $n_t\le2^{-D(t)}(N+t/3)\le2^{W_0}(N+T_i/3)<3^i$.
+\emph{Injectivity.} Let $G_i$ be the set of $t\in R_i$ having $j\in[i,\lfloor(1+\eta)i\rfloor]$ with $t-j\in R_i$ ($\eta=0$ in case (a)); let $w_t$ be the window of length $j_t$ ending at $t$. If $t,t'\in G_i$ share $(j,w)$ then $2^Sn_t\equiv K'(w)\equiv2^Sn_{t'}\pmod{3^j}$ and both lie in $[1,3^i)\subset[1,3^j)$, hence are equal, hence $t=t'$.
+\emph{Counting.} The window sum satisfies $S\in[j\mu-W_0,j\mu+W_0]$, so $|G_i|\le\frac{(2W_0+1)e^{g'W_0}}{1-e^{-g}}e^{g\lfloor(1+\eta)i\rfloor}$.
+(a) Inclusion--exclusion gives $|G_i|\ge2\delta T_i-i-1$, while $T_i\gtrsim3^{i+1}2^{-W_0}$ and $g<\ln3$. (b) Every $t\in R_i$, $t\ge\lfloor(1+\eta)i\rfloor$, has a partner at distance in $[i,\lfloor(1+\eta)i\rfloor]$, so $|G_i|\ge T_i/(\eta i)-(1+\eta)i-2$, which beats the bound as $g(1+\eta)<\ln3$.
+\end{proof}
+\begin{remark}
+A counterexample to finite stopping time has $D\le0$ throughout, hence by (a),(b) it has $|R_i|<(\frac12+\delta)T_i$ and gaps $>\eta i$ in its returns to every fixed band.
+Heuristically a walk conditioned to stay non-positive drifts to $-\sqrt s$ and spends $O(\sqrt T)$ steps in a band, so the theorem excludes nothing typical.
+Lower densities are out of reach for this count because $\phi$ is increasing: larger window sums have more compositions; $\phi(x)=\ln3$ only at $x=1.64179\ldots$.
+\end{remark}
+
+\section{Descent criterion and a cycle-size consequence}\label{sec:descent}
+
+For odd $N>1$ let $\sigma=\sigma_T(N)$ be the first $s$ with $2^{A(s)}>3^s$ and $d(s)=\lceil s\mu\rceil-s\mu$.
+
+\begin{proposition}[Descent criterion]\label{prop:descent}
+If $N\ge\Phi(\sigma):=\sigma/\bigl(3(2^{d(\sigma)}-1)\bigr)$ then $n_\sigma<N$.
+\end{proposition}
+\begin{proof}
+For $0<j<\sigma$, $D(j)<0$ ($D(0)=0$), and $D(\sigma)>0$. By Lemma~\ref{lem:exact}, $n_\sigma\le2^{-D(\sigma)}(N+\sigma/3)$. Since $A(\sigma)\ge\lceil\sigma\mu\rceil$, $D(\sigma)\ge d(\sigma)$, so $n_\sigma\le N$ when $N(2^{d(\sigma)}-1)\ge\sigma/3$. For $\sigma\ge2$ the bound is strict because $D(1)<0$. For $\sigma=1$, $n_1=N$ would force $N(2^{a_0}-3)=1$, i.e.\ $N=1$.
+\end{proof}
+\noindent\emph{Check.} For all $99{,}996$ odd $N<2\cdot10^5$ with $N\ge\Phi(\sigma_T(N))$: $0$ violations (\texttt{paper34\_checks.py}).
+
+\begin{remark}[What this does and does not give]\label{rem:sstar}
+Let $S^*(N)=\max\{S:\max_{s\le S}\Phi(s)\le N\}$. Then $\sigma_T(N)\le S^*(N)$ implies descent; it is \emph{not} a bound on the stopping time: a counterexample has $\sigma_T(N)>S^*(N)$ or none.
+Numerically $S^*(2^{71})=72{,}057{,}431{,}990$ odd steps and $\log_2S^*(2^k)/k\in[0.50,0.52]$ for $k=56,64,\dots,128$ and $k=71$ (floating-point computation, \texttt{sstar\_exponent\_table.py}); $S^*(2^k)\approx2^{0.51k}$ is the one figure used in this paper. No provable lower exponent for $S^*$ is claimed: a polynomial bound from Rhin's linear-form measure \cite{Rhin} is not derived here.
+The proposition is bookkeeping, not progress on the conjecture.
+\end{remark}
+
+\begin{proposition}[Cycle cutoff: halvings $k$ and odd steps $m$]\label{prop:cutoff}
+Let $N_0\ge2$ and suppose a nontrivial cycle has minimum $n_{\min}\ge N_0$, $m$ odd steps and $k=A(m)$ halvings (so $k$ counts every halving, i.e.\ every accelerated $T$-step, and $m<k\log_32$). Put $\alpha=1/\mu$ and for integers $d\ge1$ with $\delta_d=\{d\alpha\}<\alpha$,
+$B(d)=d/(3\mu^2\ln2\,\delta_d)$. Then $B(d)\ge N_0$ for $d=\lceil\sigma\mu\rceil$ with $\sigma=\sigma_T(n_{\min})\le m$, so $k\ge d^*(N_0):=\min\{d:\delta_d<\alpha,B(d)\ge N_0\}$ and $m\ge\lfloor d^*(N_0)\alpha\rfloor$.
+\end{proposition}
+\begin{proof}
+Start at $n=n_{\min}$. Periodicity gives $2^{A(m)}n=3^mn+K_m$, $K_m>0$, so $\sigma\le m$ exists. Every element is $\ge n$, so $n_\sigma\ge n$ and the contrapositive of Prop.~\ref{prop:descent} gives $n<\Phi(\sigma)$. With $d=\lceil\sigma\mu\rceil$, $x=d-\sigma\mu\in(0,1)$, convexity gives $2^x-1\ge x\ln2$ so $\Phi(\sigma)\le\sigma/(3x\ln2)$; $x=\mu\delta_d$ and $\sigma<d\alpha$ give $\Phi(\sigma)<B(d)$. Finally $k=A(m)\ge A(\sigma)\ge d$.
+\end{proof}
+\begin{lemma}[Exhaustive enumeration of the first admissible depth]\label{lem:enum}
+Let $\alpha=\log_32=1/\mu$, let $p_k/q_k$ be the convergents of $\alpha$, $e_k=q_k\alpha-p_k$, $c_0=3\mu^2\ln2/2$ (so $B(d)=d/(2c_0\delta_d)$), and fix $N_0\ge2$ and an index $k\ge1$ with $q_k<q_{k+1}$. Put $T=\min\{\alpha,\;q_{k+1}/(2c_0N_0)\}$.
+Then $\Delta:=q_{k-1}e_k-q_ke_{k-1}=\pm1$, and every $d\in[q_k,q_{k+1})$ with $0<\delta_d<\alpha$ and $B(d)\ge N_0$ can be written $d=bq_{k-1}+cq_k$ with integers $b,c$ such that
+\[
+\xi:=be_{k-1}+ce_k=\delta_d\in(0,T],\qquad |b|\le q_{k+1}|e_k|+Tq_k,\qquad |c|\le q_{k+1}|e_{k-1}|+Tq_{k-1}.
+\]
+Hence a search over the finitely many such $(b,c)$, testing $q_k\le d<q_{k+1}$, $0<\xi<\alpha$ and $B(d)\ge N_0$ directly, returns \emph{every} admissible $d$ in the interval. Since the intervals $[q_k,q_{k+1})$, $k\ge1$, partition $[1,\infty)$ (here $q_1=1$), $d^*(N_0)$ is the least $d$ found in the first interval for which the search returns anything.
+\end{lemma}
+\begin{proof}
+$\Delta=q_kp_{k-1}-q_{k-1}p_k=\pm1$ is the standard determinant identity, so $(q_{k-1},p_{k-1}),(q_k,p_k)$ is a basis of $\Z^2$. Let $d$ be as stated and $p=\lfloor d\alpha\rfloor$. Then $(d,p)=b(q_{k-1},p_{k-1})+c(q_k,p_k)$ for unique integers $b,c$, and $\xi=d\alpha-p=\delta_d\in(0,\alpha)$.
+Because $d<q_{k+1}$, $B(d)\ge N_0$ forces $\delta_d\le d/(2c_0N_0)<q_{k+1}/(2c_0N_0)$, so $0<\xi\le T$.
+Solving $d=bq_{k-1}+cq_k$, $\xi=be_{k-1}+ce_k$ by Cramer's rule, $b=\Delta^{-1}(de_k-\xi q_k)$ and $c=\Delta^{-1}(q_{k-1}\xi-e_{k-1}d)$, and $d<q_{k+1}$, $\xi\le T$ give the stated bounds. For each admissible $b$ the condition $0<be_{k-1}+ce_k\le T$ leaves at most $T/|e_k|+1$ values of $c$.
+\end{proof}
+\noindent\emph{Status.} The lemma is exact mathematics. The numbers in Table~\ref{tab:cutoff} come from \texttt{cutoff\_certified.py}, which runs the search of the Lemma in interval arithmetic (\texttt{mpmath.iv}, $160$ digits, outward rounding): the convergents are exact integers with $|q_{k-1}p_k-q_kp_{k-1}|=1$ checked, a lattice point is rejected only when its enclosure lies certainly below the threshold, the minimal survivor is accepted only when its enclosure lies certainly above it, and any ambiguity aborts the run. Since $d^*(N_0)$ is non-decreasing in $N_0$, equal values at the two ends of a row certify the whole row, and the two ends agree in every row. The values coincide with the earlier floating-point runs (\texttt{cutoff\_vs\_range.py}, \texttt{cutoff\_table\_final.py}). The certificate is as reliable as the \texttt{mpmath} interval library and Python integer arithmetic; it is not a formally verified proof. As tests of the search itself, \texttt{cutoff\_certified.py --selftest} and \texttt{lattice\_lemma\_check.py} compare it with a direct scan of every $d$ in every interval with $q_k\le2\cdot10^4$ ($45$ interval--threshold pairs; no true point missed, $0$ mismatches).
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+$N_0$ & $d^*(N_0)$ & odd steps $\ge$\\
+\midrule
+$2^{68},2^{70},2^{71},2^{71.5}$ & $114{,}208{,}327{,}604$ & $72{,}057{,}431{,}991$\\
+$2^{71.9}$ to $2^{75}$ & $217{,}976{,}794{,}617$ & $137{,}528{,}045{,}312$\\
+$2^{75.5}$ to $2^{78}$ & $1{,}411{,}629{,}234{,}715$ & $890{,}638{,}885{,}193$\\
+$2^{80}$ & $3{,}798{,}934{,}114{,}911$ & $2{,}396{,}860{,}564{,}955$\\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:cutoff}$d^*(N_0)$ (halvings $k\ge d^*$) and the corresponding odd steps $m\ge\lfloor d^*\log_32\rfloor$, from the interval-arithmetic enumeration of Lem.~\ref{lem:enum} over all convergent intervals up to the first hit ($q_k\le1.2\cdot10^{12}$); \texttt{cutoff\_certified.py}.
+Only the first row is unconditional (verified range $2^{71}$ \cite{Barina}); rows two to four state what a larger verified range \emph{would} give.}
+\end{table}
+\begin{remark}\label{rem:cutoff}
+For the first row $\Phi(s)$ was evaluated directly at $s=72{,}057{,}431{,}990,\,\ldots991,\,\ldots992$: only $s=72{,}057{,}431{,}991$ (depth $114{,}208{,}327{,}604$) has $\Phi(s)>2^{71}$, with $\Phi(s)/2^{71}=1.8459$; that no smaller $s$ does is the content of the enumeration.
+The cutoff is constant on the tested range from $2^{68}$ up to $B(d^*)=1.8459\cdot2^{71}=2^{71.884}$ (the value $\Phi(s)/2^{71}=1.8459$ above agrees with $B(d^*)/2^{71}$ to ten digits), where row two takes over, so the $2^{71}$ verification does not improve on the $2^{68}$ value of this method. The step shape comes from the continued fraction of $\log_23$, not from the dynamics.
+The extremal-word maximum satisfies $M(d)\approx0.7213\,B(d)$, asymptotically and not exactly: $M(d)/B(d)=0.7270,\,0.72136,\,0.721349$ at $d=65,24727,301994$ (exact integer values $M=867,\ 206{,}178{,}386,\ 710{,}220{,}447{,}737$), against $1/(2\ln2)=0.721348\ldots$. At $d^*(2^{71})$ this gives $M\approx1.33\cdot2^{71}$, so the method cannot exclude that depth against $n_{\min}\ge2^{71}$.
+Relation to Paper~2: its Prop.~1 bounds the threshold maximum $M(d)$ by a constant times $d/\delta_d$; here the constant is $1/(3\mu^2\ln2)=0.1914$, but it bounds $\Phi$ (the minimal size at which the \emph{first} contractive depth descends), a different quantity, so the two constants are not comparable. This is a statement about the size of a cycle; it says nothing about whether one exists.
+\emph{This cutoff is a reproof of a weaker bound, not a new result.} Eliahou \cite{Eliahou} shows that a nontrivial cycle has period at least $17{,}087{,}915$, counted in halvings (so $k\ge17{,}087{,}915$), using verification below $2^{40}$. Simons and de Weger \cite{SdW} exclude $m$-cycles with $m\le68$. Hercher \cite{Hercher} excludes $m$-cycles with $m\le91$ (counting circuits; Thm.~23) and lists the unconditional bound $K>7.20\cdot10^{10}$ odd elements for all $m$ (his Table~1, attributed there to earlier work), which is the same size as the $m\ge7.2\cdot10^{10}$ derived above. His Corollary~29 is conditional: if every integer up to $3\cdot2^{69}$ reaches the trivial cycle, then every nontrivial cycle has $K>1.375\cdot10^{11}$ odd elements; Ba\v{r}ina's range covers $3\cdot2^{69}$, so this applies here. The figure $k>2.18\cdot10^{11}$ halvings is $K\log_23$ from the inequality $2^k>3^K$ (our arithmetic, not stated in \cite{Hercher}); the pair $(137{,}528{,}045{,}312,\ 217{,}976{,}794{,}617)$ of row two is a convergent of $\log_23$, which is why it agrees with his threshold. Ba\v{r}ina \cite{Barina} states that his range $2^{71}$ raises the cycle-length bound to $355{,}504{,}839{,}929$, which equals $137{,}528{,}045{,}312+217{,}976{,}794{,}617$, the sum of the two entries of row two. The counts (circuits, odd elements, halvings) differ. Prop.~\ref{prop:cutoff} is included only because it follows from Prop.~\ref{prop:descent} and a verified range.
+\end{remark}
+
+\section{Exact cycle identities}\label{sec:cycle}
+
+A cycle has $m$ odd elements, $a_j\ge1$, $A(j)=\sum_{i<j}a_i$, $k=A(m)$, $D=2^k-3^m>0$, $K=\sum_j3^{m-1-j}2^{A(j)}$, and $n^{(0)}D=K$.
+
+\begin{proposition}[Cycle criterion]\label{prop:cyclecrit}
+Let $w=(a_0,\dots,a_{m-1})$ be positive integers, $k=\sum a_j$, $D=2^k-3^m$ and $K=K_m(w)$. A positive odd integer $n_0$ whose Syracuse orbit has $a_j=v_2(3n_j+1)$ for $0\le j<m$ and satisfies $n_m=n_0$ exists iff $D>0$ and $D\mid K$; then $n_0=K/D$, and the cycle is nontrivial iff $K/D>1$.
+\end{proposition}
+\begin{proof}
+($\Rightarrow$) \eqref{eq:basic} with $n_m=n_0$ gives $3^mn_0+K=2^kn_0$, i.e. $K=Dn_0>0$, so $D>0$ and $n_0=K/D$.
+($\Leftarrow$) Put $n_0=K/D\in\Z_{>0}$ and define rationals by $n_{j+1}=(3n_j+1)/2^{a_j}$, extending $a_j$ periodically. The identity $3^jn_0+K_j=2^{A(j)}n_j$ holds over $\Q$, and at $j=m$ it reads $K=Dn_0$, so $n_m=n_0$ and the sequence is $m$-periodic. By the identity, $n_j\in\Z[\tfrac12]$.
+Suppose $v_2(n_j)<0$ for some $j$. Then $v_2(3n_j+1)=v_2(n_j)$ because $v_2(3n_j)<0=v_2(1)$, so $v_2(n_{j+1})=v_2(n_j)-a_j<v_2(n_j)$, and the same holds at every later index; going once round the period gives $v_2(n_{j+m})<v_2(n_j)$, contradicting $n_{j+m}=n_j$. Hence every $n_j$ is a positive integer. From $3n_j+1=2^{a_j}n_{j+1}$ with $a_j\ge1$, $3n_j+1$ is even, so every $n_j$ is odd; then $n_{j+1}$ is odd and $v_2(3n_j+1)=a_j$ exactly.
+So $n_0$ is odd with the prescribed valuations and returns to itself. The only cycle through $1$ is $\{1\}$, so the cycle is nontrivial iff $n_0\ne1$ iff $K/D>1$.
+\end{proof}
+\noindent The oddness step is the same argument as Remark~\ref{rem:beatty} for Theorem~B: $3n+1=2^an'$ with $a\ge1$ and $n'\in\Z$ forces $n$ odd. The criterion was also confirmed by direct computation (\texttt{cycle\_criterion\_check.py}).
+
+\begin{proposition}[Product identity]
+$2^k/3^m=\prod_j(1+1/(3n^{(j)}))$; hence $(1+\tfrac1{3n_{\max}})^m\le2^k/3^m\le(1+\tfrac1{3n_{\min}})^m$.
+\end{proposition}
+\begin{proposition}[Tail-run congruence]
+If $a_{m-r}=\dots=a_{m-1}=1$ and $n_*=K/D$ is the first element of the rotated period, then $K\equiv-2^k\pmod{3^r}$, $n_*\equiv-1\pmod{3^r}$, $n_*\ge3^r-1$.
+\end{proposition}
+\begin{proposition}[Maximal path constant]
+$K\le K_{\max}=3^{m-1}+2^{k-m+1}(3^{m-1}-2^{m-1})$. Consequently the longest run $r$ of $a_j=1$ satisfies $3^r-1\le K_{\max}/D$, which is of order $0.37\,m$, not $O(\log k)$ (checked at $(8,5),(10,6),(13,8),(16,10)$).
+\end{proposition}
+\begin{proposition}[Anchoring at the maximum]
+If $n^{(0)}=n_{\max}$ then $2^{A(j)}>3^j$ for $1\le j\le m$.
+\end{proposition}
+\begin{proposition}[Circuit cofactor system]\label{prop:cofactor}
+Decompose a cycle into $c$ circuits ($r_u-1$ steps with $a=1$ then one step with $a=b_u\ge2$). Writing $m_u+1=2^{r_u}q_u$ ($q_u$ odd),
+\[
+ 2^{\,b_u+r_{u+1}-1}q_{u+1}-3^{r_u}q_u=2^{b_u-1}-1,\qquad u=1,\dots,c,
+\]
+with $\sum(b_u+r_{u+1}-1)=k$, $\sum r_u=m$; the cyclic bidiagonal matrix has determinant $(-1)^c(3^m-2^k)$.
+\end{proposition}
+\noindent Verified on the cycles $\{1\}$, $\{-5,-7\}$, the $7$-cycle $\{-17,-25,-37,-41,-55,-61,-91\}$ and $5{,}767{,}168$ circuit transitions ($0$ failures). It is an exact reformulation of the cycle equation, not an extra constraint: the two-term $S$-unit form gives $|\Lambda|\approx n_{\min}^{-1}$ against Baker's $n_{\min}^{-C}$, consistent for every $C\ge1$.
+
+\begin{proposition}[Two visits of one window]\label{prop:recurrence}
+If the window $w$ of length $i$ and sum $S$ ends at times $t_1<t_2$ then $2^S(n_{t_2}-n_{t_1})=3^i(n_{t_2-i}-n_{t_1-i})$, so $n_{t_2}-n_{t_1}=3^iq$ and $n_{t_2-i}-n_{t_1-i}=2^Sq$ for some $q\in\Z$. If the $n_t$ are distinct and $w$ occurs $r$ times on $[i,T]$, $r\le1+(\max n_t-\min n_t)/3^i$.
+\end{proposition}
+\noindent Checked on $37{,}074$ recurrences ($0$ failures). A shift of $n_t$ by $3^i2^{S+1}$ preserves the past $3^i$-class and the next $i$-window ($20{,}000/20{,}000$ trials), so for $n_t\gtrsim2\cdot9^i$ the window data impose no restriction on the value: this is exactly where the counting proofs stop.
+
+\section{The surviving frontier}\label{sec:frontier}
+
+\textbf{Target 1 (cycles).} A nontrivial positive cycle exists iff $D=2^k-3^m>0$ and $D\mid K_m(w)$ for some word $w$ with $K_m(w)/D>1$ (Prop.~\ref{prop:cyclecrit}). By Prop.~\ref{prop:cutoff}, with the verified range $2^{71}$, $k\ge114{,}208{,}327{,}604$. The unresolved statement is
+\[
+ (2^k-3^m)\nmid K_m(w)\quad\text{for every admissible }w\text{ and every }k\ge114{,}208{,}327{,}604 .
+\]
+The size bound is the one derived here. The separate fact that a cycle must consist of at least $92$ circuits is Hercher's theorem \cite{Hercher} (no $m$-cycles with $m\le91$), not a result of this paper.
+
+\textbf{Target 2 (descent bound).} Show that $\sigma_T(N)\le S^*(N)$ for every odd $N\ge2^{71}$. By Prop.~\ref{prop:descent} this gives $n_\sigma<N$; it is a sufficient condition for descent and is stated as a quantitative bound, not as finiteness of the stopping time (Rem.~\ref{rem:sstar}). Its failure at $N$ means $\sigma_T(N)>S^*(N)$, with $\sigma_T(N)$ finite or infinite. In the infinite case $D(s)\le0$ for all $s$ and, by Thms.~\ref{thm:slow},~\ref{thm:return} and Rem.~\ref{rem:onesided}, the orbit must leave every band $|D|\le c\log_2s+B$ ($c<2c^*$) with sparse returns to every fixed band. A conditioned random walk has $D\approx-\sqrt s$, far outside the proved range.
+
+Both targets are of the same difficulty as the Phase~3 Problems~2 and~3; no route is known.
+
+\begin{longtable}{@{}p{0.26\textwidth}p{0.60\textwidth}@{}}
+\caption{Routes tested and why they stop (exact arithmetic throughout).}\\
+\toprule Route & Result\\ \midrule
+\endfirsthead
+\toprule Route & Result\\ \midrule
+\endhead
+\bottomrule
+\endfoot
+Circuit products & Telescopes to $m_{\mathrm{end}}/m_{\mathrm{start}}$: tautology.\\
+Congruences on $K_m(w)$ & $v_2(K)=v_3(K)=0$ for all $107{,}380$ words tested ($K$ odd, $K\equiv2^{A_{m-1}}\bmod3$); for $k\le22$ every word with $D\mid K$ is a genuine cycle.\\
+Spectral structure mod $2^M$ & The Syracuse map is not well defined on residues mod $2^M$ ($100\%$ ill-defined, $M=3..12$).\\
+$2$-adic input pinning & $n_{t-i}<2^S$ is the same condition as $n_t<3^i$; window count only works for the profile $D(t)=-c\sqrt t$.\\
+Entropy squeeze / first moment & Ensemble bound, excludes nothing for one $N$; control $N=12{,}235{,}060{,}455$ ($\sigma_T=345$) survives though the model predicts $0.076$ survivors.\\
+Sign-dependent noise & Series for $K/D$ converges $2$-adically for both signs; no distinction.\\
+``Bernstein conjugacy'' $\Phi$ & For $x\in\Z_2^{\mathrm{odd}}$ with valuation partial sums $A_x(j)$, $\Phi(x)=-\sum_{j\ge0}3^{-(j+1)}2^{A_x(j)}$ (the Terras series). The map $x\mapsto(a_j(x))$ is a measure-preserving homeomorphism of $\Z_2^{\mathrm{odd}}$ onto sequence space that intertwines Syracuse with the shift (Bernstein, Lagarias), and $\Phi$ is its inverse; so $\Phi(x)=x$ (checked for $28$ integers modulo $2^{300}$) and the proposed use of $\Phi$ adds no information.\\
+Rotation sums & Divisible by $D$ for every real cycle: tautology.\\
+$D_s(N)\to0$ & False for $N=1$ and every orbit ending in $1$; $N=2^{s+1}-1$ has $D_s\ge0.5$.\\
+``Small $D$ forces large $a$'' & False: on odd $N<2^{20}$, $82\%$ of next steps have $a=1$.\\
+Sturmian ``mean of $2^D$'' & Anchored at the minimum the mean is $1/(2\ln2)$, bounding $n_{\min}$ from above only.\\
+Cofactor system & Exact reformulation; Baker gives nothing (above).\\
+Ostrowski blocks & Pattern is the Sturmian word of the extremal prefix; does not test $D\mid K$.\\
+Window recurrence at large height & Prop.~\ref{prop:recurrence}; $r=O(1)$ gives the same $c^*$.\\
+Korec / short intervals & Korec's theorem: for $\theta>\log_43=\mu/2=0.7925$ almost every $n$ has an iterate below $n^\theta$. The short-interval version on $[X,X+X^\alpha]$ needs $\theta>1-(1-\mu/2)\alpha=1-0.2075\alpha$, which exceeds the global threshold for $\alpha<1$, so it is weaker; the exceptional set is non-empty in every such interval.\\
+Irrationality measure of $\log_23$ & Would give a provable polynomial lower bound for $S^*(N)$ (not derived here, not used); observed exponent $0.50$--$0.52$ (Rem.~\ref{rem:sstar}); a larger $S^*$ is not an upper bound on $\sigma_T$.\\
+Larger verified range & Moves $d^*(N_0)$ along a step function only.\\
+Eneström--Kakeya for $H_w(t)$ & For a cycle word $w$ with $D>0$ let $n_0=K/D$, $n_{s+1}=(3n_s+1)/2^{a_s}$ (rationals in general) and $H_w(t)=\sum_{s<m}2^{A(s)}n_st^{m-1-s}$. Consecutive coefficient ratios are $3+1/n_s$, so by the Eneström--Kakeya theorem the roots lie in $3+1/n_{\max}\le|\alpha|\le3+1/n_{\min}$ for \emph{every} word with $D>0$ ($6133/6133$, $k\le13$); this uses only $n_s>0$, not $D\mid K$, so it carries no information on cycles.\\
+Baker / Yu / Subspace & Constants blow up like $q_k^{cq_k}$; wrong direction for Archimedean bounds.\\
+Birkhoff ergodic theorem & Almost every $x$ only; $\Z$ has Haar measure zero in $\Zp$.\\
+Odd-$k$ near-periodicity & The odd-$k$ pattern is the even-$k$ theorem at index $k-1$; no odd-$k$ analogue.\\
+\end{longtable}
+
+\section*{Reproducibility}
+\texttt{whitepapers/constants\_check.py} ($\mu,g,g',\ln3-g,c^*,2c^*,c_T,0.0527,1.64179$, 40-digit mpmath);
+\texttt{whitepapers/paper34\_checks.py} (Prop.~\ref{prop:descent}); \texttt{whitepapers/lattice\_lemma\_check.py} (Lem.~\ref{lem:enum}); \texttt{whitepapers/sstar\_exponent\_table.py} (Rem.~\ref{rem:sstar}); \texttt{whitepapers/cycle\_criterion\_check.py} (Prop.~\ref{prop:cyclecrit}); \texttt{whitepapers/cutoff\_certified.py} (Table; interval arithmetic), \texttt{cutoff\_vs\_range.py}, \texttt{cutoff\_table\_final.py} (earlier floating-point runs); \texttt{sstar\_exponent\_audit.py};
+\texttt{cofactor\_system\_test.py}, \texttt{cof\_det.py}; \texttt{recurrence\_lemma\_audit.py}; \texttt{korec\_short\_interval.py}, \texttt{korec\_short\_sandwich.py};
+\texttt{ostrowski\_audit.py}, \texttt{ostrowski\_jstar.py}, \texttt{ostrowski\_blocks.py}; \texttt{cycle\_poly\_roots.py}; \texttt{beatty\_tail\_check.py}; \texttt{ud\_argmax30.py}.
+
+\begin{thebibliography}{9}
+\bibitem{Barina} D.~Ba\v{r}ina, \emph{Improved verification limit for the convergence of the Collatz conjecture}, J.~Supercomput.\ \textbf{81} (2025), article 810.
+\bibitem{Eliahou} S.~Eliahou, The $3x+1$ problem: new lower bounds on nontrivial cycle lengths, Discrete Math.\ \textbf{118} (1993), 45--56.
+\bibitem{SdW} J.~Simons and B.~de Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$ problem, Acta Arith.\ \textbf{117} (2005), 51--70.
+\bibitem{Hercher} C.~Hercher, There are no Collatz $m$-cycles with $m\le91$, J.~Integer Sequences \textbf{26} (2023), Article 23.3.5, arXiv:2201.00406; Corrigendum (14 June 2026, to the proof of Thm.~21), on the journal page.
+\bibitem{Rhin} G.~Rhin, Approximants de Pad\'e et mesures effectives d'irrationalit\'e, in \emph{S\'eminaire de Th\'eorie des Nombres, Paris 1985--86}, Progr.\ Math.\ \textbf{71}, Birkh\"auser, 1987, 155--164.
+\end{thebibliography}
+
+\end{document}

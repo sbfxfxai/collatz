@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=4em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Zp}{\mathbb{Z}_{2}}
+\newcommand{\e}{\mathrm{e}}
+
+\title[Wrap digits and the ground state]{%
+  The Collatz Wrap-Digit Obstruction and the Ground-State Problem}
+\author{Ohene}
+\address{Pamo Capital Partners}
+\date{Paper~3 of 4. Version 2, December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For an odd orbit with Syracuse valuations $a_r=v_2(3y_r+1)$, partial sums $A_s$ and $\mu=\log_23$, we study the integer \emph{wrap digits} $c_s\ge0$,
+the carries that arise when the $3$-adic residues $R_s\equiv2^{-A_s}K_s\pmod{3^s}$ are lifted one scale.
+\textbf{Proved:}
+(i) the integers $y^{(s)}=(2^{A_s}R_s-K_s)/3^s$ are exactly the truncations $x^*\bmod2^{A_s}$ of the $2$-adic ground state $x^*$ of the word, so they are non-decreasing and
+$y^{(s)}-y^{(s-1)}=2^{A_{s-1}}c_s$; equivalently, $c_s$ is the $a_s$-bit block of the binary expansion of $x^*$ at positions $[A_{s-1},A_s)$;
+(ii) for every word, $c_s=0$ eventually $\iff$ $x^*\in\Z_{>0}$ $\iff$ some positive integer realises the word. In terms of the bit blocks, the first equivalence says that $x^*$ is a non-negative integer iff its binary expansion terminates; the realiser statement is the known Bernstein--Lagarias conjugacy (Remark~\ref{rem:known});
+(iii) consequently $\tau(n)<\infty$ for all $n\ge2$ (Level~2, defined in Section~\ref{sec:intro}) is \emph{equivalent} to ``$c_s\ge1$ infinitely often for every survival word'' (a reformulation, not progress);
+(iv) using Theorems~A and~B of Paper~4, $x^*\notin\Z_{>0}$ and $c_s\ge1$ infinitely often for the mechanical (Beatty) word $A_s=\lfloor s\mu\rfloor$;
+(v) an exact $2$-adic formula, an exact $h$-step unrolling, and a conductor-lifting obstruction to finite-state methods;
+(vi) Level~2 together with Conjecture~B of Paper~2 implies the Collatz conjecture.
+\textbf{Conditional:} joint equidistribution of $(\theta_s,R_s\bmod2^k)$ would give density $(3-\mu)/4$ for $\{c_s=0\}$.
+\textbf{Empirical:} that density is $0.360$ for $s\le10^4$.
+\textbf{Open:} Level~2 for survival words other than the mechanical one. Papers~1--4 all leave Level~2 open; the Collatz conjecture is not proved here.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, notation and status}\label{sec:intro}
+
+Paper~1 \cite{P1} proved the exact formula $T^{(k)}(n)=(3^wn+C(v))/2^k$. Paper~2 \cite{P2} proved $H(v)<m(v)$ (its Conjecture~B) on an explicit verified region, and separates it from the Collatz conjecture itself (its Conjecture~A). For bookkeeping this paper uses three levels of ambition; the names are ours, not Paper~2's:
+\emph{Level~1}, that the arithmetic obstruction $H(v)\ge m(v)$ is absent (Conjecture~B; proved in Paper~2 on an explicit verified region only);
+\emph{Level~2}, that the coefficient stopping time $\tau(n)$ is finite for every $n\ge2$;
+\emph{Level~3}, universal convergence to $1$ (the Collatz conjecture, Conjecture~A of Paper~2).
+This paper recasts Level~2 as a statement about $2$-adic integers and the mechanical word, and closes that statement for the mechanical word.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.20\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\toprule
+ & Papers 1, 2 & Papers 3, 4\\
+\midrule
+Step & $T$-step: $n/2$ or $(3n+1)/2$ & Syracuse step $y\mapsto(3y+1)/2^{a}$, $a=v_2(3y+1)$\\
+Constant & $\alpha=\log_32$ & $\mu=\log_23=1/\alpha$\\
+Data & prefix $v_j$, weight $w_j$, $C(v_j)$ & valuations $a_r$, $A_s=a_1+\dots+a_s$, $K_s$\\
+Link & $A_s$ is the $T$-step index after $s$ odd steps; $K_s=C(v_{A_s})$ & (checked; see the Reproducibility section at the end)\\
+Stopping time & $\tau(n)$ in $T$-steps & $\sigma(n)$ in Syracuse steps; $\tau(n)=\lceil\sigma(n)\mu\rceil$ (Prop.~\ref{prop:val})\\
+Indexing & orbit $y_1=n$ & Paper~4 starts at $n_0$: $n_s=y_{s+1}$, $a^{\mathrm{P4}}_s=a_{s+1}$; $A(s)=A_s$, $K_s$ identical\\
+\bottomrule
+\end{tabular}
+\caption{Translation between the notation of Papers~1--2 and Papers~3--4.}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.60\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Result & Status\\
+\midrule
+$\tau(n)=\lceil\sigma(n)\mu\rceil$; survival $\iff A_s\le\lfloor s\mu\rfloor$ (Prop.~\ref{prop:val}) & Proved\\
+$y^{(s)}=x^*\bmod2^{A_s}$, wrap identity (Prop.~\ref{prop:trunc}) & Proved\\
+$c_s=0$ eventually $\iff x^*\in\Z_{>0}\iff$ realiser exists (Thm.~\ref{thm:equiv}) & Proved\\
+Level~2 $\iff$ $c_s\ge1$ i.o.\ for every survival word (Cor.~\ref{cor:level2}) & Proved; reformulation\\
+Mechanical word: $x^*\notin\Z_{>0}$, $c_s\ge1$ i.o.\ (Thm.~\ref{thm:ground}) & \textbf{Proved}, via Paper~4 Thms.~A,~B\\
+Exact $2$-adic formula (Thm.~\ref{thm:formula}); $h$-step unrolling, conductor lifting (\S\ref{sec:lift}) & Proved\\
+Unique ergodicity of the base (Prop.~\ref{prop:base}) & Proved\\
+Level~2 $\wedge$ Conjecture~B $\Rightarrow$ Collatz (Prop.~\ref{prop:level3}) & Proved\\
+Equidistribution $\Rightarrow$ density $(3-\mu)/4$ (Thm.~\ref{thm:eqimp}) & Proved, conditional\\
+Wrap Lemma (Conj.~\ref{conj:wrap}) & Open; Empirical support\\
+Level~2 for all survival words\newline except the mechanical one & Open\\
+\bottomrule
+\end{tabular}
+\caption{Status of the results of this paper.}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.10\textwidth}p{0.55\textwidth}p{0.25\textwidth}@{}}
+\toprule
+Paper & Contribution & Level\\
+\midrule
+1 & Exact affine certificates, thresholds, finite-depth descent; $H_K\to\infty$ & none (tool)\\
+2 & $H(v)<m(v)$ on an explicit region & Level~1 (partial)\\
+3 & Level~2 as a wrap-digit statement; mechanical word closed & Level~2 (reformulation)\\
+4 & Bounded and slowly growing discrepancy excluded; descent criterion (and, given Ba\v{r}ina's verification to $2^{71}$, a reproof of a weaker known cycle-size bound, $k\ge114{,}208{,}327{,}604$) & Level~2 (partial)\\
+\bottomrule
+\end{tabular}
+\caption{The series. All four papers leave Level~2, hence Level~3, open.}
+\end{table}
+
+\section{Valuation equivalence}\label{sec:valeq}
+
+\begin{definition}
+Let $y_1$ be an odd positive integer, $y_{r+1}=(3y_r+1)/2^{a_r}$ with $a_r=v_2(3y_r+1)\ge1$, and $A_s=a_1+\dots+a_s$ ($A_0=0$).
+A sequence $(a_r)_{r\ge1}$ of positive integers is \emph{realised} by $y_1$ if these are the valuations of the orbit of $y_1$.
+A sequence is a \emph{survival word} if $A_s\le\lfloor s\mu\rfloor$ for all $s\ge1$.
+For odd $n>1$ let $\sigma(n)$ be the least $s$ with $2^{A_s}>3^s$ ($\infty$ if none).
+\end{definition}
+
+\begin{proposition}[Valuation equivalence]\label{prop:val}
+For odd $n>1$: (a) $\tau(n)=\lceil\sigma(n)\mu\rceil$, and $\tau(n)=\infty$ iff $\sigma(n)=\infty$;
+(b) $\sigma(n)=\infty$ iff the valuation word of $n$ is a survival word.
+\end{proposition}
+\begin{proof}
+The $T$-steps of the orbit group into blocks: block $s$ is the odd step at time $j=A_{s-1}+1$ followed by $a_s-1$ even steps, ending at $j=A_s$,
+and the weight is $w_j=s$ throughout block $s$. Hence $j$ is contractive ($3^{w_j}<2^j$) iff $2^j>3^s$.
+Because $2^j$ increases with $j$, block $s$ contains no contractive step iff $2^{A_s}<3^s$ (the last step is the binding one); equality never occurs since $\mu\notin\Q$.
+So blocks $1,\dots,\sigma-1$ contain no contractive step, and in block $\sigma$ the first contractive $j$ is the least integer exceeding $\sigma\mu$, namely $\lceil\sigma\mu\rceil$;
+it lies in the block because $A_{\sigma-1}<(\sigma-1)\mu<\lceil\sigma\mu\rceil\le A_\sigma$. This proves (a).
+For (b), $\sigma=\infty$ iff $A_s<s\mu$ for all $s$, i.e.\ (as $s\mu\notin\Z$) $A_s\le\lfloor s\mu\rfloor$.
+\end{proof}
+\noindent Check: $\tau(n)=\lceil\sigma(n)\mu\rceil$ for all $49{,}999$ odd $n\in[3,10^5]$ with finite $\sigma$ (\texttt{paper3\_checks.py}). Even $n$ have $\tau(n)=1$.
+
+\section{Wrap digits, truncations and the ground state}\label{sec:wrap}
+
+\begin{definition}
+For a sequence $(a_r)$ of positive integers put
+\[
+ K_s=\sum_{r=1}^s3^{s-r}2^{A_{r-1}},\qquad R_s=\bigl(2^{-A_s}K_s\bmod3^s\bigr)\in[0,3^s),\qquad K_0=R_0=0 .
+\]
+If $y_1$ realises $(a_r)$ then $y_{s+1}=(3^sy_1+K_s)/2^{A_s}$ for all $s\ge0$.
+\end{definition}
+
+\begin{lemma}\label{lem:rec}
+$K_s=3K_{s-1}+2^{A_{s-1}}$, $K_s$ is odd for $s\ge1$, and $2^{a_s}R_s\equiv3R_{s-1}+1\pmod{3^s}$.
+\end{lemma}
+\begin{proof}
+The recurrence is immediate; $K_1=1$ and $A_{s-1}\ge1$ for $s\ge2$ give oddness. Since $K_{s-1}\equiv2^{A_{s-1}}R_{s-1}\pmod{3^{s-1}}$ we get $3K_{s-1}\equiv3\cdot2^{A_{s-1}}R_{s-1}\pmod{3^s}$, so
+$2^{A_s}R_s\equiv K_s\equiv2^{A_{s-1}}(3R_{s-1}+1)\pmod{3^s}$; divide by the unit $2^{A_{s-1}}$.
+\end{proof}
+
+\begin{definition}[Wrap digits]
+Let $c_s$ be the integer with
+\begin{equation}\label{eq:wrap-def}
+ 2^{a_s}R_s=3R_{s-1}+1+c_s3^s .
+\end{equation}
+\end{definition}
+
+\begin{lemma}\label{lem:c}
+$0\le c_s<2^{a_s}$, and $c_s=0$ iff $2^{a_s}\mid3R_{s-1}+1$.
+\end{lemma}
+\begin{proof}
+If $c_s\le-1$ then $2^{a_s}R_s\le3R_{s-1}+1-3^s<0$, because $3R_{s-1}+1\le3^s$ with equality impossible ($3\nmid3^s-1$); this contradicts $R_s\ge0$.
+From \eqref{eq:wrap-def}, $c_s3^s<2^{a_s}R_s<2^{a_s}3^s$, so $c_s<2^{a_s}$. Finally $3^s$ is odd, so $c_s$ is the unique residue mod $2^{a_s}$ with $2^{a_s}\mid3R_{s-1}+1+c_s3^s$; it is $0$ iff $2^{a_s}\mid3R_{s-1}+1$.
+\end{proof}
+
+\begin{proposition}[Truncations of the ground state]\label{prop:trunc}
+Put $y^{(s)}=(2^{A_s}R_s-K_s)/3^s$ (an integer by definition of $R_s$; $y^{(0)}=0$). Then
+\begin{enumerate}
+\item $y^{(s)}-y^{(s-1)}=2^{A_{s-1}}c_s\ge0$;
+\item $3^sy^{(s)}+K_s\equiv0\pmod{2^{A_s}}$ and $0\le y^{(s)}<2^{A_s}$, so $y^{(s)}$ is the unique such integer in $[0,2^{A_s})$;
+\item $y^{(s+1)}\equiv y^{(s)}\pmod{2^{A_s}}$. Hence there is a unique $x^*=x^*(a)\in\Zp$ with $3^sx^*+K_s\equiv0\pmod{2^{A_s}}$ for all $s$ (the \emph{ground state} of the word), and $y^{(s)}=x^*\bmod2^{A_s}$ (least non-negative residue);
+\item $c_s$ is exactly the $a_s$-bit block of the binary expansion of $x^*$ at positions $[A_{s-1},A_s)$: $c_s=\lfloor(x^*\bmod2^{A_s})/2^{A_{s-1}}\rfloor$, i.e.\ $x^*=\sum_{s\ge1}c_s2^{A_{s-1}}$ in $\Zp$.
+\end{enumerate}
+In particular the truncations $y^{(s)}$ are non-decreasing integers.
+\end{proposition}
+
+\begin{proof}
+(1) Using $2^{A_s}=2^{a_s}2^{A_{s-1}}$ and $K_s-3K_{s-1}=2^{A_{s-1}}$,
+\[
+ \begin{aligned}
+ 3^s\bigl(y^{(s)}-y^{(s-1)}\bigr)&=2^{A_s}R_s-K_s-3\bigl(2^{A_{s-1}}R_{s-1}-K_{s-1}\bigr)\\
+ &=2^{A_{s-1}}\bigl(2^{a_s}R_s-3R_{s-1}-1\bigr)=2^{A_{s-1}}c_s3^s,
+ \end{aligned}
+\]
+and $c_s\ge0$ by Lemma~\ref{lem:c}.
+(2) $3^sy^{(s)}+K_s=2^{A_s}R_s$. By (1), $y^{(s)}\ge0$, and $y^{(s)}<2^{A_s}R_s/3^s<2^{A_s}$ since $R_s<3^s$ and $K_s>0$. Uniqueness: $3^s$ is odd.
+(3) Reduce $3^{s+1}y^{(s+1)}+K_{s+1}\equiv0\pmod{2^{A_{s+1}}}$ modulo $2^{A_s}$ using $K_{s+1}=3K_s+2^{A_s}$: this gives $3(3^sy^{(s+1)}+K_s)\equiv0\pmod{2^{A_s}}$, so $y^{(s+1)}$ solves the congruence of level $s$, and uniqueness gives $y^{(s+1)}\equiv y^{(s)}$. Since $A_s\to\infty$ the compatible system defines $x^*\in\Zp$.
+(4) By (3), $y^{(s)}=x^*\bmod2^{A_s}$ and $y^{(s-1)}=x^*\bmod2^{A_{s-1}}$, so the two agree on the bits below $A_{s-1}$. By (1), $y^{(s)}=y^{(s-1)}+2^{A_{s-1}}c_s$ with $y^{(s-1)}<2^{A_{s-1}}$ and $0\le c_s<2^{a_s}$ (Lemma~\ref{lem:c}), so the bits of $y^{(s)}$ at positions $[A_{s-1},A_s)$ are the binary digits of $c_s$.
+\end{proof}
+
+\begin{theorem}[Wrap digits and realisers]\label{thm:equiv}
+For every sequence $(a_r)$ of positive integers the following are equivalent:
+\begin{enumerate}
+\item[(i)] $c_s=0$ for all sufficiently large $s$;
+\item[(ii)] $x^*\in\Z_{>0}$;
+\item[(iii)] some odd positive integer realises $(a_r)$.
+\end{enumerate}
+The realiser is then unique and equals $x^*$. Moreover, if $y_1$ realises $(a_r)$ then $y^{(s)}\le y_1$ for all $s$ and $y_1-y^{(s)}=2^{A_s}m_s$ with $m_s\ge0$.
+\end{theorem}
+\begin{proof}
+(iii)$\Rightarrow$(i). Let $y_1$ realise $(a_r)$. Then $y_{s+1}=(3^sy_1+K_s)/2^{A_s}>0$, and reducing mod $3^s$ gives $2^{A_s}y_{s+1}\equiv K_s\equiv2^{A_s}R_s$, so $y_{s+1}\equiv R_s\pmod{3^s}$.
+As $0\le R_s<3^s$ and $y_{s+1}\ge0$, write $y_{s+1}=R_s+m_s3^s$ with $m_s\ge0$. Substituting into $3^sy_1+K_s=2^{A_s}y_{s+1}$ and using the definition of $y^{(s)}$ gives $y_1-y^{(s)}=2^{A_s}m_s\ge0$.
+Thus $(y^{(s)})$ is non-decreasing and bounded by $y_1$, hence eventually constant, and Prop.~\ref{prop:trunc}(1) gives $c_s=0$ eventually.
+
+(i)$\Rightarrow$(ii). If $c_s=0$ for $s>S_0$ then $y^{(s)}=y^*$ is constant for $s\ge S_0$, and $x^*=\lim y^{(s)}=y^*\in\Z_{\ge0}$ (Prop.~\ref{prop:trunc}(3)).
+If $y^*=0$ then $2^{A_s}R_s=3^sy^*+K_s=K_s$ would be even, contradicting Lemma~\ref{lem:rec}. So $x^*\in\Z_{>0}$.
+
+(ii)$\Rightarrow$(iii). Let $N=x^*\in\Z_{>0}$. By Prop.~\ref{prop:trunc}, $m_s:=(3^sN+K_s)/2^{A_s}\in\Z$ for every $s\ge0$ ($m_0=N$). From $K_{s+1}=3K_s+2^{A_s}$,
+\[
+ 3m_s+1=\frac{3^{s+1}N+3K_s+2^{A_s}}{2^{A_s}}=2^{a_{s+1}}m_{s+1}.
+\]
+Since $a_{s+1}\ge1$ the left side is even, so $m_s$ is odd for every $s\ge0$, and then $v_2(3m_s+1)=a_{s+1}$ exactly. Hence $(m_s)$ is the Syracuse orbit of the odd integer $N$ with valuation word $(a_r)$.
+Uniqueness: any realiser satisfies all the congruences defining $x^*$.
+\end{proof}
+
+\begin{remark}[Relation to known results]\label{rem:known}
+By Prop.~\ref{prop:trunc}(4), (i)$\Leftrightarrow$(ii) of Theorem~\ref{thm:equiv} is essentially the statement that $x^*$ is a non-negative integer iff its binary expansion terminates, i.e.\ iff all but finitely many bit blocks vanish.
+The realiser statement, (ii)$\Leftrightarrow$(iii), is the known conjugacy of Syracuse with the shift on valuation sequences over the $2$-adic integers (Bernstein \cite{Bernstein}; Bernstein--Lagarias \cite{BL}; see also Lagarias \cite{Lagarias}), and the series $x^*=-\sum_{s\ge1}3^{-s}2^{A_{s-1}}$ in $\Zp$ (which follows from Prop.~\ref{prop:trunc}(3) and $K_s=3^s\sum_{r\le s}3^{-r}2^{A_{r-1}}$; Theorem~\ref{thm:formula} is its tail version) is the series of Terras \cite{Terras}. The new content here is the integer bookkeeping: the wrap digits $c_s$ as the bit blocks of $x^*$, and the use of Paper~4 to close the mechanical word. Theorem~\ref{thm:equiv} should not be read as a new theorem about the conjugacy.
+\end{remark}
+
+\begin{remark}[Finite words]\label{rem:finite}
+Oddness is forced in the infinite case because every $m_s$ is followed by $m_{s+1}$. For a \emph{finite} word the last residue $R_S$ may be even, in which case the orbit's last valuation exceeds $a_S$ and the word is not realised.
+In a sample of $483$ random finite words with a zero tail of length $\ge3$, realisation coincided exactly with ``$R_s$ odd on the tail'' (\texttt{paper3\_checks.py}). The infinite theorem needs no such hypothesis.
+\end{remark}
+
+\begin{corollary}[Level~2 is a statement about wrap digits]\label{cor:level2}
+The following are equivalent:
+(i) $\tau(n)<\infty$ for every $n\ge2$ (Level~2);
+(ii) no odd $n>1$ has $\sigma(n)=\infty$;
+(iii) every survival word has $c_s\ge1$ for infinitely many $s$; equivalently $x^*(a)\notin\Z_{>0}$ for every survival word.
+\end{corollary}
+\begin{proof}
+Even $n$ have $\tau(n)=1$, so (i)$\iff$(ii) by Prop.~\ref{prop:val}(a). By Prop.~\ref{prop:val}(b), an odd $n>1$ has $\sigma(n)=\infty$ iff its valuation word is a survival word, which $n$ realises.
+Conversely a realiser $n$ of a survival word is odd and $n\ne1$ (the word of $1$ is $(2,2,\dots)$ with $A_1=2>\lfloor\mu\rfloor$), and $\sigma(n)=\infty$.
+So (ii) says that no survival word has a realiser, and by Thm.~\ref{thm:equiv} this is (iii).
+\end{proof}
+
+\begin{remark}[This is a reformulation]\label{rem:reform}
+Corollary~\ref{cor:level2} and Theorem~\ref{thm:equiv} translate Level~2 into the statement that $2$-adic integers $x^*(a)$ attached to survival words are never positive integers.
+They do not make that statement easier: we know no way to prove $c_s\ge1$ i.o.\ for a survival word other than by showing that no integer realises it. No new leverage on Level~2 comes from this section;
+what it provides is the exact dictionary and the mechanical-word case below.
+\end{remark}
+
+\section{The mechanical word}\label{sec:ground}
+
+The extremal survival word is the \emph{mechanical} (Beatty) word $A_s=\lfloor s\mu\rfloor$, $a_s=\lfloor s\mu\rfloor-\lfloor(s-1)\mu\rfloor\in\{1,2\}$; write $x^*$ for its ground state.
+
+\begin{theorem}[Ground-state closure]\label{thm:ground}
+$x^*\notin\Z_{>0}$. Equivalently no positive integer realises the mechanical word, and $c_s\ge1$ for infinitely many $s$.
+\end{theorem}
+\begin{proof}
+Suppose $x^*=N\in\Z_{>0}$. By Prop.~\ref{prop:trunc}, $2^{\lfloor s\mu\rfloor}\mid3^sN+K_s$ for every $s\ge1$. This is exactly the hypothesis of Theorem~3.2 (Theorem~B) of Paper~4 \cite{P4}, which says that no positive integer satisfies it
+(proved there from Theorem~3.1 (Theorem~A) of Paper~4 with $W=1$, since $-1<D(s)\le0$ for the Beatty word, $D(s)=A_s-s\mu$). Contradiction. The remaining equivalences are Theorem~\ref{thm:equiv}.
+\end{proof}
+
+\begin{remark}[Dependency on Paper~4]
+Theorem~\ref{thm:ground} is the only place where this paper uses Paper~4, and it uses exactly Theorems~3.1 and~3.2 there. If Theorem~A of Paper~4 failed, Theorem~\ref{thm:ground} and everything stated as a consequence of it would fall; the rest of this paper would not.
+For orientation: Theorem~A counts the windows (length-$i$ blocks of consecutive valuations) of an orbit with $|D(s)|\le W$. Distinct integers below $3^i$ have distinct windows (the Window lemma), there are about $3^{i}$ such integers on the orbit,
+but only $e^{i\phi(\mu)}$ windows with sum near $i\mu$, and $\ln3-\phi(\mu)=0.0549794728>0$.
+\end{remark}
+
+\begin{theorem}[Exact $2$-adic formula]\label{thm:formula}
+Let $(a_r)$ be a sequence with $c_s=0$ for all $s>S_0$. Then for every $s\ge S_0$
+\[
+ R_s=-\sum_{j\ge1}3^{-j}\,2^{A_{s+j-1}-A_s}\quad\text{in }\Zp .
+\]
+In particular, if a positive integer $y_1$ realises $(a_r)$, then $y_{s+1}=R_s$ for $s\ge S_0$, so a tail element of the orbit is determined $2$-adically by its future valuations.
+\end{theorem}
+\begin{proof}
+For $s\ge S_0$, iterating $2^{a_r}R_r=3R_{r-1}+1$ for $r=s+1,\dots,s+h$ (the case $c=0$ of Prop.~\ref{prop:unroll}) gives
+$2^{A_{s+h}-A_s}R_{s+h}=3^hR_s+\sum_{j=1}^h2^{A_{s+j-1}-A_s}3^{h-j}$. Divide by $3^h$:
+$R_s=2^{A_{s+h}-A_s}3^{-h}R_{s+h}-\sum_{j\le h}3^{-j}2^{A_{s+j-1}-A_s}$.
+$R_{s+h}$ is an integer, $3^{-h}$ is a $2$-adic unit, and $A_{s+h}-A_s\ge h$, so the first term tends to $0$ in $\Zp$.
+For the second statement: if $y_1$ realises $(a_r)$ then $c_s=0$ eventually by Thm.~\ref{thm:equiv}, and $y_{s+1}=R_s+m_s3^s$ with $m_s=0$ once $y^{(s)}=y_1$.
+\end{proof}
+\noindent\emph{Check.} For the real orbits of $N=27,97,871,77671,12235060455$ the formula reproduces $R_{s_0}\bmod2^{200}$ at both $s_0=S_0$ and $s_0=S_0+1$, where $S_0=4,5,9,16,27$ (\texttt{paper34\_checks.py}).
+For the mechanical word the hypothesis never holds (Thm.~\ref{thm:ground}); if it did, $R_s$ would be a function of the phase $\theta_s=\{s\mu\}$ alone, because $A_{s+j-1}-A_s=\lfloor\theta_s+(j-1)\mu\rfloor$.
+
+\section{The skew-product and the wrap-digit rule}\label{sec:skew}
+
+By Lemma~\ref{lem:c}, for \emph{every} word
+\begin{equation}\label{eq:fast}
+ a_s=1:\ c_s=0\iff R_{s-1}\ \text{odd};\qquad a_s=2:\ c_s=0\iff R_{s-1}\equiv1\pmod4,
+\end{equation}
+because $2^{a}\mid3R+1$ means $R\equiv-3^{-1}\pmod{2^{a}}$, i.e.\ $R\equiv1\pmod2$ for $a=1$ and $R\equiv1\pmod4$ for $a=2$.
+
+For the mechanical word put $\theta_s=\{s\mu\}\in\T^1$ and $\zeta_s=3^s\in\Zp^\times$. Then $a_s=1$ iff $\theta_{s-1}<2-\mu$ and $a_s=2$ otherwise, and
+$(\theta_s,\zeta_s,R_s)$ evolves autonomously:
+\[
+ (\theta,\zeta,R)\longmapsto\Bigl(\theta+\mu\bmod1,\ 3\zeta,\ \frac{3R+1+c\cdot3\zeta}{2^{a(\theta)}}\Bigr),
+\]
+where $c\in\{0,\dots,2^{a}-1\}$ is the unique value making the numerator divisible by $2^{a}$ (it depends on $R\bmod2^a$ and $\zeta\bmod2^a$ only).
+
+\begin{proposition}[Unique ergodicity of the base]\label{prop:base}
+$(\theta,\zeta)\mapsto(\theta+\mu,3\zeta)$ on $\T^1\times\overline{\langle3\rangle}$ is uniquely ergodic.
+\end{proposition}
+\begin{proof}
+It is a rotation of a compact monothetic group. The eigenvalues of the first factor are $\e^{2\pi im\mu}$, $m\in\Z$; those of the second are roots of unity of $2$-power order.
+Because $\mu$ is irrational, $\e^{2\pi im\mu}$ is a root of unity only for $m=0$. Disjoint point spectra give a uniquely ergodic product.
+\end{proof}
+\noindent Unique ergodicity of the full skew-product, including the fibre $R$, is \emph{not} known; this is the content of the Wrap Lemma below.
+
+\section{The conductor-lifting obstruction}\label{sec:lift}
+
+\begin{proposition}[Exact $h$-step unrolling]\label{prop:unroll}
+For $h\ge1$, $s\ge0$ and $\Delta A_h=A_{s+h}-A_s$,
+\[
+ 2^{\Delta A_h}R_{s+h}=3^hR_s+\sum_{j=1}^h2^{A_{s+j-1}-A_s}\,3^{h-j}\bigl(1+c_{s+j}3^{s+j}\bigr).
+\]
+For the mechanical word $h\le\Delta A_h\le2h$.
+\end{proposition}
+\begin{proof}
+For $h=1$ this is \eqref{eq:wrap-def}. If it holds for $h$, multiply \eqref{eq:wrap-def} at index $s+h+1$ by $2^{\Delta A_h}$ and substitute $2^{\Delta A_h}R_{s+h}$.
+\end{proof}
+
+\begin{proposition}[Conductor lifting]\label{prop:lift}
+$R_{s+h}\bmod2^k$ is determined by $s$, $R_s\bmod2^{k+\Delta A_h}$ and $(a_r,c_r)_{s<r\le s+h}$. Consequently the update $R_{s-1}\mapsto R_s$ is not well defined on $\Z/2^K$ for any fixed $K$:
+it loses $a_s$ bits of precision at each step, and the only closed fibre is $\Zp$.
+\end{proposition}
+\begin{proof}
+Divide the identity of Prop.~\ref{prop:unroll} by the $2$-adic factor $2^{\Delta A_h}$; the right-hand side depends on $R_s$ modulo $2^{k+\Delta A_h}$ and on the listed data, and $3^h$ is a $2$-adic unit.
+\end{proof}
+\noindent Exact check: $0$ failures of the identity for the mechanical word, $s<120$, $h\le8$ (\texttt{paper34\_checks.py}).
+This is an a priori obstruction to finite-state, finite-fibre transfer-operator, and bounded-conductor Fourier methods applied to $R_s\bmod2^k$ for fixed $k$.
+
+\section{From Level~2 to the Collatz conjecture}\label{sec:level3}
+
+\begin{proposition}[Level~2 and Conjecture~B imply Collatz]\label{prop:level3}
+Suppose $\tau(n)<\infty$ for every $n\ge2$ (Level~2) and Conjecture~B of Paper~2 holds: $H(v)<m(v)$ for every minimal contractive prefix $v$ with $m(v)\ge2$. Then every positive integer reaches $1$.
+\end{proposition}
+\begin{proof}
+Let $n\ge2$, $d=\tau(n)$ and $v$ its minimal contractive prefix of length $d$. By Lemma~3 of Paper~2, $T^{(d)}(n)<n$ iff $n>H(v)$. Now $n\ge m(v)$ by definition of $m(v)$.
+If $m(v)\ge2$, then $H(v)<m(v)\le n$ by Conjecture~B. If $m(v)=1$, then $v$ is the prefix of the orbit of $1$ ($1,0,1,0,\dots$), whose first contractive depth is $2$ ($3<4$); so $v=10$, $C(v)=1$, $H(v)=1<n$.
+In both cases $T^{(d)}(n)<n$, and $T^{(d)}(n)\ge1$. Suppose some $n\ge2$ never reaches $1$ and take the least such $n$. Then $T^{(d)}(n)$ is either $1$ or an integer in $[2,n-1]$; in the second case it reaches $1$ by minimality of $n$. Either way $T^{(d)}(n)$ reaches $1$, so $n$ does, a contradiction.
+\end{proof}
+\noindent Paper~2 proves the hypothesis on $H$ on an explicit region only, so this proposition reduces the Collatz conjecture to two open statements: Level~2 and Conjecture~B beyond that region.
+
+\section{From equidistribution to the density of wrap digits}\label{sec:equidist}
+
+\begin{theorem}[Conditional density]\label{thm:eqimp}
+Suppose that for every fixed $k\ge1$ the pairs $(\theta_{s-1},R_{s-1}\bmod2^k)$ equidistribute in $\T^1\times\Z/2^k\Z$ along $s$ (mechanical word). Then
+$\lim_{N\to\infty}\#\{s\le N:c_s=0\}/N=(3-\mu)/4=0.3538\ldots$
+\end{theorem}
+\begin{proof}
+By \eqref{eq:fast}, $c_s$ is a function of $(a_s,R_{s-1}\bmod4)$, and $a_s$ is a function of $\theta_{s-1}$ (arc of length $2-\mu$ for $a=1$, $\mu-1$ for $a=2$).
+Under joint equidistribution $P(c_s=0\mid a_s=1)=1/2$ and $P(c_s=0\mid a_s=2)=1/4$, so the density is $(2-\mu)/2+(\mu-1)/4=(3-\mu)/4$.
+\end{proof}
+
+\begin{conjecture}[Wrap Lemma]\label{conj:wrap}
+For the mechanical word the pairs $(\theta_{s-1},R_{s-1}\bmod2^k)$ equidistribute in $\T^1\times\Z/2^k\Z$ for every fixed $k\ge1$.
+\end{conjecture}
+
+\begin{remark}
+Theorem~\ref{thm:ground} already gives $c_s\ge1$ infinitely often unconditionally; equidistribution would add the density. By Weyl's criterion and the van der Corput inequality the Wrap Lemma follows from $o(1)$ bounds on
+$\frac1N\sum_{s\le N}\e(\Delta_h^dR_s/2^k)$. By Prop.~\ref{prop:lift} the conductor of $\Delta_h^dR_s$ grows with $h$, so this restates the problem rather than reducing it.
+\end{remark}
+
+\subsection*{Empirical evidence}
+All items are \emph{Empirical}, not proved (\texttt{paper3\_checks.py}, mechanical word, exact integers).
+\begin{itemize}
+\item $s\le10^4$: density of $\{c_s=0\}$ is $0.3597$ (predicted $0.3538$); $P(c_s=0\mid a_s=1)=0.511$ and $P(c_s=0\mid a_s=2)=0.252$ (predicted $0.5$, $0.25$); longest run of zeros $9$.
+\item $u_s=R_s/3^s$: $|\frac1N\sum\e(u_s)|=0.0075$ at $N=10^4$, against $N^{-1/2}=0.0100$.
+\item Real orbits ($N=27,97,871,77671,12235060455,989345275647$): wraps stop at $S_0=4,5,9,16,27,28$, $y^{(S_0)}=N$, and the valuation word of $N$ is reproduced for $300$ steps (Thm.~\ref{thm:equiv}).
+\end{itemize}
+
+\section{Closed routes to the Wrap Lemma}\label{sec:failed}
+
+Each of these was proposed as a proof of the Wrap Lemma or of Level~2 for all survival words; none works.
+
+\begin{longtable}{@{}p{0.25\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Route & Why it fails\\
+\midrule
+\endhead
+Parry--Veech + Bourgain--Gamburd spectral gap & Parry--Veech treats fibre \emph{translations} by a cocycle; the fibre map $R\mapsto(3R+1+c3^s)/2^a$ is expanding affine with carries and is not defined on $\Z/2^k$ (Prop.~\ref{prop:lift}).
+ Bourgain--Gamburd concerns random walks in $SU(2)$/$SL_2(\R)$. Even a correct gap gives equidistribution for an invariant measure, not for the single orbit.\\
+Counting + ``rationality criterion'' & The binary digits of $x^*$ are not the valuation word; ``positive integer implies eventually periodic word'' is the conjecture restated, and countability of $\Z_{>0}$ yields no contradiction.\\
+Mahler transfer operator on $\mathrm{Lip}(\Zp)$ & Exact computation for $n\le15$ finds off-diagonal entries of $2$-adic valuation $-1,-2$ at large gaps; no uniform contraction on low-degree modes.\\
+Mahler truncation / smoothing & The argument pulled a degree-$K$ Mahler truncation back to $\Z/2^K\Z$ and summed an $O(N^{-1/4})$ error per harmonic; but that space has up to $2^K$ harmonics, so the total error $2^KN^{-1/4}$ diverges as $K\to\infty$ and the spectral-gap estimate gives nothing.\\
+$2$-adic bit-locking & Claimed that bit $\lfloor s\mu\rfloor$ of $x^*$ equals $1$ for every $s$, which would give $x^*\notin\Z_{>0}$. The proof subtracted congruences holding modulo different powers of $2$, which is not allowed (carries change the bits); the claim is also false numerically, since about half of those bits are $0$ for $s<60$.\\
+Linear growth / convergent squeeze / Kolmogorov / tail sum & Invalid. Linear growth: $y_s=\Theta(s)$ was treated as $y_s\sim cs$, but ratios $y_{s+1}/y_s=(3+o(1))/2^{a_s}$ are bounded away from $1$ by discreteness, so there is no contradiction. Convergent squeeze: it assumed the survival bound forces a drift, but the upper mechanical word itself survives at every convergent denominator, so the claimed contradiction never occurs. Tail sum: the recurrence for $u_s$ was unrolled in the wrong direction (the factors $2^{-\Delta A}$ should be $2^{+\Delta A}$), and the bound $R_{S_0}\le1/5$ came from that sign error. Kolmogorov: it equated the description length of a finite prefix with the subword complexity of an infinite word, which are different quantities.\\
+Finite-state Markov models & Excluded a priori by Prop.~\ref{prop:lift}.\\
+\bottomrule
+\end{longtable}
+
+\section{Status}\label{sec:chain}
+
+\begin{enumerate}
+\item \textbf{Mechanical word}: $x^*\notin\Z_{>0}$ and $c_s\ge1$ i.o.\ -- \emph{Proved} (Thm.~\ref{thm:ground}; depends on Paper~4, Thms.~3.1, 3.2).
+\item \textbf{Level~2} ($\tau(n)<\infty$ for all $n\ge2$) $\iff$ $c_s\ge1$ i.o.\ for every survival word -- \emph{Open}; this paper gives an equivalent form, not progress (Rem.~\ref{rem:reform}).
+\item \textbf{Conjecture~B beyond the verified region of Paper~2} -- \emph{Open}.
+\item (Level~2) $\wedge$ (Conjecture~B) $\Rightarrow$ Collatz -- \emph{Proved} (Prop.~\ref{prop:level3}).
+\end{enumerate}
+Paper~4 proves partial Level~2 results (bounded and slowly growing discrepancy are impossible, a descent criterion) and isolates two open targets; their relation to Level~2 is described there and no equivalence with the statements above is claimed.
+
+\section*{Reproducibility}\label{sec:repro}
+Scripts in \texttt{collatz-models/whitepapers}, all in exact integer arithmetic:
+\texttt{paper3\_checks.py} (truncation fact $y^{(s)}=x^*\bmod2^{A_s}$ for the mechanical word $s\le400$ and $300$ random words; converse on six real orbits; finite-word realisation versus oddness; rule \eqref{eq:fast} and $0\le c_s<2^{a_s}$ on $41{,}924$ random-word steps; statistics for $s\le10^4$; $\tau(n)=\lceil\sigma(n)\mu\rceil$ on $49{,}999$ odd $n$; $K_s=C(v_{A_s})$ on five orbits),
+\texttt{paper34\_checks.py} (oddness of $K_s$, $h$-step unrolling, formula of Thm.~\ref{thm:formula} mod $2^{200}$),
+\texttt{phase3\_identity\_check.py} (wrap identities for $s\le600$).
+
+\appendix
+\section*{Changelog}
+\textbf{Version 2 (this version).} Proposition~\ref{prop:val} rewritten with its block structure ($a_s-1$ even steps per block) and extended to $\tau=\lceil\sigma\mu\rceil$.
+The wrap identity, the converse and the truncation fact are merged into Prop.~\ref{prop:trunc} and Thm.~\ref{thm:equiv}; the earlier extra hypothesis ``$R_s$ odd'' is removed (it is automatic in the infinite case, Rem.~\ref{rem:finite}).
+The divergence bound $n_s\ge s/6$ is removed (vacuous after Thm.~\ref{thm:ground}). The ground-state problem, called conditional in the first draft (December 2026), is now Theorem~\ref{thm:ground}.
+The ``graph-support dichotomy'' of the first draft is not claimed. The first draft stated that $c_s=0$ for $a_s=1$ iff $R_{s-1}$ is even; the correct rule is odd \eqref{eq:fast}.
+Added: notation table, Level~2 equivalence (Cor.~\ref{cor:level2}), Prop.~\ref{prop:level3}, explicit dependency on Paper~4.
+
+\begin{thebibliography}{99}
+\bibitem{P1} Ohene, \emph{Exact Affine Certificates and Prefix-Based Shrinkage Analysis for the Accelerated Collatz Map}, Paper~1 of this series (hal-05914367).
+\bibitem{P2} Ohene, \emph{The Collatz Threshold Inequality: A Verified-Region Theorem for Descent at the Coefficient Stopping Time}, Paper~2 of this series.
+\bibitem{P4} Ohene, \emph{Bounded discrepancy, the window lemma and the surviving frontier of the Collatz problem}, Paper~4 of this series.
+\bibitem{Terras} R.~Terras, A stopping time problem on the positive integers, Acta Arith.\ \textbf{30} (1976), 241--252.
+\bibitem{Bernstein} D.~J.~Bernstein, A non-iterative $2$-adic statement of the $3N+1$ conjecture, Proc.\ Amer.\ Math.\ Soc.\ \textbf{121} (1994), 405--408.
+\bibitem{BL} D.~J.~Bernstein and J.~C.~Lagarias, The $3x+1$ conjugacy map, Canad.\ J.\ Math.\ \textbf{48} (1996), 1154--1169.
+\bibitem{Lagarias} J.~C.~Lagarias, The $3x+1$ problem and its generalizations, Amer.\ Math.\ Monthly \textbf{92} (1985), 3--23.
+\end{thebibliography}
+
+\end{document}
