@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{itemsep=3pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Proved Results and Verified Computations\\[2pt]\large The Four-Paper Series on the Accelerated Collatz Map}
+\author{Ohene, Pamo Capital Partners}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+This document lists the theorems, propositions, and computational results across the four-paper series on the accelerated Collatz map. None of it proves the Collatz conjecture. Novelty against the literature has not been checked, except for the cycle-length cutoff, which is a reproof of a weaker known bound.
+
+\section*{Paper 1: Exact Affine Certificates and Prefix-Based Shrinkage Analysis}
+\textbf{Status: Proved \& Computed}
+\begin{itemize}
+\item \textbf{Theorem 1 (Exact Affine Form).} $T^{(k)}(n)=(3^{w}n+C(v))/2^{k}$ with an exact integer recursion for $C(v)$.
+\item \textbf{Theorem 2 (Extremal Path Constant).} $C_{\max}(k,w)=2^{k-w}(3^{w}-2^{w})$, attained by the word $0^{k-w}1^{w}$.
+\item \textbf{Theorem 3 (Finite-Depth Structural Descent).} For every $n>H_K$, if the parity vector $v_K(n)\notin E_K$, there exists $j\le K$ such that $T^{(j)}(n)<n$.
+\item \textbf{Theorem 4 (Monotonicity).} $H_{K+1}\ge H_K$ for all $K\ge1$.
+\item \textbf{Proposition 1 (Extremal Witnesses).} The vectors maximizing the threshold are mechanical (Sturmian) words of slope $\log_3 2$.
+\item \textbf{Corollary 3 (Unbounded Thresholds).} $H_K\to\infty$; specifically $H_K\ge 0.066\,K^{2}$ infinitely often, via continued fraction convergents.
+\item \textbf{Computed (depth 18).} $254{,}649$ of $262{,}144$ classes ($97.14\%$) are covered by $1{,}752$ leaf certificates; $H_{18}=24$.
+\item \textbf{Computed (depth 100).} $H_{100}=867$, attained at $j=65$, $w=41$.
+\end{itemize}
+
+\section*{Paper 2: A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality}
+\textbf{Status: Proved (some given external verifications and a proof sketch)}
+
+\emph{Version caveat: this list follows the \texttt{phase2.tex} line. The live \texttt{phase2.html} may differ. Paper 4 independently proves the $k\ge114{,}208{,}327{,}604$ cutoff from its own descent criterion and Ba\v{r}ina's verification.}
+\begin{itemize}
+\item \textbf{Lemma 1 (Terminal Zero).} Every minimal contractive prefix of length $d\ge2$ ends in $0$.
+\item \textbf{Lemma 2 (Weight Rigidity).} All minimal contractive prefixes of length $d$ share the weight $w(d)=\lfloor d\log_3 2\rfloor$.
+\item \textbf{Lemma 3 (Descent--Contractive Equivalence).} $T^{(\tau(n))}(n)<n$ if and only if $n>H(v_{\tau(n)})$.
+\item \textbf{Proposition 1 (Polynomial Growth).} $M(d)=O\!\left(d^{\,C_B+1}\right)$ via Baker's theorem. Status: proof sketch.
+\item \textbf{Theorem 1 (Theorem B, Verified Region).} $H(v)<m(v)$ for all minimal contractive prefixes with $m(v)\le 2.8\times10^{19}$ (Case 1, proved given Rozier--Terracol), and for all prefixes of length $\le 10{,}439{,}860{,}590$ (Case 2, proved given the proof sketch of Proposition 1).
+\item \textbf{Corollary 1.} $t_{\mathrm{descent}}(n)=\tau(n)$ whenever $\tau(n)\le 10{,}439{,}860{,}590$ or $m(v_{\tau(n)})\le 2.8\times10^{19}$.
+\item \textbf{Corollary 2 (Cycle Elimination).} There is no non-trivial cycle of accelerated length $k\le 114{,}208{,}327{,}603$ (given Ba\v{r}ina's $2^{71}$ verification, the proof sketch of Proposition 1, and Lemma 4).
+\item \textbf{Lemma 4 (Lattice Enumeration).} An exhaustive interval-arithmetic search certifies that the analytic bound stays below the thresholds for all admissible depths.
+\end{itemize}
+
+\section*{Paper 3: The Collatz Wrap-Digit Obstruction and the Ground-State Problem}
+\textbf{Status: Proved (some conditional on equidistribution)}
+\begin{itemize}
+\item \textbf{Proposition 2.2 (Valuation Equivalence).} $\tau(n)=\lceil\sigma(n)\mu\rceil$. An orbit has infinite stopping time if and only if its valuation word is a survival word ($A(s)\le\lfloor s\mu\rfloor$ for all $s$).
+\item \textbf{Lemma 3.2 (Recurrence and Congruence).} $K_s=3K_{s-1}+2^{A_{s-1}}$ and $2^{a_s}R_s\equiv 3R_{s-1}+1 \pmod{3^{s}}$.
+\item \textbf{Lemma 3.4 (Wrap Digit Bounds).} $0\le c_s<2^{a_s}$, and $c_s=0$ if and only if $2^{a_s}$ divides $3R_{s-1}+1$.
+\item \textbf{Proposition 3.5 (Truncations).} $y^{(s)}=x^{*}\bmod 2^{A_s}$. The truncations are non-decreasing: $y^{(s)}-y^{(s-1)}=2^{A_{s-1}}c_s\ge0$.
+\item \textbf{Theorem 3.6 (Realiser Equivalence).} $c_s=0$ eventually $\iff$ $x^{*}$ is a positive integer $\iff$ the word is realised by a positive integer. (This is the known Bernstein--Lagarias correspondence in new bookkeeping.)
+\item \textbf{Corollary 3.9 (Level 2 Reformulation).} $\tau(n)<\infty$ for all $n\ge2$ is equivalent to ``$c_s\ge1$ infinitely often for every survival word.'' (A reformulation, not a proof of Level 2.)
+\item \textbf{Theorem 4.1 (Ground-State Closure).} The mechanical (Beatty) word is not realised by any positive integer ($x^{*}\notin\mathbb{Z}_{>0}$). Proved using Theorems A and B of Paper 4.
+\item \textbf{Theorem 4.3 (Exact $2$-adic Formula).} If the wrap digits eventually vanish ($c_s=0$ for all $s>S_0$), then for $s\ge S_0$,
+\[
+R_s=-\sum_{j\ge1}3^{-j}\,2^{A_{s+j-1}-A_s}\quad\text{in }\mathbb{Z}_2 .
+\]
+\item \textbf{Proposition 6.2 (Conductor Lifting).} $R_{s+h}\bmod 2^{k}$ requires $R_s\bmod 2^{\,k+\Delta A_h}$. This is an a priori obstruction to finite-state or bounded-conductor Fourier methods applied to $R_s\bmod 2^{k}$ for fixed $k$.
+\item \textbf{Proposition 7.1 (Reduction to Collatz).} Level 2 (finite $\tau$) together with Conjecture B ($H(v)<m(v)$) implies the full Collatz conjecture.
+\item \textbf{Theorem 8.1 (Conditional Density).} For the mechanical word, if joint equidistribution holds, the density of $\{c_s=0\}$ is $(3-\mu)/4\approx0.3538$. (The empirical density is $0.3597$ for $s\le10^{4}$.)
+\end{itemize}
+
+\section*{Paper 4: Bounded Discrepancy, the Window Lemma and the Surviving Frontier}
+\textbf{Status: Proved \& Documented Open Targets}
+\begin{itemize}
+\item \textbf{Lemma 2.1 (Exact Formula).} $n_s=N\,2^{-D(s)}+\tfrac13\sum_{j<s}2^{D(j)-D(s)}$.
+\item \textbf{Lemma 2.2 (Window Lemma).} $2^{S}n_t=3^{i}n_{t-i}+K'(w)$. The last $i$ steps fix the value modulo $3^{i}$.
+\item \textbf{Theorem 3.1 (Theorem A, Bounded Discrepancy).} No positive integer has $|D(s)|\le W$ for all $s$.
+\item \textbf{Theorem 3.2 (Theorem B, Beatty Closure).} No positive integer realises the Beatty word $A(s)=\lfloor s\mu\rfloor$.
+\item \textbf{Proposition 3.4 (Entropy Gap Identity).} The gap $\ln 3-\varphi(\mu)=0.0549794728$ equals the Kullback--Leibler divergence $\mathrm{KL}(P_q\,\|\,P_{1/2})$.
+\item \textbf{Theorem 3.5 (Slow Growth).} No positive integer satisfies $|D(s)|\le c\log_2 s+B$ for $c<c^{*}=0.0105889557$. (Vacuous below $s\approx2^{94}$.)
+\item \textbf{Proposition 3.8 (Eventually Periodic).} An eventually periodic parity word forces an eventual cycle with $2^{k}>3^{m}$.
+\item \textbf{Theorem 3.9 (Return Times).} Orbits with $D(s)\le0$ cannot return to a fixed band $[-W_0,0]$ with upper density $>1/2$, or with gaps $<\eta i$ ($\eta<0.0527$). (This excludes nothing typical.)
+\item \textbf{Proposition 4.1 (Descent Criterion).} If $N\ge\sigma/\bigl(3(2^{d(\sigma)}-1)\bigr)$, where $\sigma=\sigma_T(N)$, then $n_\sigma<N$.
+\item \textbf{Proposition 4.3 (Cycle Cutoff).} Given Ba\v{r}ina's $2^{71}$, any non-trivial cycle requires $k\ge114{,}208{,}327{,}604$ halvings and $m\ge72{,}057{,}431{,}991$ odd steps.
+\item \textbf{Lemma 4.4 (Exhaustive Enumeration).} Interval-arithmetic certification of the cutoff table.
+\item \textbf{Proposition 5.1 (Cycle Criterion).} A positive odd $n_0$ with these valuations and $n_m=n_0$ exists if and only if $D>0$ and $D$ divides $K$. It is nontrivial if and only if $K/D>1$.
+\item \textbf{Proposition 5.6 (Circuit Cofactor System).} An exact reformulation of the cycle equation into $c$ coupled two-term $S$-unit equations:
+\[
+2^{\,b_u+r_{u+1}-1}\,q_{u+1}-3^{\,r_u}\,q_u=2^{\,b_u-1}-1 .
+\]
+\item \textbf{Proposition 5.7 (Two Visits).} If a window repeats at times $t_1<t_2$, then $n_{t_2}-n_{t_1}=3^{i}q$ and $n_{t_2-i}-n_{t_1-i}=2^{S}q$.
+\end{itemize}
+
+\section*{The Honest Boundary}
+\textbf{What is proved:}
+\begin{itemize}
+\item Bounded discrepancy is impossible.
+\item Slowly growing discrepancy (up to $0.0105\log_2 s$) is impossible (vacuous below $s\approx2^{94}$).
+\item The Beatty (mechanical) word is excluded.
+\item The arithmetic obstruction $H(v)<m(v)$ is absent on the verified region (given Rozier--Terracol for the $2.8\times10^{19}$ range, and Paper~2's Proposition~1 proof sketch for the depth range).
+\item Level 2 together with Conjecture B implies Collatz.
+\item The exact $2$-adic and $3$-adic structural identities (wrap digits, window lemma, cofactor system).
+\end{itemize}
+
+\textbf{What remains open:}
+\begin{itemize}
+\item \textbf{Level 2.} $\tau(n)<\infty$ for every $n\ge2$.
+\item \textbf{Conjecture B.} $H(v)<m(v)$ beyond the verified region.
+\item \textbf{Target 1.} Ruling out $(2^{k}-3^{m})\mid K_m(w)$ for every admissible $w$ and every $k\ge114{,}208{,}327{,}604$.
+\item \textbf{Target 2.} Proving $\sigma_T(N)\le S^{*}(N)$ for every odd $N\ge2^{71}$.
+\end{itemize}
+
+\end{document}

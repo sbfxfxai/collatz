@@ -1,0 +1,60 @@
+{
+  "defaults": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "publication_date": "2026-12-23",
+    "creators": [
+      {"name": "Ohene", "affiliation": "Pamo Capital Partners"}
+    ],
+    "keywords": [
+      "Collatz conjecture",
+      "3x+1 problem",
+      "accelerated Collatz map",
+      "number theory",
+      "dynamical systems"
+    ],
+    "related_identifiers": [
+      {"identifier": "https://github.com/sbfxfxai/collatz", "relation": "isSupplementedBy"}
+    ],
+    "prereserve_doi": true
+  },
+  "records": [
+    {
+      "id": "paper2",
+      "file": "../../collatz-research/phase2.pdf",
+      "hold": "Unclear which Paper 2 version is live (site phase2.pdf is dated January 2027; this local build is December 2026) and the byline still reads 'Saibon LLC'. Decide the canonical version first.",
+      "title": "A Verified-Region Theorem for the Collatz Descent-Time Threshold Inequality",
+      "description": "<p>Paper 2 of 4. Compares the integer descent time with the coefficient stopping time and proves the Descent&ndash;Contractive Equivalence Lemma. States Conjecture B (the arithmetic threshold never binds) and proves it on a verified region, relying on an external verification (Rozier&ndash;Terracol) and, for the depth range, on a proof sketch of a polynomial-growth proposition; these dependencies are marked in the paper.</p><p>This is a preprint. It does not prove the Collatz conjecture.</p>",
+      "extra_related": [
+        {"identifier": "https://sbfxfxai.github.io/collatz/phase2.html", "relation": "isAlternateIdentifier"}
+      ]
+    },
+    {
+      "id": "paper3",
+      "file": "../whitepapers/paper3_wrap_digits.pdf",
+      "title": "The Collatz Wrap-Digit Obstruction and the Ground-State Problem",
+      "description": "<p>Paper 3 of 4. Defines integer wrap digits c<sub>s</sub> (the carries when the 3-adic residue of an orbit is lifted one scale) and shows that a halving-count sequence is realised by a positive integer if and only if its wrap digits are eventually zero. This is the known Bernstein&ndash;Lagarias correspondence in new bookkeeping. Proves that finiteness of the coefficient stopping time (Level 2) is equivalent to c<sub>s</sub> &ge; 1 infinitely often for every survival word, that the extremal Beatty word is not realised by any positive integer (using Paper 4), an exact 2-adic formula, and a conductor-lifting obstruction; Level 2 together with Conjecture B implies the Collatz conjecture. A conditional density result is supported by an empirical check.</p><p>This is a preprint. It does not prove the Collatz conjecture.</p>",
+      "extra_related": [
+        {"identifier": "https://sbfxfxai.github.io/collatz/paper3.html", "relation": "isAlternateIdentifier"}
+      ]
+    },
+    {
+      "id": "paper4",
+      "file": "../whitepapers/paper4_bounded_discrepancy.pdf",
+      "title": "Bounded Discrepancy, the Window Lemma and the Surviving Frontier of the Collatz Problem",
+      "description": "<p>Paper 4 of 4. Proves that no positive integer has bounded discrepancy D(s) = A(s) &minus; s&mu; (&mu; = log<sub>2</sub>3), by a 3-adic window-counting argument whose exponential gap, ln 3 &minus; &phi;(&mu;) = 0.0549794728, equals a relative entropy; consequently the Beatty word is not realised by any positive integer. Extends the result to slow growth c log<sub>2</sub> s (vacuous below s &asymp; 2<sup>94</sup>), gives a descent criterion, and, given Ba&#345;ina's verification to 2<sup>71</sup>, re-derives a cycle-size bound (k &ge; 114,208,327,604 halvings), a reproof of a weaker known bound. States two open targets and records about twenty routes that fail.</p><p>This is a preprint. It does not prove the Collatz conjecture.</p>",
+      "extra_related": [
+        {"identifier": "https://sbfxfxai.github.io/collatz/paper4.html", "relation": "isAlternateIdentifier"}
+      ]
+    },
+    {
+      "id": "results",
+      "file": "../whitepapers/RESULTS.pdf",
+      "title": "Proved Results and Verified Computations: The Four-Paper Series on the Accelerated Collatz Map",
+      "description": "<p>A consolidated list of the theorems, propositions and computations in Papers 1&ndash;4 of the series on the accelerated Collatz map, each labelled as proved, proved given an external verification, computed, conditional or open, together with the open targets. Novelty against the literature has not been checked, except for the cycle-length cutoff, which reproves a weaker known bound.</p><p>This is a summary document. It does not prove the Collatz conjecture.</p>"
+    }
+  ]
+}
